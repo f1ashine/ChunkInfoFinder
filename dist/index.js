@@ -279,7 +279,8 @@ var require_help = __commonJS({
        * @returns {Option[]}
        */
       visibleGlobalOptions(cmd) {
-        if (!this.showGlobalOptions) return [];
+        if (!this.showGlobalOptions)
+          return [];
         const globalOptions = [];
         for (let ancestorCmd = cmd.parent; ancestorCmd; ancestorCmd = ancestorCmd.parent) {
           const visibleOptions = ancestorCmd.options.filter(
@@ -602,8 +603,10 @@ var require_help = __commonJS({
       }
       styleUsage(str) {
         return str.split(" ").map((word) => {
-          if (word === "[options]") return this.styleOptionText(word);
-          if (word === "[command]") return this.styleSubcommandText(word);
+          if (word === "[options]")
+            return this.styleOptionText(word);
+          if (word === "[command]")
+            return this.styleSubcommandText(word);
           if (word[0] === "[" || word[0] === "<")
             return this.styleArgumentText(word);
           return this.styleCommandText(word);
@@ -629,7 +632,8 @@ var require_help = __commonJS({
       }
       styleSubcommandTerm(str) {
         return str.split(" ").map((word) => {
-          if (word === "[options]") return this.styleOptionText(word);
+          if (word === "[options]")
+            return this.styleOptionText(word);
           if (word[0] === "[" || word[0] === "<")
             return this.styleArgumentText(word);
           return this.styleSubcommandText(word);
@@ -690,7 +694,8 @@ var require_help = __commonJS({
       formatItem(term, termWidth, description, helper) {
         const itemIndent = 2;
         const itemIndentStr = " ".repeat(itemIndent);
-        if (!description) return itemIndentStr + term;
+        if (!description)
+          return itemIndentStr + term;
         const paddedTerm = term.padEnd(
           termWidth + term.length - helper.displayWidth(term)
         );
@@ -719,7 +724,8 @@ ${itemIndentStr}`);
        * @returns {string}
        */
       boxWrap(str, width) {
-        if (width < this.minWidthToWrap) return str;
+        if (width < this.minWidthToWrap)
+          return str;
         const rawLines = str.split(/\r\n|\n/);
         const chunkPattern = /[\s]*[^\s]+/g;
         const wrappedLines = [];
@@ -1003,7 +1009,8 @@ var require_option = __commonJS({
        */
       valueFromOption(value, option) {
         const optionKey = option.attributeName();
-        if (!this.dualOptions.has(optionKey)) return true;
+        if (!this.dualOptions.has(optionKey))
+          return true;
         const preset = this.negativeOptions.get(optionKey).presetArg;
         const negativeValue = preset !== void 0 ? preset : false;
         return option.negate === (negativeValue === value);
@@ -1020,8 +1027,10 @@ var require_option = __commonJS({
       const shortFlagExp = /^-[^-]$/;
       const longFlagExp = /^--[^-]/;
       const flagParts = flags.split(/[ |,]+/).concat("guard");
-      if (shortFlagExp.test(flagParts[0])) shortFlag = flagParts.shift();
-      if (longFlagExp.test(flagParts[0])) longFlag = flagParts.shift();
+      if (shortFlagExp.test(flagParts[0]))
+        shortFlag = flagParts.shift();
+      if (longFlagExp.test(flagParts[0]))
+        longFlag = flagParts.shift();
       if (!shortFlag && shortFlagExp.test(flagParts[0]))
         shortFlag = flagParts.shift();
       if (!shortFlag && longFlagExp.test(flagParts[0])) {
@@ -1096,7 +1105,8 @@ var require_suggestSimilar = __commonJS({
       return d[a.length][b.length];
     }
     function suggestSimilar(word, candidates) {
-      if (!candidates || candidates.length === 0) return "";
+      if (!candidates || candidates.length === 0)
+        return "";
       candidates = Array.from(new Set(candidates));
       const searchingOptions = word.startsWith("--");
       if (searchingOptions) {
@@ -1107,7 +1117,8 @@ var require_suggestSimilar = __commonJS({
       let bestDistance = maxDistance;
       const minSimilarity = 0.4;
       candidates.forEach((candidate) => {
-        if (candidate.length <= 1) return;
+        if (candidate.length <= 1)
+          return;
         const distance = editDistance(word, candidate);
         const length = Math.max(word.length, candidate.length);
         const similarity = (length - distance) / length;
@@ -1278,14 +1289,17 @@ var require_command = __commonJS({
           cmd.description(desc);
           cmd._executableHandler = true;
         }
-        if (opts.isDefault) this._defaultCommandName = cmd._name;
+        if (opts.isDefault)
+          this._defaultCommandName = cmd._name;
         cmd._hidden = !!(opts.noHelp || opts.hidden);
         cmd._executableFile = opts.executableFile || null;
-        if (args) cmd.arguments(args);
+        if (args)
+          cmd.arguments(args);
         this._registerCommand(cmd);
         cmd.parent = this;
         cmd.copyInheritedSettings(this);
-        if (desc) return this;
+        if (desc)
+          return this;
         return cmd;
       }
       /**
@@ -1317,7 +1331,8 @@ var require_command = __commonJS({
        * @return {(Command | object)} `this` command for chaining, or stored configuration
        */
       configureHelp(configuration) {
-        if (configuration === void 0) return this._helpConfiguration;
+        if (configuration === void 0)
+          return this._helpConfiguration;
         this._helpConfiguration = configuration;
         return this;
       }
@@ -1344,7 +1359,8 @@ var require_command = __commonJS({
        * @return {(Command | object)} `this` command for chaining, or stored configuration
        */
       configureOutput(configuration) {
-        if (configuration === void 0) return this._outputConfiguration;
+        if (configuration === void 0)
+          return this._outputConfiguration;
         Object.assign(this._outputConfiguration, configuration);
         return this;
       }
@@ -1355,7 +1371,8 @@ var require_command = __commonJS({
        * @return {Command} `this` command for chaining
        */
       showHelpAfterError(displayHelp = true) {
-        if (typeof displayHelp !== "string") displayHelp = !!displayHelp;
+        if (typeof displayHelp !== "string")
+          displayHelp = !!displayHelp;
         this._showHelpAfterError = displayHelp;
         return this;
       }
@@ -1384,8 +1401,10 @@ var require_command = __commonJS({
 - specify the name in Command constructor or using .name()`);
         }
         opts = opts || {};
-        if (opts.isDefault) this._defaultCommandName = cmd._name;
-        if (opts.noHelp || opts.hidden) cmd._hidden = true;
+        if (opts.isDefault)
+          this._defaultCommandName = cmd._name;
+        if (opts.noHelp || opts.hidden)
+          cmd._hidden = true;
         this._registerCommand(cmd);
         cmd.parent = this;
         cmd._checkForBrokenPassThrough();
@@ -1491,8 +1510,10 @@ var require_command = __commonJS({
         const helpDescription = description ?? "display help for command";
         const helpCommand = this.createCommand(helpName);
         helpCommand.helpOption(false);
-        if (helpArgs) helpCommand.arguments(helpArgs);
-        if (helpDescription) helpCommand.description(helpDescription);
+        if (helpArgs)
+          helpCommand.arguments(helpArgs);
+        if (helpDescription)
+          helpCommand.description(helpDescription);
         this._addImplicitHelpCommand = true;
         this._helpCommand = helpCommand;
         return this;
@@ -2125,7 +2146,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {string} subcommandName
        */
       _checkForMissingExecutable(executableFile, executableDir, subcommandName) {
-        if (fs5.existsSync(executableFile)) return;
+        if (fs5.existsSync(executableFile))
+          return;
         const executableDirMessage = executableDir ? `searched for local subcommand relative to directory '${executableDir}'` : "no directory for search for local subcommand, use .executableDir() to supply a custom directory";
         const executableMissing = `'${executableFile}' does not exist
  - if '${subcommandName}' is not meant to be an executable command, remove description parameter from '.command()' and use '.description()' instead
@@ -2144,12 +2166,15 @@ Expecting one of '${allowedValues.join("', '")}'`);
         const sourceExt = [".js", ".ts", ".tsx", ".mjs", ".cjs"];
         function findFile(baseDir, baseName) {
           const localBin = path5.resolve(baseDir, baseName);
-          if (fs5.existsSync(localBin)) return localBin;
-          if (sourceExt.includes(path5.extname(baseName))) return void 0;
+          if (fs5.existsSync(localBin))
+            return localBin;
+          if (sourceExt.includes(path5.extname(baseName)))
+            return void 0;
           const foundExt = sourceExt.find(
             (ext) => fs5.existsSync(`${localBin}${ext}`)
           );
-          if (foundExt) return `${localBin}${foundExt}`;
+          if (foundExt)
+            return `${localBin}${foundExt}`;
           return void 0;
         }
         this._checkForMissingMandatoryOptions();
@@ -2258,7 +2283,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        */
       _dispatchSubcommand(commandName, operands, unknown) {
         const subCommand = this._findCommand(commandName);
-        if (!subCommand) this.help({ error: true });
+        if (!subCommand)
+          this.help({ error: true });
         subCommand._prepareForParse();
         let promiseChain;
         promiseChain = this._chainOrCallSubCommandHook(
@@ -2502,7 +2528,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {Command | undefined}
        */
       _findCommand(name) {
-        if (!name) return void 0;
+        if (!name)
+          return void 0;
         return this.commands.find(
           (cmd) => cmd._name === name || cmd._aliases.includes(name)
         );
@@ -2597,7 +2624,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
         while (args.length) {
           const arg = args.shift();
           if (arg === "--") {
-            if (dest === unknown) dest.push(arg);
+            if (dest === unknown)
+              dest.push(arg);
             dest.push(...args);
             break;
           }
@@ -2611,7 +2639,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
             if (option) {
               if (option.required) {
                 const value = args.shift();
-                if (value === void 0) this.optionMissingArgument(option);
+                if (value === void 0)
+                  this.optionMissingArgument(option);
                 this.emit(`option:${option.name()}`, value);
               } else if (option.optional) {
                 let value = null;
@@ -2652,21 +2681,25 @@ Expecting one of '${allowedValues.join("', '")}'`);
           if ((this._enablePositionalOptions || this._passThroughOptions) && operands.length === 0 && unknown.length === 0) {
             if (this._findCommand(arg)) {
               operands.push(arg);
-              if (args.length > 0) unknown.push(...args);
+              if (args.length > 0)
+                unknown.push(...args);
               break;
             } else if (this._getHelpCommand() && arg === this._getHelpCommand().name()) {
               operands.push(arg);
-              if (args.length > 0) operands.push(...args);
+              if (args.length > 0)
+                operands.push(...args);
               break;
             } else if (this._defaultCommandName) {
               unknown.push(arg);
-              if (args.length > 0) unknown.push(...args);
+              if (args.length > 0)
+                unknown.push(...args);
               break;
             }
           }
           if (this._passThroughOptions) {
             dest.push(arg);
-            if (args.length > 0) dest.push(...args);
+            if (args.length > 0)
+              dest.push(...args);
             break;
           }
           dest.push(arg);
@@ -2845,7 +2878,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @private
        */
       unknownOption(flag) {
-        if (this._allowUnknownOption) return;
+        if (this._allowUnknownOption)
+          return;
         let suggestion = "";
         if (flag.startsWith("--") && this._showSuggestionAfterError) {
           let candidateFlags = [];
@@ -2867,7 +2901,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @private
        */
       _excessArguments(receivedArgs) {
-        if (this._allowExcessArguments) return;
+        if (this._allowExcessArguments)
+          return;
         const expected = this.registeredArguments.length;
         const s = expected === 1 ? "" : "s";
         const forSubcommand = this.parent ? ` for '${this.name()}'` : "";
@@ -2886,7 +2921,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
           const candidateNames = [];
           this.createHelp().visibleCommands(this).forEach((command) => {
             candidateNames.push(command.name());
-            if (command.alias()) candidateNames.push(command.alias());
+            if (command.alias())
+              candidateNames.push(command.alias());
           });
           suggestion = suggestSimilar(unknownName, candidateNames);
         }
@@ -2906,7 +2942,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {(this | string | undefined)} `this` command for chaining, or version string if no arguments
        */
       version(str, flags, description) {
-        if (str === void 0) return this._version;
+        if (str === void 0)
+          return this._version;
         this._version = str;
         flags = flags || "-V, --version";
         description = description || "output the version number";
@@ -2943,7 +2980,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {(string|Command)}
        */
       summary(str) {
-        if (str === void 0) return this._summary;
+        if (str === void 0)
+          return this._summary;
         this._summary = str;
         return this;
       }
@@ -2956,7 +2994,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {(string|Command)}
        */
       alias(alias) {
-        if (alias === void 0) return this._aliases[0];
+        if (alias === void 0)
+          return this._aliases[0];
         let command = this;
         if (this.commands.length !== 0 && this.commands[this.commands.length - 1]._executableHandler) {
           command = this.commands[this.commands.length - 1];
@@ -2982,7 +3021,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {(string[]|Command)}
        */
       aliases(aliases) {
-        if (aliases === void 0) return this._aliases;
+        if (aliases === void 0)
+          return this._aliases;
         aliases.forEach((alias) => this.alias(alias));
         return this;
       }
@@ -2994,7 +3034,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        */
       usage(str) {
         if (str === void 0) {
-          if (this._usage) return this._usage;
+          if (this._usage)
+            return this._usage;
           const args = this.registeredArguments.map((arg) => {
             return humanReadableArgName(arg);
           });
@@ -3014,7 +3055,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {(string|Command)}
        */
       name(str) {
-        if (str === void 0) return this._name;
+        if (str === void 0)
+          return this._name;
         this._name = str;
         return this;
       }
@@ -3046,7 +3088,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @return {(string|null|Command)}
        */
       executableDir(path6) {
-        if (path6 === void 0) return this._executableDir;
+        if (path6 === void 0)
+          return this._executableDir;
         this._executableDir = path6;
         return this;
       }
@@ -3065,7 +3108,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
           outputHasColors: context.hasColors
         });
         const text = helper.formatHelp(this, helper);
-        if (context.hasColors) return text;
+        if (context.hasColors)
+          return text;
         return this._outputConfiguration.stripColor(text);
       }
       /**
@@ -3095,7 +3139,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
           helpWidth = this._outputConfiguration.getOutHelpWidth();
         }
         const write = (str) => {
-          if (!hasColors) str = this._outputConfiguration.stripColor(str);
+          if (!hasColors)
+            str = this._outputConfiguration.stripColor(str);
           return baseWrite(str);
         };
         return { error, write, hasColors, helpWidth };
@@ -3335,8 +3380,9 @@ var require_options = __commonJS({
       __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
           s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
+          for (var p in s)
+            if (Object.prototype.hasOwnProperty.call(s, p))
+              t[p] = s[p];
         }
         return t;
       };
@@ -3398,12 +3444,14 @@ var require_lib = __commonJS({
 var require_node = __commonJS({
   "node_modules/domhandler/lib/node.js"(exports2) {
     "use strict";
-    var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
+    var __extends = exports2 && exports2.__extends || /* @__PURE__ */ function() {
       var extendStatics = function(d, b) {
         extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
           d2.__proto__ = b2;
         } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+          for (var p in b2)
+            if (Object.prototype.hasOwnProperty.call(b2, p))
+              d2[p] = b2[p];
         };
         return extendStatics(d, b);
       };
@@ -3416,13 +3464,14 @@ var require_node = __commonJS({
         }
         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
       };
-    })();
+    }();
     var __assign = exports2 && exports2.__assign || function() {
       __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
           s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
+          for (var p in s)
+            if (Object.prototype.hasOwnProperty.call(s, p))
+              t[p] = s[p];
         }
         return t;
       };
@@ -3433,7 +3482,7 @@ var require_node = __commonJS({
     var domelementtype_1 = require_lib();
     var Node = (
       /** @class */
-      (function() {
+      function() {
         function Node2() {
           this.parent = null;
           this.prev = null;
@@ -3491,12 +3540,12 @@ var require_node = __commonJS({
           return cloneNode(this, recursive);
         };
         return Node2;
-      })()
+      }()
     );
     exports2.Node = Node;
     var DataNode = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(DataNode2, _super);
         function DataNode2(data) {
           var _this = _super.call(this) || this;
@@ -3518,12 +3567,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return DataNode2;
-      })(Node)
+      }(Node)
     );
     exports2.DataNode = DataNode;
     var Text = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(Text2, _super);
         function Text2() {
           var _this = _super !== null && _super.apply(this, arguments) || this;
@@ -3538,12 +3587,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return Text2;
-      })(DataNode)
+      }(DataNode)
     );
     exports2.Text = Text;
     var Comment = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(Comment2, _super);
         function Comment2() {
           var _this = _super !== null && _super.apply(this, arguments) || this;
@@ -3558,12 +3607,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return Comment2;
-      })(DataNode)
+      }(DataNode)
     );
     exports2.Comment = Comment;
     var ProcessingInstruction = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(ProcessingInstruction2, _super);
         function ProcessingInstruction2(name, data) {
           var _this = _super.call(this, data) || this;
@@ -3579,12 +3628,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return ProcessingInstruction2;
-      })(DataNode)
+      }(DataNode)
     );
     exports2.ProcessingInstruction = ProcessingInstruction;
     var NodeWithChildren = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(NodeWithChildren2, _super);
         function NodeWithChildren2(children) {
           var _this = _super.call(this) || this;
@@ -3624,12 +3673,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return NodeWithChildren2;
-      })(Node)
+      }(Node)
     );
     exports2.NodeWithChildren = NodeWithChildren;
     var CDATA = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(CDATA2, _super);
         function CDATA2() {
           var _this = _super !== null && _super.apply(this, arguments) || this;
@@ -3644,12 +3693,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return CDATA2;
-      })(NodeWithChildren)
+      }(NodeWithChildren)
     );
     exports2.CDATA = CDATA;
     var Document = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(Document2, _super);
         function Document2() {
           var _this = _super !== null && _super.apply(this, arguments) || this;
@@ -3664,12 +3713,12 @@ var require_node = __commonJS({
           configurable: true
         });
         return Document2;
-      })(NodeWithChildren)
+      }(NodeWithChildren)
     );
     exports2.Document = Document;
     var Element = (
       /** @class */
-      (function(_super) {
+      function(_super) {
         __extends(Element2, _super);
         function Element2(name, attribs, children, type) {
           if (children === void 0) {
@@ -3723,7 +3772,7 @@ var require_node = __commonJS({
           configurable: true
         });
         return Element2;
-      })(NodeWithChildren)
+      }(NodeWithChildren)
     );
     exports2.Element = Element;
     function isTag(node) {
@@ -3832,8 +3881,9 @@ var require_node = __commonJS({
 var require_lib2 = __commonJS({
   "node_modules/domhandler/lib/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -3841,12 +3891,15 @@ var require_lib2 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DomHandler = void 0;
@@ -3860,7 +3913,7 @@ var require_lib2 = __commonJS({
     };
     var DomHandler = (
       /** @class */
-      (function() {
+      function() {
         function DomHandler2(callback, options2, elementCB) {
           this.dom = [];
           this.root = new node_js_1.Document(this.dom);
@@ -3980,7 +4033,7 @@ var require_lib2 = __commonJS({
           this.lastNode = null;
         };
         return DomHandler2;
-      })()
+      }()
     );
     exports2.DomHandler = DomHandler;
     exports2.default = DomHandler;
@@ -4083,8 +4136,9 @@ var require_decode_codepoint = __commonJS({
 var require_decode = __commonJS({
   "node_modules/entities/lib/decode.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -4092,20 +4146,24 @@ var require_decode = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -4178,7 +4236,7 @@ var require_decode = __commonJS({
     })(DecodingMode = exports2.DecodingMode || (exports2.DecodingMode = {}));
     var EntityDecoder = (
       /** @class */
-      (function() {
+      function() {
         function EntityDecoder2(decodeTree, emitCodePoint, errors) {
           this.decodeTree = decodeTree;
           this.emitCodePoint = emitCodePoint;
@@ -4340,7 +4398,6 @@ var require_decode = __commonJS({
             case EntityDecoderState.NamedEntity: {
               return this.result !== 0 && (this.decodeMode !== DecodingMode.Attribute || this.result === this.treeIndex) ? this.emitNotTerminatedNamedEntity() : 0;
             }
-            // Otherwise, emit a numeric entity if we have one.
             case EntityDecoderState.NumericDecimal: {
               return this.emitNumericEntity(0, 2);
             }
@@ -4357,7 +4414,7 @@ var require_decode = __commonJS({
           }
         };
         return EntityDecoder2;
-      })()
+      }()
     );
     exports2.EntityDecoder = EntityDecoder;
     function getDecoder(decodeTree) {
@@ -4832,15 +4889,17 @@ var require_lib4 = __commonJS({
       __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
           s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
+          for (var p in s)
+            if (Object.prototype.hasOwnProperty.call(s, p))
+              t[p] = s[p];
         }
         return t;
       };
       return __assign.apply(this, arguments);
     };
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -4848,20 +4907,24 @@ var require_lib4 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -4939,7 +5002,6 @@ var require_lib4 = __commonJS({
       switch (node.type) {
         case ElementType.Root:
           return render(node.children, options2);
-        // @ts-expect-error We don't use `Doctype` yet
         case ElementType.Doctype:
         case ElementType.Directive:
           return renderDirective(node);
@@ -5700,8 +5762,9 @@ var require_feeds = __commonJS({
 var require_lib5 = __commonJS({
   "node_modules/domutils/lib/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -5709,12 +5772,15 @@ var require_lib5 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.hasChildren = exports2.isDocument = exports2.isComment = exports2.isText = exports2.isCDATA = exports2.isTag = void 0;
@@ -5755,15 +5821,17 @@ var require_static = __commonJS({
       __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
           s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
+          for (var p in s)
+            if (Object.prototype.hasOwnProperty.call(s, p))
+              t[p] = s[p];
         }
         return t;
       };
       return __assign.apply(this, arguments);
     };
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -5771,20 +5839,24 @@ var require_static = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -6534,211 +6606,209 @@ var require_parse = __commonJS({
       if (selector.length === selectorIndex) {
         return selectorIndex;
       }
-      loop: while (selectorIndex < selector.length) {
-        var firstChar = selector.charCodeAt(selectorIndex);
-        switch (firstChar) {
-          // Whitespace
-          case 32:
-          case 9:
-          case 10:
-          case 12:
-          case 13: {
-            if (tokens.length === 0 || tokens[0].type !== types_1.SelectorType.Descendant) {
-              ensureNotTraversal();
-              tokens.push({ type: types_1.SelectorType.Descendant });
-            }
-            stripWhitespace(1);
-            break;
-          }
-          // Traversals
-          case 62: {
-            addTraversal(types_1.SelectorType.Child);
-            stripWhitespace(1);
-            break;
-          }
-          case 60: {
-            addTraversal(types_1.SelectorType.Parent);
-            stripWhitespace(1);
-            break;
-          }
-          case 126: {
-            addTraversal(types_1.SelectorType.Sibling);
-            stripWhitespace(1);
-            break;
-          }
-          case 43: {
-            addTraversal(types_1.SelectorType.Adjacent);
-            stripWhitespace(1);
-            break;
-          }
-          // Special attribute selectors: .class, #id
-          case 46: {
-            addSpecialAttribute("class", types_1.AttributeAction.Element);
-            break;
-          }
-          case 35: {
-            addSpecialAttribute("id", types_1.AttributeAction.Equals);
-            break;
-          }
-          case 91: {
-            stripWhitespace(1);
-            var name_1 = void 0;
-            var namespace = null;
-            if (selector.charCodeAt(selectorIndex) === 124) {
-              name_1 = getName(1);
-            } else if (selector.startsWith("*|", selectorIndex)) {
-              namespace = "*";
-              name_1 = getName(2);
-            } else {
-              name_1 = getName(0);
-              if (selector.charCodeAt(selectorIndex) === 124 && selector.charCodeAt(selectorIndex + 1) !== 61) {
-                namespace = name_1;
-                name_1 = getName(1);
+      loop:
+        while (selectorIndex < selector.length) {
+          var firstChar = selector.charCodeAt(selectorIndex);
+          switch (firstChar) {
+            case 32:
+            case 9:
+            case 10:
+            case 12:
+            case 13: {
+              if (tokens.length === 0 || tokens[0].type !== types_1.SelectorType.Descendant) {
+                ensureNotTraversal();
+                tokens.push({ type: types_1.SelectorType.Descendant });
               }
-            }
-            stripWhitespace(0);
-            var action = types_1.AttributeAction.Exists;
-            var possibleAction = actionTypes.get(selector.charCodeAt(selectorIndex));
-            if (possibleAction) {
-              action = possibleAction;
-              if (selector.charCodeAt(selectorIndex + 1) !== 61) {
-                throw new Error("Expected `=`");
-              }
-              stripWhitespace(2);
-            } else if (selector.charCodeAt(selectorIndex) === 61) {
-              action = types_1.AttributeAction.Equals;
               stripWhitespace(1);
-            }
-            var value = "";
-            var ignoreCase = null;
-            if (action !== "exists") {
-              if (isQuote(selector.charCodeAt(selectorIndex))) {
-                var quote = selector.charCodeAt(selectorIndex);
-                var sectionEnd = selectorIndex + 1;
-                while (sectionEnd < selector.length && (selector.charCodeAt(sectionEnd) !== quote || isEscaped(sectionEnd))) {
-                  sectionEnd += 1;
-                }
-                if (selector.charCodeAt(sectionEnd) !== quote) {
-                  throw new Error("Attribute value didn't end");
-                }
-                value = unescapeCSS(selector.slice(selectorIndex + 1, sectionEnd));
-                selectorIndex = sectionEnd + 1;
-              } else {
-                var valueStart = selectorIndex;
-                while (selectorIndex < selector.length && (!isWhitespace(selector.charCodeAt(selectorIndex)) && selector.charCodeAt(selectorIndex) !== 93 || isEscaped(selectorIndex))) {
-                  selectorIndex += 1;
-                }
-                value = unescapeCSS(selector.slice(valueStart, selectorIndex));
-              }
-              stripWhitespace(0);
-              var forceIgnore = selector.charCodeAt(selectorIndex) | 32;
-              if (forceIgnore === 115) {
-                ignoreCase = false;
-                stripWhitespace(1);
-              } else if (forceIgnore === 105) {
-                ignoreCase = true;
-                stripWhitespace(1);
-              }
-            }
-            if (selector.charCodeAt(selectorIndex) !== 93) {
-              throw new Error("Attribute selector didn't terminate");
-            }
-            selectorIndex += 1;
-            var attributeSelector = {
-              type: types_1.SelectorType.Attribute,
-              name: name_1,
-              action,
-              value,
-              namespace,
-              ignoreCase
-            };
-            tokens.push(attributeSelector);
-            break;
-          }
-          case 58: {
-            if (selector.charCodeAt(selectorIndex + 1) === 58) {
-              tokens.push({
-                type: types_1.SelectorType.PseudoElement,
-                name: getName(2).toLowerCase(),
-                data: selector.charCodeAt(selectorIndex) === 40 ? readValueWithParenthesis() : null
-              });
-              continue;
-            }
-            var name_2 = getName(1).toLowerCase();
-            var data = null;
-            if (selector.charCodeAt(selectorIndex) === 40) {
-              if (unpackPseudos.has(name_2)) {
-                if (isQuote(selector.charCodeAt(selectorIndex + 1))) {
-                  throw new Error("Pseudo-selector ".concat(name_2, " cannot be quoted"));
-                }
-                data = [];
-                selectorIndex = parseSelector(data, selector, selectorIndex + 1);
-                if (selector.charCodeAt(selectorIndex) !== 41) {
-                  throw new Error("Missing closing parenthesis in :".concat(name_2, " (").concat(selector, ")"));
-                }
-                selectorIndex += 1;
-              } else {
-                data = readValueWithParenthesis();
-                if (stripQuotesFromPseudos.has(name_2)) {
-                  var quot = data.charCodeAt(0);
-                  if (quot === data.charCodeAt(data.length - 1) && isQuote(quot)) {
-                    data = data.slice(1, -1);
-                  }
-                }
-                data = unescapeCSS(data);
-              }
-            }
-            tokens.push({ type: types_1.SelectorType.Pseudo, name: name_2, data });
-            break;
-          }
-          case 44: {
-            finalizeSubselector();
-            tokens = [];
-            stripWhitespace(1);
-            break;
-          }
-          default: {
-            if (selector.startsWith("/*", selectorIndex)) {
-              var endIndex = selector.indexOf("*/", selectorIndex + 2);
-              if (endIndex < 0) {
-                throw new Error("Comment was not terminated");
-              }
-              selectorIndex = endIndex + 2;
-              if (tokens.length === 0) {
-                stripWhitespace(0);
-              }
               break;
             }
-            var namespace = null;
-            var name_3 = void 0;
-            if (firstChar === 42) {
-              selectorIndex += 1;
-              name_3 = "*";
-            } else if (firstChar === 124) {
-              name_3 = "";
-              if (selector.charCodeAt(selectorIndex + 1) === 124) {
-                addTraversal(types_1.SelectorType.ColumnCombinator);
+            case 62: {
+              addTraversal(types_1.SelectorType.Child);
+              stripWhitespace(1);
+              break;
+            }
+            case 60: {
+              addTraversal(types_1.SelectorType.Parent);
+              stripWhitespace(1);
+              break;
+            }
+            case 126: {
+              addTraversal(types_1.SelectorType.Sibling);
+              stripWhitespace(1);
+              break;
+            }
+            case 43: {
+              addTraversal(types_1.SelectorType.Adjacent);
+              stripWhitespace(1);
+              break;
+            }
+            case 46: {
+              addSpecialAttribute("class", types_1.AttributeAction.Element);
+              break;
+            }
+            case 35: {
+              addSpecialAttribute("id", types_1.AttributeAction.Equals);
+              break;
+            }
+            case 91: {
+              stripWhitespace(1);
+              var name_1 = void 0;
+              var namespace = null;
+              if (selector.charCodeAt(selectorIndex) === 124) {
+                name_1 = getName(1);
+              } else if (selector.startsWith("*|", selectorIndex)) {
+                namespace = "*";
+                name_1 = getName(2);
+              } else {
+                name_1 = getName(0);
+                if (selector.charCodeAt(selectorIndex) === 124 && selector.charCodeAt(selectorIndex + 1) !== 61) {
+                  namespace = name_1;
+                  name_1 = getName(1);
+                }
+              }
+              stripWhitespace(0);
+              var action = types_1.AttributeAction.Exists;
+              var possibleAction = actionTypes.get(selector.charCodeAt(selectorIndex));
+              if (possibleAction) {
+                action = possibleAction;
+                if (selector.charCodeAt(selectorIndex + 1) !== 61) {
+                  throw new Error("Expected `=`");
+                }
                 stripWhitespace(2);
+              } else if (selector.charCodeAt(selectorIndex) === 61) {
+                action = types_1.AttributeAction.Equals;
+                stripWhitespace(1);
+              }
+              var value = "";
+              var ignoreCase = null;
+              if (action !== "exists") {
+                if (isQuote(selector.charCodeAt(selectorIndex))) {
+                  var quote = selector.charCodeAt(selectorIndex);
+                  var sectionEnd = selectorIndex + 1;
+                  while (sectionEnd < selector.length && (selector.charCodeAt(sectionEnd) !== quote || isEscaped(sectionEnd))) {
+                    sectionEnd += 1;
+                  }
+                  if (selector.charCodeAt(sectionEnd) !== quote) {
+                    throw new Error("Attribute value didn't end");
+                  }
+                  value = unescapeCSS(selector.slice(selectorIndex + 1, sectionEnd));
+                  selectorIndex = sectionEnd + 1;
+                } else {
+                  var valueStart = selectorIndex;
+                  while (selectorIndex < selector.length && (!isWhitespace(selector.charCodeAt(selectorIndex)) && selector.charCodeAt(selectorIndex) !== 93 || isEscaped(selectorIndex))) {
+                    selectorIndex += 1;
+                  }
+                  value = unescapeCSS(selector.slice(valueStart, selectorIndex));
+                }
+                stripWhitespace(0);
+                var forceIgnore = selector.charCodeAt(selectorIndex) | 32;
+                if (forceIgnore === 115) {
+                  ignoreCase = false;
+                  stripWhitespace(1);
+                } else if (forceIgnore === 105) {
+                  ignoreCase = true;
+                  stripWhitespace(1);
+                }
+              }
+              if (selector.charCodeAt(selectorIndex) !== 93) {
+                throw new Error("Attribute selector didn't terminate");
+              }
+              selectorIndex += 1;
+              var attributeSelector = {
+                type: types_1.SelectorType.Attribute,
+                name: name_1,
+                action,
+                value,
+                namespace,
+                ignoreCase
+              };
+              tokens.push(attributeSelector);
+              break;
+            }
+            case 58: {
+              if (selector.charCodeAt(selectorIndex + 1) === 58) {
+                tokens.push({
+                  type: types_1.SelectorType.PseudoElement,
+                  name: getName(2).toLowerCase(),
+                  data: selector.charCodeAt(selectorIndex) === 40 ? readValueWithParenthesis() : null
+                });
+                continue;
+              }
+              var name_2 = getName(1).toLowerCase();
+              var data = null;
+              if (selector.charCodeAt(selectorIndex) === 40) {
+                if (unpackPseudos.has(name_2)) {
+                  if (isQuote(selector.charCodeAt(selectorIndex + 1))) {
+                    throw new Error("Pseudo-selector ".concat(name_2, " cannot be quoted"));
+                  }
+                  data = [];
+                  selectorIndex = parseSelector(data, selector, selectorIndex + 1);
+                  if (selector.charCodeAt(selectorIndex) !== 41) {
+                    throw new Error("Missing closing parenthesis in :".concat(name_2, " (").concat(selector, ")"));
+                  }
+                  selectorIndex += 1;
+                } else {
+                  data = readValueWithParenthesis();
+                  if (stripQuotesFromPseudos.has(name_2)) {
+                    var quot = data.charCodeAt(0);
+                    if (quot === data.charCodeAt(data.length - 1) && isQuote(quot)) {
+                      data = data.slice(1, -1);
+                    }
+                  }
+                  data = unescapeCSS(data);
+                }
+              }
+              tokens.push({ type: types_1.SelectorType.Pseudo, name: name_2, data });
+              break;
+            }
+            case 44: {
+              finalizeSubselector();
+              tokens = [];
+              stripWhitespace(1);
+              break;
+            }
+            default: {
+              if (selector.startsWith("/*", selectorIndex)) {
+                var endIndex = selector.indexOf("*/", selectorIndex + 2);
+                if (endIndex < 0) {
+                  throw new Error("Comment was not terminated");
+                }
+                selectorIndex = endIndex + 2;
+                if (tokens.length === 0) {
+                  stripWhitespace(0);
+                }
                 break;
               }
-            } else if (reName.test(selector.slice(selectorIndex))) {
-              name_3 = getName(0);
-            } else {
-              break loop;
-            }
-            if (selector.charCodeAt(selectorIndex) === 124 && selector.charCodeAt(selectorIndex + 1) !== 124) {
-              namespace = name_3;
-              if (selector.charCodeAt(selectorIndex + 1) === 42) {
+              var namespace = null;
+              var name_3 = void 0;
+              if (firstChar === 42) {
+                selectorIndex += 1;
                 name_3 = "*";
-                selectorIndex += 2;
+              } else if (firstChar === 124) {
+                name_3 = "";
+                if (selector.charCodeAt(selectorIndex + 1) === 124) {
+                  addTraversal(types_1.SelectorType.ColumnCombinator);
+                  stripWhitespace(2);
+                  break;
+                }
+              } else if (reName.test(selector.slice(selectorIndex))) {
+                name_3 = getName(0);
               } else {
-                name_3 = getName(1);
+                break loop;
               }
+              if (selector.charCodeAt(selectorIndex) === 124 && selector.charCodeAt(selectorIndex + 1) !== 124) {
+                namespace = name_3;
+                if (selector.charCodeAt(selectorIndex + 1) === 42) {
+                  name_3 = "*";
+                  selectorIndex += 2;
+                } else {
+                  name_3 = getName(1);
+                }
+              }
+              tokens.push(name_3 === "*" ? { type: types_1.SelectorType.Universal, namespace } : { type: types_1.SelectorType.Tag, name: name_3, namespace });
             }
-            tokens.push(name_3 === "*" ? { type: types_1.SelectorType.Universal, namespace } : { type: types_1.SelectorType.Tag, name: name_3, namespace });
           }
         }
-      }
       finalizeSubselector();
       return selectorIndex;
     }
@@ -6750,12 +6820,14 @@ var require_stringify2 = __commonJS({
   "node_modules/css-what/lib/commonjs/stringify.js"(exports2) {
     "use strict";
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-          ar[i] = from[i];
+      if (pack || arguments.length === 2)
+        for (var i = 0, l = from.length, ar; i < l; i++) {
+          if (ar || !(i in from)) {
+            if (!ar)
+              ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+          }
         }
-      }
       return to.concat(ar || Array.prototype.slice.call(from));
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -6793,7 +6865,6 @@ var require_stringify2 = __commonJS({
     exports2.stringify = stringify;
     function stringifyToken(token, index, arr) {
       switch (token.type) {
-        // Simple types
         case types_1.SelectorType.Child:
           return index === 0 ? "> " : " > ";
         case types_1.SelectorType.Parent:
@@ -6873,8 +6944,9 @@ var require_stringify2 = __commonJS({
 var require_commonjs = __commonJS({
   "node_modules/css-what/lib/commonjs/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -6882,12 +6954,15 @@ var require_commonjs = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.stringify = exports2.parse = exports2.isTraversal = void 0;
@@ -7640,12 +7715,14 @@ var require_subselects = __commonJS({
   "node_modules/css-select/lib/pseudo-selectors/subselects.js"(exports2) {
     "use strict";
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-          ar[i] = from[i];
+      if (pack || arguments.length === 2)
+        for (var i = 0, l = from.length, ar; i < l; i++) {
+          if (ar || !(i in from)) {
+            if (!ar)
+              ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+          }
         }
-      }
       return to.concat(ar || Array.prototype.slice.call(from));
     };
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -7835,7 +7912,6 @@ var require_general = __commonJS({
         case css_what_1.SelectorType.Pseudo: {
           return (0, index_js_1.compilePseudoSelector)(next, selector, options2, context, compileToken);
         }
-        // Tags
         case css_what_1.SelectorType.Tag: {
           if (selector.namespace != null) {
             throw new Error("Namespaced tag names are not yet supported by css-select");
@@ -7848,7 +7924,6 @@ var require_general = __commonJS({
             return adapter.getName(elem) === name_1 && next(elem);
           };
         }
-        // Traversal
         case css_what_1.SelectorType.Descendant: {
           if (options2.cacheResults === false || typeof WeakSet === "undefined") {
             return function descendant(elem) {
@@ -7949,8 +8024,9 @@ var require_general = __commonJS({
 var require_compile2 = __commonJS({
   "node_modules/css-select/lib/compile.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -7958,20 +8034,24 @@ var require_compile2 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -8081,8 +8161,9 @@ var require_compile2 = __commonJS({
 var require_lib7 = __commonJS({
   "node_modules/css-select/lib/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -8090,20 +8171,24 @@ var require_lib7 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -8286,15 +8371,17 @@ var require_lib8 = __commonJS({
       __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
           s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
+          for (var p in s)
+            if (Object.prototype.hasOwnProperty.call(s, p))
+              t[p] = s[p];
         }
         return t;
       };
       return __assign.apply(this, arguments);
     };
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -8302,31 +8389,37 @@ var require_lib8 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
     };
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-          ar[i] = from[i];
+      if (pack || arguments.length === 2)
+        for (var i = 0, l = from.length, ar; i < l; i++) {
+          if (ar || !(i in from)) {
+            if (!ar)
+              ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+          }
         }
-      }
       return to.concat(ar || Array.prototype.slice.call(from));
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8564,8 +8657,9 @@ var require_lib8 = __commonJS({
 var require_traversing = __commonJS({
   "node_modules/cheerio/lib/api/traversing.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -8573,31 +8667,37 @@ var require_traversing = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
     };
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-          ar[i] = from[i];
+      if (pack || arguments.length === 2)
+        for (var i = 0, l = from.length, ar; i < l; i++) {
+          if (ar || !(i in from)) {
+            if (!ar)
+              ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+          }
         }
-      }
       return to.concat(ar || Array.prototype.slice.call(from));
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -8997,12 +9097,14 @@ var require_manipulation2 = __commonJS({
   "node_modules/cheerio/lib/api/manipulation.js"(exports2) {
     "use strict";
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-          ar[i] = from[i];
+      if (pack || arguments.length === 2)
+        for (var i = 0, l = from.length, ar; i < l; i++) {
+          if (ar || !(i in from)) {
+            if (!ar)
+              ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+          }
         }
-      }
       return to.concat(ar || Array.prototype.slice.call(from));
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -9493,8 +9595,9 @@ var require_forms = __commonJS({
 var require_cheerio = __commonJS({
   "node_modules/cheerio/lib/cheerio.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -9502,20 +9605,24 @@ var require_cheerio = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -9529,7 +9636,7 @@ var require_cheerio = __commonJS({
     var Forms = __importStar(require_forms());
     var Cheerio = (
       /** @class */
-      /* @__PURE__ */ (function() {
+      /* @__PURE__ */ function() {
         function Cheerio2(elements, root, options2) {
           this.length = 0;
           this.options = options2;
@@ -9542,7 +9649,7 @@ var require_cheerio = __commonJS({
           }
         }
         return Cheerio2;
-      })()
+      }()
     );
     exports2.Cheerio = Cheerio;
     Cheerio.prototype.cheerio = "[cheerio object]";
@@ -9556,12 +9663,14 @@ var require_cheerio = __commonJS({
 var require_load = __commonJS({
   "node_modules/cheerio/lib/load.js"(exports2) {
     "use strict";
-    var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
+    var __extends = exports2 && exports2.__extends || /* @__PURE__ */ function() {
       var extendStatics = function(d, b) {
         extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
           d2.__proto__ = b2;
         } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+          for (var p in b2)
+            if (Object.prototype.hasOwnProperty.call(b2, p))
+              d2[p] = b2[p];
         };
         return extendStatics(d, b);
       };
@@ -9574,20 +9683,22 @@ var require_load = __commonJS({
         }
         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
       };
-    })();
+    }();
     var __assign = exports2 && exports2.__assign || function() {
       __assign = Object.assign || function(t) {
         for (var s, i = 1, n = arguments.length; i < n; i++) {
           s = arguments[i];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t[p] = s[p];
+          for (var p in s)
+            if (Object.prototype.hasOwnProperty.call(s, p))
+              t[p] = s[p];
         }
         return t;
       };
       return __assign.apply(this, arguments);
     };
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -9595,20 +9706,24 @@ var require_load = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -9631,7 +9746,7 @@ var require_load = __commonJS({
         var initialRoot = parse2(content, internalOpts, isDocument, null);
         var LoadedCheerio = (
           /** @class */
-          (function(_super) {
+          function(_super) {
             __extends(LoadedCheerio2, _super);
             function LoadedCheerio2() {
               return _super !== null && _super.apply(this, arguments) || this;
@@ -9648,7 +9763,7 @@ var require_load = __commonJS({
               return render(dom, this.options);
             };
             return LoadedCheerio2;
-          })(cheerio_js_1.Cheerio)
+          }(cheerio_js_1.Cheerio)
         );
         function initialize(selector, context, root, opts) {
           if (root === void 0) {
@@ -10501,7 +10616,6 @@ var require_decode2 = __commonJS({
           case EntityDecoderState.NamedEntity: {
             return this.result !== 0 && (this.decodeMode !== DecodingMode.Attribute || this.result === this.treeIndex) ? this.emitNotTerminatedNamedEntity() : 0;
           }
-          // Otherwise, emit a numeric entity if we have one.
           case EntityDecoderState.NumericDecimal: {
             return this.emitNumericEntity(0, 2);
           }
@@ -17538,7 +17652,6 @@ var require_parser = __commonJS({
     }
     function startTagInTemplate(p, token) {
       switch (token.tagID) {
-        // First, handle tags that can start without a mode change
         case html_js_1.TAG_ID.BASE:
         case html_js_1.TAG_ID.BASEFONT:
         case html_js_1.TAG_ID.BGSOUND:
@@ -17552,7 +17665,6 @@ var require_parser = __commonJS({
           startTagInHead(p, token);
           break;
         }
-        // Re-process the token in the appropriate mode
         case html_js_1.TAG_ID.CAPTION:
         case html_js_1.TAG_ID.COLGROUP:
         case html_js_1.TAG_ID.TBODY:
@@ -18229,12 +18341,14 @@ var require_parse5_adapter = __commonJS({
   "node_modules/cheerio/lib/parsers/parse5-adapter.js"(exports2) {
     "use strict";
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-          ar[i] = from[i];
+      if (pack || arguments.length === 2)
+        for (var i = 0, l = from.length, ar; i < l; i++) {
+          if (ar || !(i in from)) {
+            if (!ar)
+              ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+          }
         }
-      }
       return to.concat(ar || Array.prototype.slice.call(from));
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -18374,7 +18488,7 @@ var require_Tokenizer = __commonJS({
     };
     var Tokenizer = (
       /** @class */
-      (function() {
+      function() {
         function Tokenizer2(_a, cbs) {
           var _b = _a.xmlMode, xmlMode = _b === void 0 ? false : _b, _c = _a.decodeEntities, decodeEntities = _c === void 0 ? true : _c;
           this.cbs = cbs;
@@ -19039,7 +19153,7 @@ var require_Tokenizer = __commonJS({
           }
         };
         return Tokenizer2;
-      })()
+      }()
     );
     exports2.default = Tokenizer;
   }
@@ -19049,8 +19163,9 @@ var require_Tokenizer = __commonJS({
 var require_Parser = __commonJS({
   "node_modules/htmlparser2/lib/Parser.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -19058,20 +19173,24 @@ var require_Parser = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -19178,7 +19297,7 @@ var require_Parser = __commonJS({
     var reNameEnd = /\s|\//;
     var Parser = (
       /** @class */
-      (function() {
+      function() {
         function Parser2(cbs, options2) {
           if (options2 === void 0) {
             options2 = {};
@@ -19471,7 +19590,7 @@ var require_Parser = __commonJS({
           this.end(chunk);
         };
         return Parser2;
-      })()
+      }()
     );
     exports2.Parser = Parser;
   }
@@ -19481,8 +19600,9 @@ var require_Parser = __commonJS({
 var require_lib9 = __commonJS({
   "node_modules/htmlparser2/lib/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -19490,20 +19610,24 @@ var require_lib9 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -19567,8 +19691,9 @@ var require_lib9 = __commonJS({
 var require_lib10 = __commonJS({
   "node_modules/cheerio/lib/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
@@ -19576,23 +19701,29 @@ var require_lib10 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
+    });
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
+    } : function(o, v) {
       o["default"] = v;
     });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     var __importStar = exports2 && exports2.__importStar || function(mod) {
-      if (mod && mod.__esModule) return mod;
+      if (mod && mod.__esModule)
+        return mod;
       var result = {};
       if (mod != null) {
-        for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+        for (var k in mod)
+          if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k))
+            __createBinding(result, mod, k);
       }
       __setModuleDefault(result, mod);
       return result;
@@ -19641,12 +19772,15 @@ var require_lib11 = __commonJS({
       value: true
     });
     function _objectWithoutPropertiesLoose(r, e) {
-      if (null == r) return {};
+      if (null == r)
+        return {};
       var t = {};
-      for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
-        if (-1 !== e.indexOf(n)) continue;
-        t[n] = r[n];
-      }
+      for (var n in r)
+        if ({}.hasOwnProperty.call(r, n)) {
+          if (-1 !== e.indexOf(n))
+            continue;
+          t[n] = r[n];
+        }
       return t;
     }
     var Position = class {
@@ -20099,7 +20233,8 @@ var require_lib11 = __commonJS({
         throw new Error("The `annexB` option can only be set to `false`.");
       }
       for (const key of Object.keys(options2)) {
-        if (opts[key] != null) options2[key] = opts[key];
+        if (opts[key] != null)
+          options2[key] = opts[key];
       }
       if (options2.startLine === 1) {
         if (opts.startIndex == null && options2.startColumn > 0) {
@@ -20330,7 +20465,8 @@ var require_lib11 = __commonJS({
         }
       }
       nameIsConstructor(key) {
-        if (key.type === "Literal") return key.value === "constructor";
+        if (key.type === "Literal")
+          return key.value === "constructor";
         return super.nameIsConstructor(key);
       }
       parseClassProperty(...args) {
@@ -21111,29 +21247,41 @@ var require_lib11 = __commonJS({
       let pos = 65536;
       for (let i = 0, length = set.length; i < length; i += 2) {
         pos += set[i];
-        if (pos > code2) return false;
+        if (pos > code2)
+          return false;
         pos += set[i + 1];
-        if (pos >= code2) return true;
+        if (pos >= code2)
+          return true;
       }
       return false;
     }
     function isIdentifierStart(code2) {
-      if (code2 < 65) return code2 === 36;
-      if (code2 <= 90) return true;
-      if (code2 < 97) return code2 === 95;
-      if (code2 <= 122) return true;
+      if (code2 < 65)
+        return code2 === 36;
+      if (code2 <= 90)
+        return true;
+      if (code2 < 97)
+        return code2 === 95;
+      if (code2 <= 122)
+        return true;
       if (code2 <= 65535) {
         return code2 >= 170 && nonASCIIidentifierStart.test(String.fromCharCode(code2));
       }
       return isInAstralSet(code2, astralIdentifierStartCodes);
     }
     function isIdentifierChar(code2) {
-      if (code2 < 48) return code2 === 36;
-      if (code2 < 58) return true;
-      if (code2 < 65) return false;
-      if (code2 <= 90) return true;
-      if (code2 < 97) return code2 === 95;
-      if (code2 <= 122) return true;
+      if (code2 < 48)
+        return code2 === 36;
+      if (code2 < 58)
+        return true;
+      if (code2 < 65)
+        return false;
+      if (code2 <= 90)
+        return true;
+      if (code2 < 97)
+        return code2 === 95;
+      if (code2 <= 122)
+        return true;
       if (code2 <= 65535) {
         return code2 >= 170 && nonASCIIidentifier.test(String.fromCharCode(code2));
       }
@@ -21266,7 +21414,8 @@ var require_lib11 = __commonJS({
             this.checkRedeclarationInScope(scope, name, bindingType, loc);
             scope.names.set(name, (scope.names.get(name) || 0) | 1);
             this.maybeExportDefined(scope, name);
-            if (scope.flags & 1667) break;
+            if (scope.flags & 1667)
+              break;
           }
         }
         if (this.parser.inModule && scope.flags & 1) {
@@ -21286,7 +21435,8 @@ var require_lib11 = __commonJS({
         }
       }
       isRedeclaredInScope(scope, name, bindingType) {
-        if (!(bindingType & 1)) return false;
+        if (!(bindingType & 1))
+          return false;
         if (bindingType & 8) {
           return scope.names.has(name);
         }
@@ -21350,7 +21500,8 @@ var require_lib11 = __commonJS({
         super.declareName(name, bindingType, loc);
       }
       isRedeclaredInScope(scope, name, bindingType) {
-        if (super.isRedeclaredInScope(scope, name, bindingType)) return true;
+        if (super.isRedeclaredInScope(scope, name, bindingType))
+          return true;
         if (bindingType & 2048 && !scope.declareFunctions.has(name)) {
           const type = scope.names.get(name);
           return (type & 4) > 0 || (type & 2) > 0;
@@ -21500,7 +21651,8 @@ var require_lib11 = __commonJS({
       addComment(comment) {
         if (this.flowPragma === void 0) {
           const matches = FLOW_PRAGMA_REGEX.exec(comment.value);
-          if (!matches) ;
+          if (!matches)
+            ;
           else if (matches[1] === "flow") {
             this.flowPragma = "flow";
           } else if (matches[1] === "noflow") {
@@ -21782,7 +21934,8 @@ var require_lib11 = __commonJS({
         }
       }
       checkReservedType(word, startLoc, declaration) {
-        if (!reservedTypes.has(word)) return;
+        if (!reservedTypes.has(word))
+          return;
         this.raise(declaration ? FlowErrors.AssignReservedType : FlowErrors.UnexpectedReservedType, startLoc, {
           reservedType: word
         });
@@ -21880,7 +22033,8 @@ var require_lib11 = __commonJS({
         }
       }
       flowParseTypeParameterInstantiationInExpression() {
-        if (this.reScan_lt() !== 47) return;
+        if (this.reScan_lt() !== 47)
+          return;
         return this.flowParseTypeParameterInstantiation();
       }
       flowParseTypeParameterInstantiation() {
@@ -21908,7 +22062,8 @@ var require_lib11 = __commonJS({
         return this.finishNode(node, "TypeParameterInstantiation");
       }
       flowParseTypeParameterInstantiationCallOrNew() {
-        if (this.reScan_lt() !== 47) return;
+        if (this.reScan_lt() !== 47)
+          return;
         const node = this.startNode();
         const oldInType = this.state.inType;
         node.params = [];
@@ -22157,7 +22312,8 @@ var require_lib11 = __commonJS({
               this.raise(FlowErrors.ThisParamBannedInConstructor, node.value.this);
             }
           } else {
-            if (kind !== "init") this.unexpected();
+            if (kind !== "init")
+              this.unexpected();
             node.method = false;
             if (this.eat(17)) {
               optional = true;
@@ -22219,7 +22375,8 @@ var require_lib11 = __commonJS({
         this.expect(0);
         while (this.state.pos < this.length && !this.match(3)) {
           node.types.push(this.flowParseType());
-          if (this.match(3)) break;
+          if (this.match(3))
+            break;
           this.expect(12);
         }
         this.expect(3);
@@ -22632,7 +22789,8 @@ var require_lib11 = __commonJS({
         return super.parseExportDefaultExpression();
       }
       parseConditional(expr, startLoc, refExpressionErrors) {
-        if (!this.match(17)) return expr;
+        if (!this.match(17))
+          return expr;
         if (this.state.maybeInArrowParameters) {
           const nextCh = this.lookaheadCharCode();
           if (nextCh === 44 || nextCh === 61 || nextCh === 58 || nextCh === 41) {
@@ -22787,7 +22945,8 @@ var require_lib11 = __commonJS({
         }
       }
       eatExportStar(node) {
-        if (super.eatExportStar(node)) return true;
+        if (super.eatExportStar(node))
+          return true;
         if (this.isContextual(130) && this.lookahead().type === 55) {
           node.exportKind = "type";
           this.next();
@@ -23002,7 +23161,8 @@ var require_lib11 = __commonJS({
         let typeParameters;
         if (this.match(47) && !isAccessor) {
           typeParameters = this.flowParseTypeParameterDeclaration();
-          if (!this.match(10)) this.unexpected();
+          if (!this.match(10))
+            this.unexpected();
         }
         const result = super.parseObjPropValue(prop, startLoc, isGenerator, isAsync, isPattern, isAccessor, refExpressionErrors);
         if (typeParameters) {
@@ -23049,9 +23209,11 @@ var require_lib11 = __commonJS({
         node.specifiers.push(this.finishImportSpecifier(specifier, type));
       }
       isPotentialImportPhase(isExport) {
-        if (super.isPotentialImportPhase(isExport)) return true;
+        if (super.isPotentialImportPhase(isExport))
+          return true;
         if (this.isContextual(130)) {
-          if (!isExport) return true;
+          if (!isExport)
+            return true;
           const ch = this.lookaheadCharCode();
           return ch === 123 || ch === 42;
         }
@@ -23065,7 +23227,8 @@ var require_lib11 = __commonJS({
           }
           node.exportKind = phase === "type" ? phase : "value";
         } else {
-          if (phase === "type" && this.match(55)) this.unexpected();
+          if (phase === "type" && this.match(55))
+            this.unexpected();
           node.importKind = phase === "type" || phase === "typeof" ? phase : "value";
         }
       }
@@ -23164,7 +23327,8 @@ var require_lib11 = __commonJS({
         if (this.hasPlugin("jsx") && (this.match(143) || this.match(47))) {
           state = this.state.clone();
           jsx2 = this.tryParse(() => super.parseMaybeAssign(refExpressionErrors, afterLeftParse), state);
-          if (!jsx2.error) return jsx2.node;
+          if (!jsx2.error)
+            return jsx2.node;
           const {
             context
           } = this.state;
@@ -23185,9 +23349,11 @@ var require_lib11 = __commonJS({
               this.resetStartLocationFromNode(result, typeParameters);
               return result;
             });
-            if ((_arrowExpression$extr = arrowExpression2.extra) != null && _arrowExpression$extr.parenthesized) abort();
+            if ((_arrowExpression$extr = arrowExpression2.extra) != null && _arrowExpression$extr.parenthesized)
+              abort();
             const expr = this.maybeUnwrapTypeCastExpression(arrowExpression2);
-            if (expr.type !== "ArrowFunctionExpression") abort();
+            if (expr.type !== "ArrowFunctionExpression")
+              abort();
             expr.typeParameters = typeParameters;
             this.resetStartLocationFromNode(expr, typeParameters);
             return arrowExpression2;
@@ -23210,8 +23376,10 @@ var require_lib11 = __commonJS({
             this.state = arrow.failState;
             return arrowExpression;
           }
-          if ((_jsx3 = jsx2) != null && _jsx3.thrown) throw jsx2.error;
-          if (arrow.thrown) throw arrow.error;
+          if ((_jsx3 = jsx2) != null && _jsx3.thrown)
+            throw jsx2.error;
+          if (arrow.thrown)
+            throw arrow.error;
           throw this.raise(FlowErrors.UnexpectedTokenAfterTypeParameter, typeParameters);
         }
         return super.parseMaybeAssign(refExpressionErrors, afterLeftParse);
@@ -23224,12 +23392,16 @@ var require_lib11 = __commonJS({
             const typeNode = this.startNode();
             [typeNode.typeAnnotation, node.predicate] = this.flowParseTypeAndPredicateInitialiser();
             this.state.noAnonFunctionType = oldNoAnonFunctionType;
-            if (this.canInsertSemicolon()) this.unexpected();
-            if (!this.match(19)) this.unexpected();
+            if (this.canInsertSemicolon())
+              this.unexpected();
+            if (!this.match(19))
+              this.unexpected();
             return typeNode;
           });
-          if (result.thrown) return null;
-          if (result.error) this.state = result.failState;
+          if (result.thrown)
+            return null;
+          if (result.error)
+            this.state = result.failState;
           node.returnType = result.node.typeAnnotation ? this.finishNode(result.node, "TypeAnnotation") : null;
         }
         return super.parseArrow(node);
@@ -23268,9 +23440,11 @@ var require_lib11 = __commonJS({
         } else if (base.type === "Identifier" && base.name === "async" && this.match(47)) {
           const state = this.state.clone();
           const arrow = this.tryParse((abort) => this.parseAsyncArrowWithTypeParameters(startLoc) || abort(), state);
-          if (!arrow.error && !arrow.aborted) return arrow.node;
+          if (!arrow.error && !arrow.aborted)
+            return arrow.node;
           const result = this.tryParse(() => super.parseSubscripts(base, startLoc, noCalls), state);
-          if (result.node && !result.error) return result.node;
+          if (result.node && !result.error)
+            return result.node;
           if (arrow.node) {
             this.state = arrow.failState;
             return arrow.node;
@@ -23311,7 +23485,8 @@ var require_lib11 = __commonJS({
             return this.finishCallExpression(node, subscriptState.optionalChainMember);
           });
           if (result.node) {
-            if (result.error) this.state = result.failState;
+            if (result.error)
+              this.state = result.failState;
             return result.node;
           }
         }
@@ -23328,7 +23503,8 @@ var require_lib11 = __commonJS({
       parseAsyncArrowWithTypeParameters(startLoc) {
         const node = this.startNodeAt(startLoc);
         this.parseFunctionParams(node, false);
-        if (!this.parseArrow(node)) return;
+        if (!this.parseArrow(node))
+          return;
         return super.parseArrowExpression(node, void 0, true);
       }
       readToken_mult_modulo(code2) {
@@ -23609,7 +23785,8 @@ var require_lib11 = __commonJS({
       flowEnumParseExplicitType({
         enumName
       }) {
-        if (!this.eatContextual(102)) return null;
+        if (!this.eatContextual(102))
+          return null;
         if (!tokenIsIdentifier(this.state.type)) {
           throw this.raise(FlowErrors.EnumInvalidExplicitTypeUnknownSupplied, this.state.startLoc, {
             enumName
@@ -24162,7 +24339,8 @@ var require_lib11 = __commonJS({
             throw this.raise(Errors.UnterminatedString, this.state.startLoc);
           }
           const ch = this.input.charCodeAt(this.state.pos);
-          if (ch === quote) break;
+          if (ch === quote)
+            break;
           if (ch === 38) {
             out += this.input.slice(chunkStart, this.state.pos);
             out += this.jsxReadEntity();
@@ -24233,7 +24411,8 @@ var require_lib11 = __commonJS({
       jsxParseNamespacedName() {
         const startLoc = this.state.startLoc;
         const name = this.jsxParseIdentifier();
-        if (!this.eat(14)) return name;
+        if (!this.eat(14))
+          return name;
         const node = this.startNodeAt(startLoc);
         node.namespace = name;
         node.name = this.jsxParseIdentifier();
@@ -24345,35 +24524,36 @@ var require_lib11 = __commonJS({
         const openingElement = this.jsxParseOpeningElementAt(startLoc);
         let closingElement = null;
         if (!openingElement.selfClosing) {
-          contents: for (; ; ) {
-            switch (this.state.type) {
-              case 143:
-                startLoc = this.state.startLoc;
-                this.next();
-                if (this.eat(56)) {
-                  closingElement = this.jsxParseClosingElementAt(startLoc);
-                  break contents;
+          contents:
+            for (; ; ) {
+              switch (this.state.type) {
+                case 143:
+                  startLoc = this.state.startLoc;
+                  this.next();
+                  if (this.eat(56)) {
+                    closingElement = this.jsxParseClosingElementAt(startLoc);
+                    break contents;
+                  }
+                  children.push(this.jsxParseElementAt(startLoc));
+                  break;
+                case 142:
+                  children.push(this.parseLiteral(this.state.value, "JSXText"));
+                  break;
+                case 5: {
+                  const node2 = this.startNode();
+                  this.setContext(types2.brace);
+                  this.next();
+                  if (this.match(21)) {
+                    children.push(this.jsxParseSpreadChild(node2));
+                  } else {
+                    children.push(this.jsxParseExpressionContainer(node2, types2.j_expr));
+                  }
+                  break;
                 }
-                children.push(this.jsxParseElementAt(startLoc));
-                break;
-              case 142:
-                children.push(this.parseLiteral(this.state.value, "JSXText"));
-                break;
-              case 5: {
-                const node2 = this.startNode();
-                this.setContext(types2.brace);
-                this.next();
-                if (this.match(21)) {
-                  children.push(this.jsxParseSpreadChild(node2));
-                } else {
-                  children.push(this.jsxParseExpressionContainer(node2, types2.j_expr));
-                }
-                break;
+                default:
+                  this.unexpected();
               }
-              default:
-                this.unexpected();
             }
-          }
           if (isFragment(openingElement) && !isFragment(closingElement) && closingElement !== null) {
             this.raise(JsxErrors.MissingClosingTagFragment, closingElement);
           } else if (!isFragment(openingElement) && isFragment(closingElement)) {
@@ -24424,7 +24604,8 @@ var require_lib11 = __commonJS({
       }
       skipSpace() {
         const curContext = this.curContext();
-        if (!curContext.preserveSpace) super.skipSpace();
+        if (!curContext.preserveSpace)
+          super.skipSpace();
       }
       getTokenFromCode(code2) {
         const context = this.curContext();
@@ -24513,7 +24694,8 @@ var require_lib11 = __commonJS({
         }
         if (!allowShadow && len > 1) {
           for (let i = 0; i < len - 1; i++) {
-            if (this.importsStack[i].has(name)) return true;
+            if (this.importsStack[i].has(name))
+              return true;
           }
         }
         return false;
@@ -24552,7 +24734,8 @@ var require_lib11 = __commonJS({
         if (bindingType & 128) {
           type = type | 8;
         }
-        if (type) scope.tsNames.set(name, type);
+        if (type)
+          scope.tsNames.set(name, type);
       }
       isRedeclaredInScope(scope, name, bindingType) {
         const type = scope.tsNames.get(name);
@@ -24580,7 +24763,8 @@ var require_lib11 = __commonJS({
         const {
           name
         } = id;
-        if (this.hasImport(name)) return;
+        if (this.hasImport(name))
+          return;
         const len = this.scopeStack.length;
         for (let i = len - 1; i >= 0; i--) {
           const scope = this.scopeStack[i];
@@ -24689,7 +24873,8 @@ var require_lib11 = __commonJS({
     }
     var CommentsParser = class extends BaseParser {
       addComment(comment) {
-        if (this.filename) comment.loc.filename = this.filename;
+        if (this.filename)
+          comment.loc.filename = this.filename;
         const {
           commentsLen
         } = this.state;
@@ -24704,7 +24889,8 @@ var require_lib11 = __commonJS({
           commentStack
         } = this.state;
         const commentStackLength = commentStack.length;
-        if (commentStackLength === 0) return;
+        if (commentStackLength === 0)
+          return;
         let i = commentStackLength - 1;
         const lastCommentWS = commentStack[i];
         if (lastCommentWS.start === node.end) {
@@ -24810,7 +24996,8 @@ var require_lib11 = __commonJS({
         const {
           length
         } = commentStack;
-        if (length === 0) return;
+        if (length === 0)
+          return;
         const commentWS = commentStack[length - 1];
         if (commentWS.leadingNode === node) {
           commentWS.leadingNode = null;
@@ -24821,7 +25008,8 @@ var require_lib11 = __commonJS({
           commentStack
         } = this.state;
         const commentStackLength = commentStack.length;
-        if (commentStackLength === 0) return;
+        if (commentStackLength === 0)
+          return;
         let i = commentStackLength - 1;
         for (; i >= 0; i--) {
           const commentWS = commentStack[i];
@@ -24872,8 +25060,10 @@ var require_lib11 = __commonJS({
         return (this.flags & 1) > 0;
       }
       set strict(v) {
-        if (v) this.flags |= 1;
-        else this.flags &= -2;
+        if (v)
+          this.flags |= 1;
+        else
+          this.flags &= -2;
       }
       init({
         strictMode,
@@ -24892,85 +25082,109 @@ var require_lib11 = __commonJS({
         return (this.flags & 2) > 0;
       }
       set maybeInArrowParameters(v) {
-        if (v) this.flags |= 2;
-        else this.flags &= -3;
+        if (v)
+          this.flags |= 2;
+        else
+          this.flags &= -3;
       }
       get inType() {
         return (this.flags & 4) > 0;
       }
       set inType(v) {
-        if (v) this.flags |= 4;
-        else this.flags &= -5;
+        if (v)
+          this.flags |= 4;
+        else
+          this.flags &= -5;
       }
       get noAnonFunctionType() {
         return (this.flags & 8) > 0;
       }
       set noAnonFunctionType(v) {
-        if (v) this.flags |= 8;
-        else this.flags &= -9;
+        if (v)
+          this.flags |= 8;
+        else
+          this.flags &= -9;
       }
       get hasFlowComment() {
         return (this.flags & 16) > 0;
       }
       set hasFlowComment(v) {
-        if (v) this.flags |= 16;
-        else this.flags &= -17;
+        if (v)
+          this.flags |= 16;
+        else
+          this.flags &= -17;
       }
       get isAmbientContext() {
         return (this.flags & 32) > 0;
       }
       set isAmbientContext(v) {
-        if (v) this.flags |= 32;
-        else this.flags &= -33;
+        if (v)
+          this.flags |= 32;
+        else
+          this.flags &= -33;
       }
       get inAbstractClass() {
         return (this.flags & 64) > 0;
       }
       set inAbstractClass(v) {
-        if (v) this.flags |= 64;
-        else this.flags &= -65;
+        if (v)
+          this.flags |= 64;
+        else
+          this.flags &= -65;
       }
       get inDisallowConditionalTypesContext() {
         return (this.flags & 128) > 0;
       }
       set inDisallowConditionalTypesContext(v) {
-        if (v) this.flags |= 128;
-        else this.flags &= -129;
+        if (v)
+          this.flags |= 128;
+        else
+          this.flags &= -129;
       }
       get soloAwait() {
         return (this.flags & 256) > 0;
       }
       set soloAwait(v) {
-        if (v) this.flags |= 256;
-        else this.flags &= -257;
+        if (v)
+          this.flags |= 256;
+        else
+          this.flags &= -257;
       }
       get inFSharpPipelineDirectBody() {
         return (this.flags & 512) > 0;
       }
       set inFSharpPipelineDirectBody(v) {
-        if (v) this.flags |= 512;
-        else this.flags &= -513;
+        if (v)
+          this.flags |= 512;
+        else
+          this.flags &= -513;
       }
       get canStartJSXElement() {
         return (this.flags & 1024) > 0;
       }
       set canStartJSXElement(v) {
-        if (v) this.flags |= 1024;
-        else this.flags &= -1025;
+        if (v)
+          this.flags |= 1024;
+        else
+          this.flags &= -1025;
       }
       get containsEsc() {
         return (this.flags & 2048) > 0;
       }
       set containsEsc(v) {
-        if (v) this.flags |= 2048;
-        else this.flags &= -2049;
+        if (v)
+          this.flags |= 2048;
+        else
+          this.flags &= -2049;
       }
       get hasTopLevelAwait() {
         return (this.flags & 4096) > 0;
       }
       set hasTopLevelAwait(v) {
-        if (v) this.flags |= 4096;
-        else this.flags &= -4097;
+        if (v)
+          this.flags |= 4096;
+        else
+          this.flags &= -4097;
       }
       curPosition() {
         return new Position(this.curLine, this.pos - this.lineStart, this.pos + this.startIndex);
@@ -25204,16 +25418,18 @@ var require_lib11 = __commonJS({
           const prev = input.charCodeAt(pos - 1);
           const next = input.charCodeAt(pos + 1);
           if (!allowNumSeparator) {
-            if (bailOnError) return {
-              n: null,
-              pos
-            };
+            if (bailOnError)
+              return {
+                n: null,
+                pos
+              };
             errors.numericSeparatorInEscapeSequence(pos, lineStart, curLine);
           } else if (Number.isNaN(next) || !isAllowedSibling(next) || forbiddenSiblings.has(prev) || forbiddenSiblings.has(next)) {
-            if (bailOnError) return {
-              n: null,
-              pos
-            };
+            if (bailOnError)
+              return {
+                n: null,
+                pos
+              };
             errors.unexpectedNumericSeparator(pos, lineStart, curLine);
           }
           ++pos;
@@ -25309,7 +25525,8 @@ var require_lib11 = __commonJS({
         this.tokens = [];
         this.errorHandlers_readInt = {
           invalidDigit: (pos, lineStart, curLine, radix) => {
-            if (!(this.optionFlags & 2048)) return false;
+            if (!(this.optionFlags & 2048))
+              return false;
             this.raise(Errors.InvalidDigit, buildPosition(pos, lineStart, curLine), {
               radix
             });
@@ -25440,7 +25657,8 @@ var require_lib11 = __commonJS({
       nextToken() {
         this.skipSpace();
         this.state.start = this.state.pos;
-        if (!this.isLookahead) this.state.startLoc = this.state.curPosition();
+        if (!this.isLookahead)
+          this.state.startLoc = this.state.curPosition();
         if (this.state.pos >= this.length) {
           this.finishToken(140);
           return;
@@ -25449,7 +25667,8 @@ var require_lib11 = __commonJS({
       }
       skipBlockComment(commentEnd) {
         let startLoc;
-        if (!this.isLookahead) startLoc = this.state.curPosition();
+        if (!this.isLookahead)
+          startLoc = this.state.curPosition();
         const start = this.state.pos;
         const end = this.input.indexOf(commentEnd, start + 2);
         if (end === -1) {
@@ -25461,7 +25680,8 @@ var require_lib11 = __commonJS({
           ++this.state.curLine;
           this.state.lineStart = lineBreakG.lastIndex;
         }
-        if (this.isLookahead) return;
+        if (this.isLookahead)
+          return;
         const comment = {
           type: "CommentBlock",
           value: this.input.slice(start + 2, end),
@@ -25469,20 +25689,23 @@ var require_lib11 = __commonJS({
           end: this.sourceToOffsetPos(end + commentEnd.length),
           loc: new SourceLocation(startLoc, this.state.curPosition())
         };
-        if (this.optionFlags & 256) this.pushToken(comment);
+        if (this.optionFlags & 256)
+          this.pushToken(comment);
         return comment;
       }
       skipLineComment(startSkip) {
         const start = this.state.pos;
         let startLoc;
-        if (!this.isLookahead) startLoc = this.state.curPosition();
+        if (!this.isLookahead)
+          startLoc = this.state.curPosition();
         let ch = this.input.charCodeAt(this.state.pos += startSkip);
         if (this.state.pos < this.length) {
           while (!isNewLine(ch) && ++this.state.pos < this.length) {
             ch = this.input.charCodeAt(this.state.pos);
           }
         }
-        if (this.isLookahead) return;
+        if (this.isLookahead)
+          return;
         const end = this.state.pos;
         const value = this.input.slice(start + startSkip, end);
         const comment = {
@@ -25492,83 +25715,85 @@ var require_lib11 = __commonJS({
           end: this.sourceToOffsetPos(end),
           loc: new SourceLocation(startLoc, this.state.curPosition())
         };
-        if (this.optionFlags & 256) this.pushToken(comment);
+        if (this.optionFlags & 256)
+          this.pushToken(comment);
         return comment;
       }
       skipSpace() {
         const spaceStart = this.state.pos;
         const comments = this.optionFlags & 4096 ? [] : null;
-        loop: while (this.state.pos < this.length) {
-          const ch = this.input.charCodeAt(this.state.pos);
-          switch (ch) {
-            case 32:
-            case 160:
-            case 9:
-              ++this.state.pos;
-              break;
-            case 13:
-              if (this.input.charCodeAt(this.state.pos + 1) === 10) {
+        loop:
+          while (this.state.pos < this.length) {
+            const ch = this.input.charCodeAt(this.state.pos);
+            switch (ch) {
+              case 32:
+              case 160:
+              case 9:
                 ++this.state.pos;
-              }
-            case 10:
-            case 8232:
-            case 8233:
-              ++this.state.pos;
-              ++this.state.curLine;
-              this.state.lineStart = this.state.pos;
-              break;
-            case 47:
-              switch (this.input.charCodeAt(this.state.pos + 1)) {
-                case 42: {
-                  const comment = this.skipBlockComment("*/");
-                  if (comment !== void 0) {
-                    this.addComment(comment);
-                    comments == null || comments.push(comment);
-                  }
-                  break;
+                break;
+              case 13:
+                if (this.input.charCodeAt(this.state.pos + 1) === 10) {
+                  ++this.state.pos;
                 }
-                case 47: {
-                  const comment = this.skipLineComment(2);
-                  if (comment !== void 0) {
-                    this.addComment(comment);
-                    comments == null || comments.push(comment);
-                  }
-                  break;
-                }
-                default:
-                  break loop;
-              }
-              break;
-            default:
-              if (isWhitespace(ch)) {
+              case 10:
+              case 8232:
+              case 8233:
                 ++this.state.pos;
-              } else if (ch === 45 && !this.inModule && this.optionFlags & 8192) {
-                const pos = this.state.pos;
-                if (this.input.charCodeAt(pos + 1) === 45 && this.input.charCodeAt(pos + 2) === 62 && (spaceStart === 0 || this.state.lineStart > spaceStart)) {
-                  const comment = this.skipLineComment(3);
-                  if (comment !== void 0) {
-                    this.addComment(comment);
-                    comments == null || comments.push(comment);
+                ++this.state.curLine;
+                this.state.lineStart = this.state.pos;
+                break;
+              case 47:
+                switch (this.input.charCodeAt(this.state.pos + 1)) {
+                  case 42: {
+                    const comment = this.skipBlockComment("*/");
+                    if (comment !== void 0) {
+                      this.addComment(comment);
+                      comments == null || comments.push(comment);
+                    }
+                    break;
+                  }
+                  case 47: {
+                    const comment = this.skipLineComment(2);
+                    if (comment !== void 0) {
+                      this.addComment(comment);
+                      comments == null || comments.push(comment);
+                    }
+                    break;
+                  }
+                  default:
+                    break loop;
+                }
+                break;
+              default:
+                if (isWhitespace(ch)) {
+                  ++this.state.pos;
+                } else if (ch === 45 && !this.inModule && this.optionFlags & 8192) {
+                  const pos = this.state.pos;
+                  if (this.input.charCodeAt(pos + 1) === 45 && this.input.charCodeAt(pos + 2) === 62 && (spaceStart === 0 || this.state.lineStart > spaceStart)) {
+                    const comment = this.skipLineComment(3);
+                    if (comment !== void 0) {
+                      this.addComment(comment);
+                      comments == null || comments.push(comment);
+                    }
+                  } else {
+                    break loop;
+                  }
+                } else if (ch === 60 && !this.inModule && this.optionFlags & 8192) {
+                  const pos = this.state.pos;
+                  if (this.input.charCodeAt(pos + 1) === 33 && this.input.charCodeAt(pos + 2) === 45 && this.input.charCodeAt(pos + 3) === 45) {
+                    const comment = this.skipLineComment(4);
+                    if (comment !== void 0) {
+                      this.addComment(comment);
+                      comments == null || comments.push(comment);
+                    }
+                  } else {
+                    break loop;
                   }
                 } else {
                   break loop;
                 }
-              } else if (ch === 60 && !this.inModule && this.optionFlags & 8192) {
-                const pos = this.state.pos;
-                if (this.input.charCodeAt(pos + 1) === 33 && this.input.charCodeAt(pos + 2) === 45 && this.input.charCodeAt(pos + 3) === 45) {
-                  const comment = this.skipLineComment(4);
-                  if (comment !== void 0) {
-                    this.addComment(comment);
-                    comments == null || comments.push(comment);
-                  }
-                } else {
-                  break loop;
-                }
-              } else {
-                break loop;
-              }
+            }
           }
-        }
         if ((comments == null ? void 0 : comments.length) > 0) {
           const end = this.state.pos;
           const commentWhitespace = {
@@ -25649,9 +25874,11 @@ var require_lib11 = __commonJS({
         }
       }
       readToken_interpreter() {
-        if (this.state.pos !== 0 || this.length < 2) return false;
+        if (this.state.pos !== 0 || this.length < 2)
+          return false;
         let ch = this.input.charCodeAt(this.state.pos + 1);
-        if (ch !== 33) return false;
+        if (ch !== 33)
+          return false;
         const start = this.state.pos;
         this.state.pos += 1;
         while (!isNewLine(ch) && ++this.state.pos < this.length) {
@@ -26260,8 +26487,10 @@ var require_lib11 = __commonJS({
       raise(toParseError, at, details = {}) {
         const loc = at instanceof Position ? at : at.loc.start;
         const error = toParseError(loc, details);
-        if (!(this.optionFlags & 2048)) throw error;
-        if (!this.isLookahead) this.state.errors.push(error);
+        if (!(this.optionFlags & 2048))
+          throw error;
+        if (!this.isLookahead)
+          this.state.errors.push(error);
         return error;
       }
       raiseOverwrite(toParseError, at, details = {}) {
@@ -26273,7 +26502,8 @@ var require_lib11 = __commonJS({
           if (error.loc.index === pos) {
             return errors[i] = toParseError(loc, details);
           }
-          if (error.loc.index < pos) break;
+          if (error.loc.index < pos)
+            break;
         }
         return this.raise(toParseError, at, details);
       }
@@ -26355,7 +26585,8 @@ var require_lib11 = __commonJS({
             const oldKind = accessor & 3;
             const newKind = elementType & 3;
             redefined = oldKind === newKind || oldStatic !== newStatic;
-            if (!redefined) loneAccessors.delete(name);
+            if (!redefined)
+              loneAccessors.delete(name);
           } else if (!redefined) {
             loneAccessors.set(name, elementType);
           }
@@ -26371,7 +26602,8 @@ var require_lib11 = __commonJS({
       usePrivateName(name, loc) {
         let classScope;
         for (classScope of this.stack) {
-          if (classScope.privateNames.has(name)) return;
+          if (classScope.privateNames.has(name))
+            return;
         }
         if (classScope) {
           classScope.undefinedPrivateNames.set(name, loc);
@@ -26470,7 +26702,8 @@ var require_lib11 = __commonJS({
           stack
         } = this;
         const currentScope = stack[stack.length - 1];
-        if (!currentScope.canBeArrowParameterDeclaration()) return;
+        if (!currentScope.canBeArrowParameterDeclaration())
+          return;
         currentScope.iterateErrors(([toParseError, loc]) => {
           this.parser.raise(toParseError, loc);
           let i = stack.length - 2;
@@ -26496,7 +26729,8 @@ var require_lib11 = __commonJS({
     }
     var UtilParser = class extends Tokenizer {
       addExtra(node, key, value, enumerable = true) {
-        if (!node) return;
+        if (!node)
+          return;
         let {
           extra
         } = node;
@@ -26555,7 +26789,8 @@ var require_lib11 = __commonJS({
         return this.eat(13) || this.canInsertSemicolon();
       }
       semicolon(allowAsi = true) {
-        if (allowAsi ? this.isLineTerminator() : this.eat(13)) return;
+        if (allowAsi ? this.isLineTerminator() : this.eat(13))
+          return;
         this.raise(Errors.MissingSemicolon, this.state.lastTokEndLoc);
       }
       expect(type, loc) {
@@ -26616,7 +26851,8 @@ var require_lib11 = __commonJS({
         }
       }
       checkExpressionErrors(refExpressionErrors, andThrow) {
-        if (!refExpressionErrors) return false;
+        if (!refExpressionErrors)
+          return false;
         const {
           shorthandAssignLoc,
           doubleProtoLoc,
@@ -26731,8 +26967,10 @@ var require_lib11 = __commonJS({
         this.start = pos;
         this.end = 0;
         this.loc = new SourceLocation(loc);
-        if ((parser == null ? void 0 : parser.optionFlags) & 128) this.range = [pos, 0];
-        if (parser != null && parser.filename) this.loc.filename = parser.filename;
+        if ((parser == null ? void 0 : parser.optionFlags) & 128)
+          this.range = [pos, 0];
+        if (parser != null && parser.filename)
+          this.loc.filename = parser.filename;
       }
     };
     var NodePrototype = Node.prototype;
@@ -26767,7 +27005,8 @@ var require_lib11 = __commonJS({
         node.type = type;
         node.end = endLoc.index;
         node.loc.end = endLoc;
-        if (this.optionFlags & 128) node.range[1] = endLoc.index;
+        if (this.optionFlags & 128)
+          node.range[1] = endLoc.index;
         if (this.optionFlags & 4096) {
           this.processComment(node);
         }
@@ -26776,12 +27015,14 @@ var require_lib11 = __commonJS({
       resetStartLocation(node, startLoc) {
         node.start = startLoc.index;
         node.loc.start = startLoc;
-        if (this.optionFlags & 128) node.range[0] = startLoc.index;
+        if (this.optionFlags & 128)
+          node.range[0] = startLoc.index;
       }
       resetEndLocation(node, endLoc = this.state.lastTokEndLoc) {
         node.end = endLoc.index;
         node.loc.end = endLoc;
-        if (this.optionFlags & 128) node.range[1] = endLoc.index;
+        if (this.optionFlags & 128)
+          node.range[1] = endLoc.index;
       }
       resetStartLocationFromNode(node, locationNode) {
         this.resetStartLocation(node, locationNode.loc.start);
@@ -26806,7 +27047,8 @@ var require_lib11 = __commonJS({
         cloned.loc = loc;
         cloned.range = range;
         cloned.name = name;
-        if (node.extra) cloned.extra = node.extra;
+        if (node.extra)
+          cloned.extra = node.extra;
         return cloned;
       }
       cloneStringLiteral(node) {
@@ -26921,7 +27163,8 @@ var require_lib11 = __commonJS({
         const end = exprList.length - 1;
         for (let i = 0; i <= end; i++) {
           const elt = exprList[i];
-          if (!elt) continue;
+          if (!elt)
+            continue;
           this.toAssignableListItem(exprList, i, isLHS);
           if (elt.type === "RestElement") {
             if (i < end) {
@@ -27104,7 +27347,8 @@ var require_lib11 = __commonJS({
       parseMaybeDefault(startLoc, left) {
         startLoc != null ? startLoc : startLoc = this.state.startLoc;
         left = left != null ? left : this.parseBindingAtom();
-        if (!this.eat(29)) return left;
+        if (!this.eat(29))
+          return left;
         const node = this.startNodeAt(startLoc);
         if (left.type === "VoidPattern") {
           this.raise(Errors.VoidPatternInitializer, left);
@@ -27138,7 +27382,8 @@ var require_lib11 = __commonJS({
       checkLVal(expression, ancestor, binding = 64, checkClashes = false, strictModeChanged = false, hasParenthesizedAncestor = false) {
         var _expression$extra;
         const type = expression.type;
-        if (this.isObjectMethod(expression)) return;
+        if (this.isObjectMethod(expression))
+          return;
         const isOptionalMemberExpression = this.isOptionalMemberExpression(expression);
         if (isOptionalMemberExpression || type === "MemberExpression") {
           if (isOptionalMemberExpression) {
@@ -27171,7 +27416,8 @@ var require_lib11 = __commonJS({
           this.raise(Errors.VoidPatternCatchClauseParam, expression);
         }
         const validity = this.isValidLVal(type, !(hasParenthesizedAncestor || (_expression$extra = expression.extra) != null && _expression$extra.parenthesized) && ancestor.type === "AssignmentExpression", binding);
-        if (validity === true) return;
+        if (validity === true)
+          return;
         if (validity === false) {
           const ParseErrorClass = binding === 64 ? Errors.InvalidLhs : Errors.InvalidLhsBinding;
           this.raise(ParseErrorClass, expression, {
@@ -27232,7 +27478,8 @@ var require_lib11 = __commonJS({
             break;
           case "ArrayExpression":
           case "ObjectExpression":
-            if (allowPattern) break;
+            if (allowPattern)
+              break;
           default:
             this.raise(Errors.InvalidRestAssignmentPattern, node);
         }
@@ -27472,7 +27719,8 @@ var require_lib11 = __commonJS({
             startLoc
           } = this.state;
           const modifier = this.tsParseModifier(allowedModifiers.concat(disallowedModifiers != null ? disallowedModifiers : []), stopOnStartOfClassStaticBlock, modified.static);
-          if (!modifier) break;
+          if (!modifier)
+            break;
           if (tsIsAccessModifier(modifier)) {
             if (modified.accessibility) {
               this.raise(TSErrors.DuplicateAccessibilityModifier, startLoc, {
@@ -27797,12 +28045,14 @@ var require_lib11 = __commonJS({
         this.expect(3);
         node.parameters = [id];
         const type = this.tsTryParseTypeAnnotation();
-        if (type) node.typeAnnotation = type;
+        if (type)
+          node.typeAnnotation = type;
         this.tsParseTypeMemberSemicolon();
         return this.finishNode(node, "TSIndexSignature");
       }
       tsParsePropertyOrMethodSignature(node, readonly) {
-        if (this.eat(17)) node.optional = true;
+        if (this.eat(17))
+          node.optional = true;
         if (this.match(10) || this.match(47)) {
           if (readonly) {
             this.raise(TSErrors.ReadonlyForMethodSignature, node);
@@ -27846,9 +28096,11 @@ var require_lib11 = __commonJS({
           return this.finishNode(method, "TSMethodSignature");
         } else {
           const property = node;
-          if (readonly) property.readonly = true;
+          if (readonly)
+            property.readonly = true;
           const type = this.tsTryParseTypeAnnotation();
-          if (type) property.typeAnnotation = type;
+          if (type)
+            property.typeAnnotation = type;
           this.tsParseTypeMemberSemicolon();
           return this.finishNode(property, "TSPropertySignature");
         }
@@ -28041,7 +28293,8 @@ var require_lib11 = __commonJS({
         const node = this.startNode();
         if (type === "TSConstructorType") {
           node.abstract = !!abstract;
-          if (abstract) this.next();
+          if (abstract)
+            this.next();
           this.next();
         }
         this.tsInAllowConditionalTypesContext(() => this.tsFillSignature(19, node));
@@ -28070,7 +28323,8 @@ var require_lib11 = __commonJS({
         }
       }
       parseTemplateSubstitution() {
-        if (this.state.inType) return this.tsParseType();
+        if (this.state.inType)
+          return this.tsParseType();
         return super.parseTemplateSubstitution();
       }
       tsParseThisTypeOrThisTypePredicate() {
@@ -28346,7 +28600,8 @@ var require_lib11 = __commonJS({
       }
       tsParseTypeAnnotation(eatColon = true, t = this.startNode()) {
         this.tsInType(() => {
-          if (eatColon) this.expect(14);
+          if (eatColon)
+            this.expect(14);
           t.typeAnnotation = this.tsParseType();
         });
         return this.finishNode(t, "TSTypeAnnotation");
@@ -28413,9 +28668,11 @@ var require_lib11 = __commonJS({
         return delimitedList;
       }
       tsParseInterfaceDeclaration(node, properties = {}) {
-        if (this.hasFollowingLineBreak()) return null;
+        if (this.hasFollowingLineBreak())
+          return null;
         this.expectContextual(129);
-        if (properties.declare) node.declare = true;
+        if (properties.declare)
+          node.declare = true;
         if (tokenIsIdentifier(this.state.type)) {
           node.id = this.parseIdentifier();
           this.checkIdentifier(node.id, 130);
@@ -28514,8 +28771,10 @@ var require_lib11 = __commonJS({
         return this.finishNode(node, "TSEnumMember");
       }
       tsParseEnumDeclaration(node, properties = {}) {
-        if (properties.const) node.const = true;
-        if (properties.declare) node.declare = true;
+        if (properties.const)
+          node.const = true;
+        if (properties.declare)
+          node.declare = true;
         this.expectContextual(126);
         node.id = this.parseIdentifier();
         this.checkIdentifier(node.id, node.const ? 8971 : 8459);
@@ -28624,8 +28883,10 @@ var require_lib11 = __commonJS({
       }
       tsTryParseAndCatch(f) {
         const result = this.tryParse((abort) => f() || abort());
-        if (result.aborted || !result.node) return;
-        if (result.error) this.state = result.failState;
+        if (result.aborted || !result.node)
+          return;
+        if (result.error)
+          this.state = result.failState;
         return result.node;
       }
       tsTryParse(f) {
@@ -28689,7 +28950,8 @@ var require_lib11 = __commonJS({
               const result = this.tsParseInterfaceDeclaration(node, {
                 declare: true
               });
-              if (result) return result;
+              if (result)
+                return result;
             }
             default:
               if (tokenIsIdentifier(startType)) {
@@ -28762,14 +29024,16 @@ var require_lib11 = __commonJS({
       }
       tsCheckLineTerminator(next) {
         if (next) {
-          if (this.hasFollowingLineBreak()) return false;
+          if (this.hasFollowingLineBreak())
+            return false;
           this.next();
           return true;
         }
         return !this.isLineTerminator();
       }
       tsTryParseGenericAsyncArrowFunction(startLoc) {
-        if (!this.match(47)) return;
+        if (!this.match(47))
+          return;
         const oldMaybeInArrowParameters = this.state.maybeInArrowParameters;
         this.state.maybeInArrowParameters = true;
         const res = this.tsTryParseAndCatch(() => {
@@ -28781,11 +29045,13 @@ var require_lib11 = __commonJS({
           return node;
         });
         this.state.maybeInArrowParameters = oldMaybeInArrowParameters;
-        if (!res) return;
+        if (!res)
+          return;
         return super.parseArrowExpression(res, null, true);
       }
       tsParseTypeArgumentsInExpression() {
-        if (this.reScan_lt() !== 47) return;
+        if (this.reScan_lt() !== 47)
+          return;
         return this.tsParseTypeArguments();
       }
       tsParseTypeArguments() {
@@ -28806,7 +29072,8 @@ var require_lib11 = __commonJS({
         return tokenIsTSDeclarationStart(this.state.type);
       }
       isExportDefaultSpecifier() {
-        if (this.tsIsDeclarationStart()) return false;
+        if (this.tsIsDeclarationStart())
+          return false;
         return super.isExportDefaultSpecifier();
       }
       parseBindingElement(flags, decorators) {
@@ -28831,9 +29098,12 @@ var require_lib11 = __commonJS({
           if (decorators.length) {
             pp.decorators = decorators;
           }
-          if (accessibility) pp.accessibility = accessibility;
-          if (readonly) pp.readonly = readonly;
-          if (override) pp.override = override;
+          if (accessibility)
+            pp.accessibility = accessibility;
+          if (readonly)
+            pp.readonly = readonly;
+          if (override)
+            pp.override = override;
           if (elt.type !== "Identifier" && elt.type !== "AssignmentPattern") {
             this.raise(TSErrors.UnsupportedParameterPropertyKind, pp);
           }
@@ -28928,7 +29198,8 @@ var require_lib11 = __commonJS({
               }
             }
             const typeArguments = this.tsParseTypeArgumentsInExpression();
-            if (!typeArguments) return;
+            if (!typeArguments)
+              return;
             if (isOptionalCall && !this.match(10)) {
               missingParenErrorLoc = this.state.curPosition();
               return;
@@ -29031,7 +29302,8 @@ var require_lib11 = __commonJS({
       checkDuplicateExports() {
       }
       isPotentialImportPhase(isExport) {
-        if (super.isPotentialImportPhase(isExport)) return true;
+        if (super.isPotentialImportPhase(isExport))
+          return true;
         if (this.isContextual(130)) {
           const ch = this.lookaheadCharCode();
           return isExport ? ch === 123 || ch === 42 : ch !== 61;
@@ -29112,7 +29384,8 @@ var require_lib11 = __commonJS({
         }
         if (this.match(129)) {
           const result = this.tsParseInterfaceDeclaration(this.startNode());
-          if (result) return result;
+          if (result)
+            return result;
         }
         return super.parseExportDefaultExpression();
       }
@@ -29121,7 +29394,8 @@ var require_lib11 = __commonJS({
           isAmbientContext
         } = this.state;
         const declaration = super.parseVarStatement(node, kind, allowMissingInitializer || isAmbientContext);
-        if (!isAmbientContext) return declaration;
+        if (!isAmbientContext)
+          return declaration;
         if (!node.declare && (kind === "using" || kind === "await using")) {
           this.raiseOverwrite(TSErrors.UsingDeclarationInAmbientContext, node, kind);
           return declaration;
@@ -29130,7 +29404,8 @@ var require_lib11 = __commonJS({
           id,
           init
         } of declaration.declarations) {
-          if (!init) continue;
+          if (!init)
+            continue;
           if (kind === "var" || kind === "let" || !!id.typeAnnotation) {
             this.raise(TSErrors.InitializerNotAllowedInAmbientContext, init);
           } else if (!isValidAmbientConstInitializer(init, this.hasPlugin("estree"))) {
@@ -29152,7 +29427,8 @@ var require_lib11 = __commonJS({
         }
         if (this.isContextual(129)) {
           const result = this.tsParseInterfaceDeclaration(this.startNode());
-          if (result) return result;
+          if (result)
+            return result;
         }
         return super.parseStatementContent(flags, decorators);
       }
@@ -29228,7 +29504,8 @@ var require_lib11 = __commonJS({
       }
       parsePostMemberNameModifiers(methodOrProp) {
         const optional = this.eat(17);
-        if (optional) methodOrProp.optional = true;
+        if (optional)
+          methodOrProp.optional = true;
         if (methodOrProp.readonly && this.match(10)) {
           this.raise(TSErrors.ClassMethodHasReadonly, methodOrProp);
         }
@@ -29241,11 +29518,13 @@ var require_lib11 = __commonJS({
         return decl || super.parseExpressionStatement(node, expr, decorators);
       }
       shouldParseExportDeclaration() {
-        if (this.tsIsDeclarationStart()) return true;
+        if (this.tsIsDeclarationStart())
+          return true;
         return super.shouldParseExportDeclaration();
       }
       parseConditional(expr, startLoc, refExpressionErrors) {
-        if (!this.match(17)) return expr;
+        if (!this.match(17))
+          return expr;
         if (this.state.maybeInArrowParameters) {
           const nextCh = this.lookaheadCharCode();
           if (nextCh === 44 || nextCh === 61 || nextCh === 58 || nextCh === 41) {
@@ -29280,7 +29559,8 @@ var require_lib11 = __commonJS({
         }
         const isIdentifier2 = tokenIsIdentifier(this.state.type);
         const declaration = isIdentifier2 && this.tsTryParseExportDeclaration() || super.parseExportDeclaration(node);
-        if (!declaration) return null;
+        if (!declaration)
+          return null;
         if (declaration.type === "TSInterfaceDeclaration" || declaration.type === "TSTypeAliasDeclaration" || isDeclare) {
           node.exportKind = "type";
         }
@@ -29296,7 +29576,8 @@ var require_lib11 = __commonJS({
         }
         super.parseClassId(node, isStatement, optionalId, node.declare ? 1024 : 8331);
         const typeParameters = this.tsTryParseTypeParameters(this.tsParseInOutConstModifiers);
-        if (typeParameters) node.typeParameters = typeParameters;
+        if (typeParameters)
+          node.typeParameters = typeParameters;
       }
       parseClassPropertyAnnotation(node) {
         if (!node.optional) {
@@ -29307,7 +29588,8 @@ var require_lib11 = __commonJS({
           }
         }
         const type = this.tsTryParseTypeAnnotation();
-        if (type) node.typeAnnotation = type;
+        if (type)
+          node.typeAnnotation = type;
       }
       parseClassProperty(node) {
         this.parseClassPropertyAnnotation(node);
@@ -29357,16 +29639,19 @@ var require_lib11 = __commonJS({
             kind
           });
         }
-        if (typeParameters) method.typeParameters = typeParameters;
+        if (typeParameters)
+          method.typeParameters = typeParameters;
         super.pushClassMethod(classBody, method, isGenerator, isAsync, isConstructor, allowsDirectSuper);
       }
       pushClassPrivateMethod(classBody, method, isGenerator, isAsync) {
         const typeParameters = this.tsTryParseTypeParameters(this.tsParseConstModifier);
-        if (typeParameters) method.typeParameters = typeParameters;
+        if (typeParameters)
+          method.typeParameters = typeParameters;
         super.pushClassPrivateMethod(classBody, method, isGenerator, isAsync);
       }
       declareClassPrivateMethodInScope(node, kind) {
-        if (node.type === "TSDeclareMethod") return;
+        if (node.type === "TSDeclareMethod")
+          return;
         if (node.type === "MethodDefinition" && node.value.body == null) {
           return;
         }
@@ -29385,12 +29670,14 @@ var require_lib11 = __commonJS({
       }
       parseObjPropValue(prop, startLoc, isGenerator, isAsync, isPattern, isAccessor, refExpressionErrors) {
         const typeParameters = this.tsTryParseTypeParameters(this.tsParseConstModifier);
-        if (typeParameters) prop.typeParameters = typeParameters;
+        if (typeParameters)
+          prop.typeParameters = typeParameters;
         return super.parseObjPropValue(prop, startLoc, isGenerator, isAsync, isPattern, isAccessor, refExpressionErrors);
       }
       parseFunctionParams(node, isConstructor) {
         const typeParameters = this.tsTryParseTypeParameters(this.tsParseConstModifier);
-        if (typeParameters) node.typeParameters = typeParameters;
+        if (typeParameters)
+          node.typeParameters = typeParameters;
         super.parseFunctionParams(node, isConstructor);
       }
       parseVarId(decl, kind) {
@@ -29418,7 +29705,8 @@ var require_lib11 = __commonJS({
         if (this.hasPlugin("jsx") && (this.match(143) || this.match(47))) {
           state = this.state.clone();
           jsx2 = this.tryParse(() => super.parseMaybeAssign(refExpressionErrors, afterLeftParse), state);
-          if (!jsx2.error) return jsx2.node;
+          if (!jsx2.error)
+            return jsx2.node;
           const {
             context
           } = this.state;
@@ -29430,7 +29718,8 @@ var require_lib11 = __commonJS({
         if (!((_jsx = jsx2) != null && _jsx.error) && !this.match(47)) {
           return super.parseMaybeAssign(refExpressionErrors, afterLeftParse);
         }
-        if (!state || state === this.state) state = this.state.clone();
+        if (!state || state === this.state)
+          state = this.state.clone();
         let typeParameters;
         const arrow = this.tryParse((abort) => {
           var _expr$extra, _typeParameters;
@@ -29446,13 +29735,15 @@ var require_lib11 = __commonJS({
           return expr;
         }, state);
         if (!arrow.error && !arrow.aborted) {
-          if (typeParameters) this.reportReservedArrowTypeParam(typeParameters);
+          if (typeParameters)
+            this.reportReservedArrowTypeParam(typeParameters);
           return arrow.node;
         }
         if (!jsx2) {
           assert(!this.hasPlugin("jsx"));
           typeCast = this.tryParse(() => super.parseMaybeAssign(refExpressionErrors, afterLeftParse), state);
-          if (!typeCast.error) return typeCast.node;
+          if (!typeCast.error)
+            return typeCast.node;
         }
         if ((_jsx2 = jsx2) != null && _jsx2.node) {
           this.state = jsx2.failState;
@@ -29460,7 +29751,8 @@ var require_lib11 = __commonJS({
         }
         if (arrow.node) {
           this.state = arrow.failState;
-          if (typeParameters) this.reportReservedArrowTypeParam(typeParameters);
+          if (typeParameters)
+            this.reportReservedArrowTypeParam(typeParameters);
           return arrow.node;
         }
         if ((_typeCast = typeCast) != null && _typeCast.node) {
@@ -29485,12 +29777,15 @@ var require_lib11 = __commonJS({
         if (this.match(14)) {
           const result = this.tryParse((abort) => {
             const returnType = this.tsParseTypeOrTypePredicateAnnotation(14);
-            if (this.canInsertSemicolon() || !this.match(19)) abort();
+            if (this.canInsertSemicolon() || !this.match(19))
+              abort();
             return returnType;
           });
-          if (result.aborted) return;
+          if (result.aborted)
+            return;
           if (!result.thrown) {
-            if (result.error) this.state = result.failState;
+            if (result.error)
+              this.state = result.failState;
             node.returnType = result.node;
           }
         }
@@ -29501,7 +29796,8 @@ var require_lib11 = __commonJS({
           param.optional = true;
         }
         const type = this.tsTryParseTypeAnnotation();
-        if (type) param.typeAnnotation = type;
+        if (type)
+          param.typeAnnotation = type;
         this.resetEndLocation(param);
         return param;
       }
@@ -29956,7 +30252,8 @@ var require_lib11 = __commonJS({
       }
     };
     function isPossiblyLiteralEnum(expression) {
-      if (expression.type !== "MemberExpression") return false;
+      if (expression.type !== "MemberExpression")
+        return false;
       const {
         computed,
         property
@@ -30018,7 +30315,8 @@ var require_lib11 = __commonJS({
       return false;
     }
     function isUncomputedMemberExpressionChain(expression) {
-      if (expression.type === "Identifier") return true;
+      if (expression.type === "Identifier")
+        return true;
       if (expression.type !== "MemberExpression" || expression.computed) {
         return false;
       }
@@ -30103,7 +30401,8 @@ var require_lib11 = __commonJS({
         return false;
       }
       verifyBreakContinue(node, isBreak) {
-        if (node.label && node.label.type === "Placeholder") return;
+        if (node.label && node.label.type === "Placeholder")
+          return;
         super.verifyBreakContinue(node, isBreak);
       }
       parseExpressionStatement(node, expr) {
@@ -30153,7 +30452,8 @@ var require_lib11 = __commonJS({
       }
       parseExport(node, decorators) {
         const placeholder = this.parsePlaceholder("Identifier");
-        if (!placeholder) return super.parseExport(node, decorators);
+        if (!placeholder)
+          return super.parseExport(node, decorators);
         const node2 = node;
         if (!this.isContextual(98) && !this.match(12)) {
           node2.specifiers = [];
@@ -30197,7 +30497,8 @@ var require_lib11 = __commonJS({
       }
       parseImport(node) {
         const placeholder = this.parsePlaceholder("Identifier");
-        if (!placeholder) return super.parseImport(node);
+        if (!placeholder)
+          return super.parseImport(node);
         node.specifiers = [];
         if (!this.isContextual(98) && !this.match(12)) {
           node.source = this.finishPlaceholder(placeholder, "StringLiteral");
@@ -30209,7 +30510,8 @@ var require_lib11 = __commonJS({
         node.specifiers.push(this.finishNode(specifier, "ImportDefaultSpecifier"));
         if (this.eat(12)) {
           const hasStarImport = this.maybeParseStarImportSpecifier(node);
-          if (!hasStarImport) this.parseNamedImportSpecifiers(node);
+          if (!hasStarImport)
+            this.parseNamedImportSpecifiers(node);
         }
         this.expectContextual(98);
         node.source = this.parseImportSource();
@@ -30638,7 +30940,8 @@ var require_lib11 = __commonJS({
         if (isAwait && this.recordAwaitIfAllowed()) {
           this.next();
           const expr2 = this.parseAwait(startLoc);
-          if (!sawUnary) this.checkExponentialAfterUnary(expr2);
+          if (!sawUnary)
+            this.checkExponentialAfterUnary(expr2);
           return expr2;
         }
         const update = this.match(34);
@@ -30689,7 +30992,8 @@ var require_lib11 = __commonJS({
         }
         const startLoc = this.state.startLoc;
         let expr = this.parseExprSubscripts(refExpressionErrors);
-        if (this.checkExpressionErrors(refExpressionErrors, false)) return expr;
+        if (this.checkExpressionErrors(refExpressionErrors, false))
+          return expr;
         while (tokenIsPostfix(this.state.type) && !this.canInsertSemicolon()) {
           const node2 = this.startNodeAt(startLoc);
           node2.operator = this.state.value;
@@ -31307,8 +31611,10 @@ var require_lib11 = __commonJS({
         if (!exprList.length) {
           this.unexpected(this.state.lastTokStartLoc);
         }
-        if (optionalCommaStartLoc) this.unexpected(optionalCommaStartLoc);
-        if (spreadStartLoc) this.unexpected(spreadStartLoc);
+        if (optionalCommaStartLoc)
+          this.unexpected(optionalCommaStartLoc);
+        if (spreadStartLoc)
+          this.unexpected(spreadStartLoc);
         this.checkExpressionErrors(refExpressionErrors, true);
         this.toReferencedListDeep(exprList, true);
         if (exprList.length > 1) {
@@ -31490,7 +31796,8 @@ var require_lib11 = __commonJS({
         let isAccessor = false;
         let startLoc;
         if (this.match(21)) {
-          if (decorators.length) this.unexpected();
+          if (decorators.length)
+            this.unexpected();
           return this.parseSpread();
         }
         if (decorators.length) {
@@ -31556,7 +31863,8 @@ var require_lib11 = __commonJS({
           return finishedProp;
         }
         if (isAsync || isGenerator || this.match(10)) {
-          if (isPattern) this.unexpected();
+          if (isPattern)
+            this.unexpected();
           prop.kind = "method";
           prop.method = true;
           return this.parseMethod(prop, isGenerator, isAsync, false, false, "ObjectMethod");
@@ -31594,7 +31902,8 @@ var require_lib11 = __commonJS({
       }
       parseObjPropValue(prop, startLoc, isGenerator, isAsync, isPattern, isAccessor, refExpressionErrors) {
         const node = this.parseObjectMethod(prop, isGenerator, isAsync, isPattern, isAccessor) || this.parseObjectProperty(prop, startLoc, isPattern, refExpressionErrors);
-        if (!node) this.unexpected();
+        if (!node)
+          this.unexpected();
         return node;
       }
       parsePropertyName(prop, refExpressionErrors) {
@@ -31735,7 +32044,8 @@ var require_lib11 = __commonJS({
       }
       isSimpleParamList(params) {
         for (let i = 0, len = params.length; i < len; i++) {
-          if (!this.isSimpleParameter(params[i])) return false;
+          if (!this.isSimpleParameter(params[i]))
+            return false;
         }
         return true;
       }
@@ -31897,7 +32207,8 @@ var require_lib11 = __commonJS({
         return this.finishNode(node, "AwaitExpression");
       }
       isAmbiguousPrefixOrIdentifier() {
-        if (this.hasPrecedingLineBreak()) return true;
+        if (this.hasPrecedingLineBreak())
+          return true;
         const {
           type
         } = this.state;
@@ -31919,7 +32230,8 @@ var require_lib11 = __commonJS({
             case 9:
             case 14:
             case 12:
-              if (!delegating) break;
+              if (!delegating)
+                break;
             default:
               argument = this.parseMaybeAssign();
           }
@@ -32401,13 +32713,15 @@ var require_lib11 = __commonJS({
           case 91:
             return this.parseForStatement(node);
           case 68:
-            if (this.lookaheadCharCode() === 46) break;
+            if (this.lookaheadCharCode() === 46)
+              break;
             if (!allowFunctionDeclaration) {
               this.raise(this.state.strict ? Errors.StrictFunction : this.options.annexB ? Errors.SloppyFunctionAnnexB : Errors.SloppyFunction, this.state.startLoc);
             }
             return this.parseFunctionStatement(node, false, !allowDeclaration && allowFunctionDeclaration);
           case 80:
-            if (!allowDeclaration) this.unexpected();
+            if (!allowDeclaration)
+              this.unexpected();
             return this.parseClass(this.maybeTakeDecorators(decorators, node), true);
           case 69:
             return this.parseIfStatement(node);
@@ -32449,7 +32763,8 @@ var require_lib11 = __commonJS({
             const next = this.nextTokenStart();
             const nextCh = this.codePointAtPos(next);
             if (nextCh !== 91) {
-              if (!allowDeclaration && this.hasFollowingLineBreak()) break;
+              if (!allowDeclaration && this.hasFollowingLineBreak())
+                break;
               if (!this.chStartsBindingIdentifier(nextCh, next) && nextCh !== 123) {
                 break;
               }
@@ -32516,7 +32831,8 @@ var require_lib11 = __commonJS({
         }
       }
       decoratorsEnabledBeforeExport() {
-        if (this.hasPlugin("decorators-legacy")) return true;
+        if (this.hasPlugin("decorators-legacy"))
+          return true;
         return this.hasPlugin("decorators") && this.getPluginOption("decorators", "decoratorsBeforeExport") !== false;
       }
       maybeTakeDecorators(maybeDecorators, classNode, exportNode) {
@@ -32531,7 +32847,8 @@ var require_lib11 = __commonJS({
             classNode.decorators = maybeDecorators;
           }
           this.resetStartLocationFromNode(classNode, maybeDecorators[0]);
-          if (exportNode) this.resetStartLocationFromNode(exportNode, classNode);
+          if (exportNode)
+            this.resetStartLocationFromNode(exportNode, classNode);
         }
         return classNode;
       }
@@ -32623,7 +32940,8 @@ var require_lib11 = __commonJS({
             if (lab.kind != null && (isBreak || lab.kind === 1)) {
               break;
             }
-            if (node.label && isBreak) break;
+            if (node.label && isBreak)
+              break;
           }
         }
         if (i === this.state.labels.length) {
@@ -32766,7 +33084,8 @@ var require_lib11 = __commonJS({
         for (let sawDefault; !this.match(8); ) {
           if (this.match(61) || this.match(65)) {
             const isCase = this.match(61);
-            if (cur) this.finishNode(cur, "SwitchCase");
+            if (cur)
+              this.finishNode(cur, "SwitchCase");
             cases.push(cur = this.startNode());
             cur.consequent = [];
             this.next();
@@ -32789,7 +33108,8 @@ var require_lib11 = __commonJS({
           }
         }
         this.scope.exit();
-        if (cur) this.finishNode(cur, "SwitchCase");
+        if (cur)
+          this.finishNode(cur, "SwitchCase");
         this.next();
         this.state.labels.pop();
         return this.finishNode(node, "SwitchStatement");
@@ -32962,7 +33282,8 @@ var require_lib11 = __commonJS({
         const isForIn = this.match(58);
         this.next();
         if (isForIn) {
-          if (awaitAt !== null) this.unexpected(awaitAt);
+          if (awaitAt !== null)
+            this.unexpected(awaitAt);
         } else {
           node.await = awaitAt !== null;
         }
@@ -33005,7 +33326,8 @@ var require_lib11 = __commonJS({
             }
           }
           declarations.push(this.finishNode(decl, "VariableDeclarator"));
-          if (!this.eat(12)) break;
+          if (!this.eat(12))
+            break;
         }
         return node;
       }
@@ -33073,7 +33395,8 @@ var require_lib11 = __commonJS({
         this.expressionScope.exit();
       }
       registerFunctionStatementId(node) {
-        if (!node.id) return;
+        if (!node.id)
+          return;
         this.scope.declareName(node.id.name, !this.options.annexB || this.state.strict || node.generator || node.async ? this.scope.treatFunctionsAsVar ? 5 : 8201 : 17, node.id.loc.start);
       }
       parseClass(node, isStatement, optionalId) {
@@ -33398,7 +33721,8 @@ var require_lib11 = __commonJS({
         const parseAfterNamespace = parseAfterDefault && (!hasNamespace || this.eat(12));
         const isFromRequired = hasDefault || hasStar;
         if (hasStar && !hasNamespace) {
-          if (hasDefault) this.unexpected();
+          if (hasDefault)
+            this.unexpected();
           if (decorators) {
             throw this.raise(Errors.UnsupportedDecoratorExport, node);
           }
@@ -33479,7 +33803,8 @@ var require_lib11 = __commonJS({
       maybeParseExportNamedSpecifiers(node) {
         if (this.match(5)) {
           const node2 = node;
-          if (!node2.specifiers) node2.specifiers = [];
+          if (!node2.specifiers)
+            node2.specifiers = [];
           const isTypeExport = node2.exportKind === "type";
           node2.specifiers.push(...this.parseExportSpecifiers(isTypeExport));
           node2.source = null;
@@ -33508,7 +33833,8 @@ var require_lib11 = __commonJS({
         return false;
       }
       isAsyncFunction() {
-        if (!this.isContextual(95)) return false;
+        if (!this.isContextual(95))
+          return false;
         const next = this.nextTokenInLineStart();
         return this.isUnparsedContextual(next, "function");
       }
@@ -33649,7 +33975,8 @@ var require_lib11 = __commonJS({
               const {
                 id
               } = decl;
-              if (!id) throw new Error("Assertion failure");
+              if (!id)
+                throw new Error("Assertion failure");
               this.checkDuplicateExports(node, id.name);
             } else if (decl.type === "VariableDeclaration") {
               for (const declaration of decl.declarations) {
@@ -33701,7 +34028,8 @@ var require_lib11 = __commonJS({
             first = false;
           } else {
             this.expect(12);
-            if (this.eat(8)) break;
+            if (this.eat(8))
+              break;
           }
           const isMaybeTypeOnly = this.isContextual(130);
           const isString = this.match(134);
@@ -33792,7 +34120,8 @@ var require_lib11 = __commonJS({
         }
       }
       isPotentialImportPhase(isExport) {
-        if (isExport) return false;
+        if (isExport)
+          return false;
         return this.isContextual(105) || this.isContextual(97) || this.isContextual(127);
       }
       applyImportPhase(node, isExport, phase, loc) {
@@ -33851,7 +34180,8 @@ var require_lib11 = __commonJS({
         const hasDefault = this.maybeParseDefaultImportSpecifier(node, maybeDefaultIdentifier);
         const parseNext = !hasDefault || this.eat(12);
         const hasStar = parseNext && this.maybeParseStarImportSpecifier(node);
-        if (parseNext && !hasStar) this.parseNamedImportSpecifiers(node);
+        if (parseNext && !hasStar)
+          this.parseNamedImportSpecifiers(node);
         this.expectContextual(98);
         return this.parseImportSourceAndAttributes(node);
       }
@@ -33867,7 +34197,8 @@ var require_lib11 = __commonJS({
         return this.finishNode(node, "ImportDeclaration");
       }
       parseImportSource() {
-        if (!this.match(134)) this.unexpected();
+        if (!this.match(134))
+          this.unexpected();
         return this.parseExprAtom();
       }
       parseImportSpecifierLocal(node, specifier, type) {
@@ -34005,7 +34336,8 @@ var require_lib11 = __commonJS({
               throw this.raise(Errors.DestructureNamedImport, this.state.startLoc);
             }
             this.expect(12);
-            if (this.eat(8)) break;
+            if (this.eat(8))
+              break;
           }
           const specifier = this.startNode();
           const importedIsString = this.match(134);
@@ -34230,7 +34562,8 @@ var require_deprecationWarning = __commonJS({
     exports2.default = deprecationWarning;
     var warnings = /* @__PURE__ */ new Set();
     function deprecationWarning(oldName, newName, prefix = "", cacheKey = oldName) {
-      if (warnings.has(cacheKey)) return;
+      if (warnings.has(cacheKey))
+        return;
       warnings.add(cacheKey);
       const {
         internal,
@@ -34255,10 +34588,11 @@ ${trace}`);
       new Error().stack;
       Error.stackTraceLimit = stackTraceLimit;
       Error.prepareStackTrace = prepareStackTrace;
-      if (!stackTrace) return {
-        internal: false,
-        trace: ""
-      };
+      if (!stackTrace)
+        return {
+          internal: false,
+          trace: ""
+        };
       const shortStackTrace = stackTrace.slice(1 + skip, 1 + skip + length);
       return {
         internal: /[\\/]@babel[\\/]/.test(shortStackTrace[1].getFileName()),
@@ -34586,1272 +34920,1779 @@ var require_generated = __commonJS({
     var _shallowEqual = require_shallowEqual();
     var _deprecationWarning = require_deprecationWarning();
     function isArrayExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ArrayExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ArrayExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isAssignmentExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "AssignmentExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "AssignmentExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBinaryExpression2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BinaryExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BinaryExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isInterpreterDirective(node, opts) {
-      if (!node) return false;
-      if (node.type !== "InterpreterDirective") return false;
+      if (!node)
+        return false;
+      if (node.type !== "InterpreterDirective")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDirective(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Directive") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Directive")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDirectiveLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DirectiveLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DirectiveLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBlockStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BlockStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BlockStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBreakStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BreakStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BreakStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isCallExpression2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "CallExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "CallExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isCatchClause(node, opts) {
-      if (!node) return false;
-      if (node.type !== "CatchClause") return false;
+      if (!node)
+        return false;
+      if (node.type !== "CatchClause")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isConditionalExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ConditionalExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ConditionalExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isContinueStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ContinueStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ContinueStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDebuggerStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DebuggerStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DebuggerStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDoWhileStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DoWhileStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DoWhileStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEmptyStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EmptyStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EmptyStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExpressionStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExpressionStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExpressionStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFile(node, opts) {
-      if (!node) return false;
-      if (node.type !== "File") return false;
+      if (!node)
+        return false;
+      if (node.type !== "File")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isForInStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ForInStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ForInStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isForStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ForStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ForStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunctionDeclaration2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "FunctionDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "FunctionDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunctionExpression2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "FunctionExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "FunctionExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isIdentifier2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Identifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Identifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isIfStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "IfStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "IfStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isLabeledStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "LabeledStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "LabeledStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isStringLiteral2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "StringLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "StringLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNumericLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NumericLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NumericLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNullLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NullLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NullLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBooleanLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BooleanLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BooleanLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isRegExpLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "RegExpLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "RegExpLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isLogicalExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "LogicalExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "LogicalExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isMemberExpression2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "MemberExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "MemberExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNewExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NewExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NewExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isProgram(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Program") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Program")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectMethod(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectMethod") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectMethod")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectProperty2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isRestElement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "RestElement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "RestElement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isReturnStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ReturnStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ReturnStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSequenceExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "SequenceExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "SequenceExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isParenthesizedExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ParenthesizedExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ParenthesizedExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSwitchCase(node, opts) {
-      if (!node) return false;
-      if (node.type !== "SwitchCase") return false;
+      if (!node)
+        return false;
+      if (node.type !== "SwitchCase")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSwitchStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "SwitchStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "SwitchStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isThisExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ThisExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ThisExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isThrowStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ThrowStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ThrowStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTryStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TryStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TryStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isUnaryExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "UnaryExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "UnaryExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isUpdateExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "UpdateExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "UpdateExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isVariableDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "VariableDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "VariableDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isVariableDeclarator(node, opts) {
-      if (!node) return false;
-      if (node.type !== "VariableDeclarator") return false;
+      if (!node)
+        return false;
+      if (node.type !== "VariableDeclarator")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isWhileStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "WhileStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "WhileStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isWithStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "WithStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "WithStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isAssignmentPattern(node, opts) {
-      if (!node) return false;
-      if (node.type !== "AssignmentPattern") return false;
+      if (!node)
+        return false;
+      if (node.type !== "AssignmentPattern")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isArrayPattern(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ArrayPattern") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ArrayPattern")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isArrowFunctionExpression2(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ArrowFunctionExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ArrowFunctionExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportAllDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExportAllDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExportAllDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportDefaultDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExportDefaultDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExportDefaultDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportNamedDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExportNamedDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExportNamedDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportSpecifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExportSpecifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExportSpecifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isForOfStatement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ForOfStatement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ForOfStatement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ImportDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ImportDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportDefaultSpecifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ImportDefaultSpecifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ImportDefaultSpecifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportNamespaceSpecifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ImportNamespaceSpecifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ImportNamespaceSpecifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportSpecifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ImportSpecifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ImportSpecifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ImportExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ImportExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isMetaProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "MetaProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "MetaProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassMethod(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassMethod") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassMethod")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectPattern(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectPattern") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectPattern")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSpreadElement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "SpreadElement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "SpreadElement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSuper(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Super") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Super")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTaggedTemplateExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TaggedTemplateExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TaggedTemplateExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTemplateElement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TemplateElement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TemplateElement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTemplateLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TemplateLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TemplateLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isYieldExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "YieldExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "YieldExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isAwaitExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "AwaitExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "AwaitExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImport(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Import") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Import")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBigIntLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BigIntLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BigIntLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportNamespaceSpecifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExportNamespaceSpecifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExportNamespaceSpecifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isOptionalMemberExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "OptionalMemberExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "OptionalMemberExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isOptionalCallExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "OptionalCallExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "OptionalCallExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassAccessorProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassAccessorProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassAccessorProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassPrivateProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassPrivateProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassPrivateProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassPrivateMethod(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassPrivateMethod") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassPrivateMethod")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPrivateName(node, opts) {
-      if (!node) return false;
-      if (node.type !== "PrivateName") return false;
+      if (!node)
+        return false;
+      if (node.type !== "PrivateName")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isStaticBlock(node, opts) {
-      if (!node) return false;
-      if (node.type !== "StaticBlock") return false;
+      if (!node)
+        return false;
+      if (node.type !== "StaticBlock")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportAttribute(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ImportAttribute") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ImportAttribute")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isAnyTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "AnyTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "AnyTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isArrayTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ArrayTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ArrayTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBooleanTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BooleanTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BooleanTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBooleanLiteralTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BooleanLiteralTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BooleanLiteralTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNullLiteralTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NullLiteralTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NullLiteralTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClassImplements(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ClassImplements") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ClassImplements")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareClass(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareClass") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareClass")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareFunction(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareFunction") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareFunction")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareInterface(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareInterface") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareInterface")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareModule(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareModule") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareModule")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareModuleExports(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareModuleExports") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareModuleExports")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareTypeAlias(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareTypeAlias") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareTypeAlias")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareOpaqueType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareOpaqueType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareOpaqueType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareVariable(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareVariable") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareVariable")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareExportDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareExportDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareExportDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclareExportAllDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclareExportAllDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclareExportAllDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclaredPredicate(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DeclaredPredicate") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DeclaredPredicate")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExistsTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExistsTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExistsTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunctionTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "FunctionTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "FunctionTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunctionTypeParam(node, opts) {
-      if (!node) return false;
-      if (node.type !== "FunctionTypeParam") return false;
+      if (!node)
+        return false;
+      if (node.type !== "FunctionTypeParam")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isGenericTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "GenericTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "GenericTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isInferredPredicate(node, opts) {
-      if (!node) return false;
-      if (node.type !== "InferredPredicate") return false;
+      if (!node)
+        return false;
+      if (node.type !== "InferredPredicate")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isInterfaceExtends(node, opts) {
-      if (!node) return false;
-      if (node.type !== "InterfaceExtends") return false;
+      if (!node)
+        return false;
+      if (node.type !== "InterfaceExtends")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isInterfaceDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "InterfaceDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "InterfaceDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isInterfaceTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "InterfaceTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "InterfaceTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isIntersectionTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "IntersectionTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "IntersectionTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isMixedTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "MixedTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "MixedTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEmptyTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EmptyTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EmptyTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNullableTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NullableTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NullableTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNumberLiteralTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NumberLiteralTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NumberLiteralTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNumberTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "NumberTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NumberTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectTypeInternalSlot(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectTypeInternalSlot") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectTypeInternalSlot")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectTypeCallProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectTypeCallProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectTypeCallProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectTypeIndexer(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectTypeIndexer") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectTypeIndexer")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectTypeProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectTypeProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectTypeProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectTypeSpreadProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ObjectTypeSpreadProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ObjectTypeSpreadProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isOpaqueType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "OpaqueType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "OpaqueType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isQualifiedTypeIdentifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "QualifiedTypeIdentifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "QualifiedTypeIdentifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isStringLiteralTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "StringLiteralTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "StringLiteralTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isStringTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "StringTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "StringTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSymbolTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "SymbolTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "SymbolTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isThisTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ThisTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ThisTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTupleTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TupleTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TupleTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeofTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeofTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeofTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeAlias(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeAlias") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeAlias")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeCastExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeCastExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeCastExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeParameter(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeParameter") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeParameter")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeParameterDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeParameterDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeParameterDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeParameterInstantiation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TypeParameterInstantiation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TypeParameterInstantiation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isUnionTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "UnionTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "UnionTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isVariance(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Variance") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Variance")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isVoidTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "VoidTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "VoidTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumBooleanBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumBooleanBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumBooleanBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumNumberBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumNumberBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumNumberBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumStringBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumStringBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumStringBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumSymbolBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumSymbolBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumSymbolBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumBooleanMember(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumBooleanMember") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumBooleanMember")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumNumberMember(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumNumberMember") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumNumberMember")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumStringMember(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumStringMember") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumStringMember")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumDefaultedMember(node, opts) {
-      if (!node) return false;
-      if (node.type !== "EnumDefaultedMember") return false;
+      if (!node)
+        return false;
+      if (node.type !== "EnumDefaultedMember")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isIndexedAccessType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "IndexedAccessType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "IndexedAccessType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isOptionalIndexedAccessType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "OptionalIndexedAccessType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "OptionalIndexedAccessType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXAttribute(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXAttribute") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXAttribute")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXClosingElement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXClosingElement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXClosingElement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXElement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXElement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXElement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXEmptyExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXEmptyExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXEmptyExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXExpressionContainer(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXExpressionContainer") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXExpressionContainer")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXSpreadChild(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXSpreadChild") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXSpreadChild")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXIdentifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXIdentifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXIdentifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXMemberExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXMemberExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXMemberExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXNamespacedName(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXNamespacedName") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXNamespacedName")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXOpeningElement(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXOpeningElement") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXOpeningElement")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXSpreadAttribute(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXSpreadAttribute") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXSpreadAttribute")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXText(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXText") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXText")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXFragment(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXFragment") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXFragment")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXOpeningFragment(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXOpeningFragment") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXOpeningFragment")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSXClosingFragment(node, opts) {
-      if (!node) return false;
-      if (node.type !== "JSXClosingFragment") return false;
+      if (!node)
+        return false;
+      if (node.type !== "JSXClosingFragment")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isNoop(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Noop") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Noop")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPlaceholder(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Placeholder") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Placeholder")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isV8IntrinsicIdentifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "V8IntrinsicIdentifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "V8IntrinsicIdentifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isArgumentPlaceholder(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ArgumentPlaceholder") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ArgumentPlaceholder")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBindExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "BindExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "BindExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDecorator(node, opts) {
-      if (!node) return false;
-      if (node.type !== "Decorator") return false;
+      if (!node)
+        return false;
+      if (node.type !== "Decorator")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDoExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DoExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DoExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportDefaultSpecifier(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ExportDefaultSpecifier") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ExportDefaultSpecifier")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isRecordExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "RecordExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "RecordExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTupleExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TupleExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TupleExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDecimalLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "DecimalLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "DecimalLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isModuleExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "ModuleExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "ModuleExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTopicReference(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TopicReference") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TopicReference")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPipelineTopicExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "PipelineTopicExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "PipelineTopicExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPipelineBareFunction(node, opts) {
-      if (!node) return false;
-      if (node.type !== "PipelineBareFunction") return false;
+      if (!node)
+        return false;
+      if (node.type !== "PipelineBareFunction")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPipelinePrimaryTopicReference(node, opts) {
-      if (!node) return false;
-      if (node.type !== "PipelinePrimaryTopicReference") return false;
+      if (!node)
+        return false;
+      if (node.type !== "PipelinePrimaryTopicReference")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isVoidPattern(node, opts) {
-      if (!node) return false;
-      if (node.type !== "VoidPattern") return false;
+      if (!node)
+        return false;
+      if (node.type !== "VoidPattern")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSParameterProperty(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSParameterProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSParameterProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSDeclareFunction(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSDeclareFunction") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSDeclareFunction")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSDeclareMethod(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSDeclareMethod") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSDeclareMethod")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSQualifiedName(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSQualifiedName") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSQualifiedName")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSCallSignatureDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSCallSignatureDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSCallSignatureDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSConstructSignatureDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSConstructSignatureDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSConstructSignatureDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSPropertySignature(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSPropertySignature") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSPropertySignature")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSMethodSignature(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSMethodSignature") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSMethodSignature")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSIndexSignature(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSIndexSignature") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSIndexSignature")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSAnyKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSAnyKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSAnyKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSBooleanKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSBooleanKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSBooleanKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSBigIntKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSBigIntKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSBigIntKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSIntrinsicKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSIntrinsicKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSIntrinsicKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSNeverKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSNeverKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSNeverKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSNullKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSNullKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSNullKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSNumberKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSNumberKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSNumberKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSObjectKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSObjectKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSObjectKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSStringKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSStringKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSStringKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSSymbolKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSSymbolKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSSymbolKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSUndefinedKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSUndefinedKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSUndefinedKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSUnknownKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSUnknownKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSUnknownKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSVoidKeyword(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSVoidKeyword") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSVoidKeyword")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSThisType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSThisType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSThisType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSFunctionType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSFunctionType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSFunctionType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSConstructorType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSConstructorType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSConstructorType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeReference(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeReference") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeReference")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypePredicate(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypePredicate") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypePredicate")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeQuery(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeQuery") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeQuery")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeLiteral(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSArrayType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSArrayType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSArrayType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTupleType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTupleType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTupleType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSOptionalType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSOptionalType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSOptionalType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSRestType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSRestType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSRestType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSNamedTupleMember(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSNamedTupleMember") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSNamedTupleMember")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSUnionType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSUnionType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSUnionType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSIntersectionType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSIntersectionType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSIntersectionType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSConditionalType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSConditionalType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSConditionalType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSInferType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSInferType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSInferType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSParenthesizedType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSParenthesizedType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSParenthesizedType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeOperator(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeOperator") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeOperator")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSIndexedAccessType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSIndexedAccessType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSIndexedAccessType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSMappedType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSMappedType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSMappedType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTemplateLiteralType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTemplateLiteralType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTemplateLiteralType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSLiteralType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSLiteralType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSLiteralType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSExpressionWithTypeArguments(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSExpressionWithTypeArguments") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSExpressionWithTypeArguments")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSInterfaceDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSInterfaceDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSInterfaceDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSInterfaceBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSInterfaceBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSInterfaceBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeAliasDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeAliasDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeAliasDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSInstantiationExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSInstantiationExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSInstantiationExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSAsExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSAsExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSAsExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSSatisfiesExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSSatisfiesExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSSatisfiesExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeAssertion(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeAssertion") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeAssertion")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSEnumBody(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSEnumBody") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSEnumBody")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSEnumDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSEnumDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSEnumDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSEnumMember(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSEnumMember") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSEnumMember")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSModuleDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSModuleDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSModuleDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSModuleBlock(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSModuleBlock") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSModuleBlock")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSImportType(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSImportType") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSImportType")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSImportEqualsDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSImportEqualsDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSImportEqualsDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSExternalModuleReference(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSExternalModuleReference") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSExternalModuleReference")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSNonNullExpression(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSNonNullExpression") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSNonNullExpression")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSExportAssignment(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSExportAssignment") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSExportAssignment")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSNamespaceExportDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSNamespaceExportDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSNamespaceExportDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeAnnotation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeAnnotation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeAnnotation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeParameterInstantiation(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeParameterInstantiation") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeParameterInstantiation")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeParameterDeclaration(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeParameterDeclaration") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeParameterDeclaration")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeParameter(node, opts) {
-      if (!node) return false;
-      if (node.type !== "TSTypeParameter") return false;
+      if (!node)
+        return false;
+      if (node.type !== "TSTypeParameter")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isStandardized(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ArrayExpression":
         case "AssignmentExpression":
@@ -35960,7 +36801,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExpression(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ArrayExpression":
         case "AssignmentExpression":
@@ -36031,7 +36873,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBinary(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BinaryExpression":
         case "LogicalExpression":
@@ -36042,7 +36885,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isScopable(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BlockStatement":
         case "CatchClause":
@@ -36065,14 +36909,16 @@ var require_generated = __commonJS({
         case "TSModuleBlock":
           break;
         case "Placeholder":
-          if (node.expectedNode === "BlockStatement") break;
+          if (node.expectedNode === "BlockStatement")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBlockParent(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BlockStatement":
         case "CatchClause":
@@ -36093,28 +36939,32 @@ var require_generated = __commonJS({
         case "TSModuleBlock":
           break;
         case "Placeholder":
-          if (node.expectedNode === "BlockStatement") break;
+          if (node.expectedNode === "BlockStatement")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isBlock(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BlockStatement":
         case "Program":
         case "TSModuleBlock":
           break;
         case "Placeholder":
-          if (node.expectedNode === "BlockStatement") break;
+          if (node.expectedNode === "BlockStatement")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isStatement(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BlockStatement":
         case "BreakStatement":
@@ -36180,7 +37030,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTerminatorless(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BreakStatement":
         case "ContinueStatement":
@@ -36195,7 +37046,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isCompletionStatement(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "BreakStatement":
         case "ContinueStatement":
@@ -36208,7 +37060,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isConditional(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ConditionalExpression":
         case "IfStatement":
@@ -36219,7 +37072,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isLoop(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "DoWhileStatement":
         case "ForInStatement":
@@ -36233,7 +37087,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isWhile(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "DoWhileStatement":
         case "WhileStatement":
@@ -36244,7 +37099,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExpressionWrapper(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ExpressionStatement":
         case "ParenthesizedExpression":
@@ -36256,7 +37112,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFor(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ForInStatement":
         case "ForStatement":
@@ -36268,7 +37125,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isForXStatement(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ForInStatement":
         case "ForOfStatement":
@@ -36279,7 +37137,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunction(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "FunctionDeclaration":
         case "FunctionExpression":
@@ -36294,7 +37153,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunctionParent(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "FunctionDeclaration":
         case "FunctionExpression":
@@ -36311,7 +37171,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPureish(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "FunctionDeclaration":
         case "FunctionExpression":
@@ -36325,14 +37186,16 @@ var require_generated = __commonJS({
         case "DecimalLiteral":
           break;
         case "Placeholder":
-          if (node.expectedNode === "StringLiteral") break;
+          if (node.expectedNode === "StringLiteral")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isDeclaration(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "FunctionDeclaration":
         case "VariableDeclaration":
@@ -36363,14 +37226,16 @@ var require_generated = __commonJS({
         case "TSImportEqualsDeclaration":
           break;
         case "Placeholder":
-          if (node.expectedNode === "Declaration") break;
+          if (node.expectedNode === "Declaration")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFunctionParameter(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "Identifier":
         case "RestElement":
@@ -36380,14 +37245,16 @@ var require_generated = __commonJS({
         case "VoidPattern":
           break;
         case "Placeholder":
-          if (node.expectedNode === "Identifier") break;
+          if (node.expectedNode === "Identifier")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPatternLike(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "Identifier":
         case "MemberExpression":
@@ -36416,7 +37283,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isLVal(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "Identifier":
         case "MemberExpression":
@@ -36445,20 +37313,23 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSEntityName(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "Identifier":
         case "TSQualifiedName":
           break;
         case "Placeholder":
-          if (node.expectedNode === "Identifier") break;
+          if (node.expectedNode === "Identifier")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isLiteral(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "StringLiteral":
         case "NumericLiteral":
@@ -36470,14 +37341,16 @@ var require_generated = __commonJS({
         case "DecimalLiteral":
           break;
         case "Placeholder":
-          if (node.expectedNode === "StringLiteral") break;
+          if (node.expectedNode === "StringLiteral")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImmutable(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "StringLiteral":
         case "NumericLiteral":
@@ -36497,14 +37370,16 @@ var require_generated = __commonJS({
         case "DecimalLiteral":
           break;
         case "Placeholder":
-          if (node.expectedNode === "StringLiteral") break;
+          if (node.expectedNode === "StringLiteral")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isUserWhitespacable(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ObjectMethod":
         case "ObjectProperty":
@@ -36520,7 +37395,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isMethod(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ObjectMethod":
         case "ClassMethod":
@@ -36532,7 +37408,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isObjectMember(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ObjectMethod":
         case "ObjectProperty":
@@ -36543,7 +37420,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isProperty(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ObjectProperty":
         case "ClassProperty":
@@ -36556,7 +37434,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isUnaryLike(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "UnaryExpression":
         case "SpreadElement":
@@ -36567,7 +37446,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPattern(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "AssignmentPattern":
         case "ArrayPattern":
@@ -36575,14 +37455,16 @@ var require_generated = __commonJS({
         case "VoidPattern":
           break;
         case "Placeholder":
-          if (node.expectedNode === "Pattern") break;
+          if (node.expectedNode === "Pattern")
+            break;
         default:
           return false;
       }
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isClass(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ClassExpression":
         case "ClassDeclaration":
@@ -36593,7 +37475,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isImportOrExportDeclaration(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ExportAllDeclaration":
         case "ExportDefaultDeclaration":
@@ -36606,7 +37489,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isExportDeclaration(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ExportAllDeclaration":
         case "ExportDefaultDeclaration":
@@ -36618,7 +37502,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isModuleSpecifier(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ExportSpecifier":
         case "ImportDefaultSpecifier":
@@ -36633,7 +37518,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isAccessor(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ClassAccessorProperty":
           break;
@@ -36643,7 +37529,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isPrivate(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "ClassPrivateProperty":
         case "ClassPrivateMethod":
@@ -36655,7 +37542,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFlow(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "AnyTypeAnnotation":
         case "ArrayTypeAnnotation":
@@ -36729,7 +37617,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFlowType(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "AnyTypeAnnotation":
         case "ArrayTypeAnnotation":
@@ -36764,7 +37653,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFlowBaseAnnotation(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "AnyTypeAnnotation":
         case "BooleanTypeAnnotation":
@@ -36783,7 +37673,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFlowDeclaration(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "DeclareClass":
         case "DeclareFunction":
@@ -36805,7 +37696,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isFlowPredicate(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "DeclaredPredicate":
         case "InferredPredicate":
@@ -36816,7 +37708,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumBody(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "EnumBooleanBody":
         case "EnumNumberBody":
@@ -36829,7 +37722,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isEnumMember(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "EnumBooleanMember":
         case "EnumNumberMember":
@@ -36842,7 +37736,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isJSX(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "JSXAttribute":
         case "JSXClosingElement":
@@ -36866,7 +37761,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isMiscellaneous(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "Noop":
         case "Placeholder":
@@ -36878,7 +37774,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTypeScript(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "TSParameterProperty":
         case "TSDeclareFunction":
@@ -36954,7 +37851,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSTypeElement(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "TSCallSignatureDeclaration":
         case "TSConstructSignatureDeclaration":
@@ -36968,7 +37866,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSType(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "TSAnyKeyword":
         case "TSBooleanKeyword":
@@ -37013,7 +37912,8 @@ var require_generated = __commonJS({
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isTSBaseType(node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       switch (node.type) {
         case "TSAnyKeyword":
         case "TSBooleanKeyword":
@@ -37039,26 +37939,34 @@ var require_generated = __commonJS({
     }
     function isNumberLiteral(node, opts) {
       (0, _deprecationWarning.default)("isNumberLiteral", "isNumericLiteral");
-      if (!node) return false;
-      if (node.type !== "NumberLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "NumberLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isRegexLiteral(node, opts) {
       (0, _deprecationWarning.default)("isRegexLiteral", "isRegExpLiteral");
-      if (!node) return false;
-      if (node.type !== "RegexLiteral") return false;
+      if (!node)
+        return false;
+      if (node.type !== "RegexLiteral")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isRestProperty(node, opts) {
       (0, _deprecationWarning.default)("isRestProperty", "isRestElement");
-      if (!node) return false;
-      if (node.type !== "RestProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "RestProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isSpreadProperty(node, opts) {
       (0, _deprecationWarning.default)("isSpreadProperty", "isSpreadElement");
-      if (!node) return false;
-      if (node.type !== "SpreadProperty") return false;
+      if (!node)
+        return false;
+      if (node.type !== "SpreadProperty")
+        return false;
       return opts == null || (0, _shallowEqual.default)(node, opts);
     }
     function isModuleDeclaration(node, opts) {
@@ -37081,7 +37989,8 @@ var require_matchesPattern = __commonJS({
       return (0, _index.isMemberExpression)(node) || (0, _index.isMetaProperty)(node);
     }
     function matchesPattern(member, match, allowPartial) {
-      if (!isMemberExpressionLike(member)) return false;
+      if (!isMemberExpressionLike(member))
+        return false;
       const parts = Array.isArray(match) ? match : match.split(".");
       const nodes = [];
       let node;
@@ -37090,8 +37999,10 @@ var require_matchesPattern = __commonJS({
         nodes.push(node.property);
       }
       nodes.push(node);
-      if (nodes.length < parts.length) return false;
-      if (!allowPartial && nodes.length > parts.length) return false;
+      if (nodes.length < parts.length)
+        return false;
+      if (!allowPartial && nodes.length > parts.length)
+        return false;
       for (let i = 0, j = nodes.length - 1; i < parts.length; i++, j--) {
         const node2 = nodes[j];
         let value;
@@ -37108,7 +38019,8 @@ var require_matchesPattern = __commonJS({
         } else {
           return false;
         }
-        if (parts[i] !== value) return false;
+        if (parts[i] !== value)
+          return false;
       }
       return true;
     }
@@ -37169,11 +38081,15 @@ var require_isType = __commonJS({
     exports2.default = isType;
     var _index = require_definitions();
     function isType(nodeType, targetType) {
-      if (nodeType === targetType) return true;
-      if (nodeType == null) return false;
-      if (_index.ALIAS_KEYS[targetType]) return false;
+      if (nodeType === targetType)
+        return true;
+      if (nodeType == null)
+        return false;
+      if (_index.ALIAS_KEYS[targetType])
+        return false;
       const aliases = _index.FLIPPED_ALIAS_KEYS[targetType];
-      if (aliases != null && aliases.includes(nodeType)) return true;
+      if (aliases != null && aliases.includes(nodeType))
+        return true;
       return false;
     }
   }
@@ -37189,9 +38105,11 @@ var require_isPlaceholderType = __commonJS({
     exports2.default = isPlaceholderType;
     var _index = require_definitions();
     function isPlaceholderType(placeholderType, targetType) {
-      if (placeholderType === targetType) return true;
+      if (placeholderType === targetType)
+        return true;
       const aliases = _index.PLACEHOLDERS_ALIAS[placeholderType];
-      if (aliases != null && aliases.includes(targetType)) return true;
+      if (aliases != null && aliases.includes(targetType))
+        return true;
       return false;
     }
   }
@@ -37210,7 +38128,8 @@ var require_is = __commonJS({
     var _isPlaceholderType = require_isPlaceholderType();
     var _index = require_definitions();
     function is(type, node, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       const matches = (0, _isType.default)(node.type, type);
       if (!matches) {
         if (!opts && node.type === "Placeholder" && type in _index.FLIPPED_ALIAS_KEYS) {
@@ -37248,29 +38167,41 @@ var require_identifier = __commonJS({
       let pos = 65536;
       for (let i = 0, length = set.length; i < length; i += 2) {
         pos += set[i];
-        if (pos > code) return false;
+        if (pos > code)
+          return false;
         pos += set[i + 1];
-        if (pos >= code) return true;
+        if (pos >= code)
+          return true;
       }
       return false;
     }
     function isIdentifierStart(code) {
-      if (code < 65) return code === 36;
-      if (code <= 90) return true;
-      if (code < 97) return code === 95;
-      if (code <= 122) return true;
+      if (code < 65)
+        return code === 36;
+      if (code <= 90)
+        return true;
+      if (code < 97)
+        return code === 95;
+      if (code <= 122)
+        return true;
       if (code <= 65535) {
         return code >= 170 && nonASCIIidentifierStart.test(String.fromCharCode(code));
       }
       return isInAstralSet(code, astralIdentifierStartCodes);
     }
     function isIdentifierChar(code) {
-      if (code < 48) return code === 36;
-      if (code < 58) return true;
-      if (code < 65) return false;
-      if (code <= 90) return true;
-      if (code < 97) return code === 95;
-      if (code <= 122) return true;
+      if (code < 48)
+        return code === 36;
+      if (code < 58)
+        return true;
+      if (code < 65)
+        return false;
+      if (code <= 90)
+        return true;
+      if (code < 97)
+        return code === 95;
+      if (code <= 122)
+        return true;
       if (code <= 65535) {
         return code >= 170 && nonASCIIidentifier.test(String.fromCharCode(code));
       }
@@ -37408,7 +38339,8 @@ var require_isValidIdentifier = __commonJS({
     exports2.default = isValidIdentifier;
     var _helperValidatorIdentifier = require_lib12();
     function isValidIdentifier(name, reserved = true) {
-      if (typeof name !== "string") return false;
+      if (typeof name !== "string")
+        return false;
       if (reserved) {
         if ((0, _helperValidatorIdentifier.isKeyword)(name) || (0, _helperValidatorIdentifier.isStrictReservedWord)(name, true)) {
           return false;
@@ -37628,16 +38560,18 @@ var require_lib13 = __commonJS({
           const prev = input.charCodeAt(pos - 1);
           const next = input.charCodeAt(pos + 1);
           if (!allowNumSeparator) {
-            if (bailOnError) return {
-              n: null,
-              pos
-            };
+            if (bailOnError)
+              return {
+                n: null,
+                pos
+              };
             errors.numericSeparatorInEscapeSequence(pos, lineStart, curLine);
           } else if (Number.isNaN(next) || !isAllowedSibling(next) || forbiddenSiblings.has(prev) || forbiddenSiblings.has(next)) {
-            if (bailOnError) return {
-              n: null,
-              pos
-            };
+            if (bailOnError)
+              return {
+                n: null,
+                pos
+              };
             errors.unexpectedNumericSeparator(pos, lineStart, curLine);
           }
           ++pos;
@@ -37745,8 +38679,8 @@ var require_constants = __commonJS({
       force: ["start", "loc", "end"]
     };
     {
-      exports2.BLOCK_SCOPED_SYMBOL = /* @__PURE__ */ Symbol.for("var used to be block scoped");
-      exports2.NOT_LOCAL_BINDING = /* @__PURE__ */ Symbol.for("should not be considered a local binding");
+      exports2.BLOCK_SCOPED_SYMBOL = Symbol.for("var used to be block scoped");
+      exports2.NOT_LOCAL_BINDING = Symbol.for("should not be considered a local binding");
     }
   }
 });
@@ -37827,7 +38761,8 @@ var require_utils2 = __commonJS({
       const childValidator = process.env.BABEL_TYPES_8_BREAKING ? _validate.validateChild : () => {
       };
       function validator(node, key, val) {
-        if (!Array.isArray(val)) return;
+        if (!Array.isArray(val))
+          return;
         let i = 0;
         const subKey = {
           toString() {
@@ -37936,12 +38871,14 @@ ${errors.join("\n")}`);
             type
           } = current;
           if (type === "OptionalCallExpression") {
-            if (current.optional) return;
+            if (current.optional)
+              return;
             current = current.callee;
             continue;
           }
           if (type === "OptionalMemberExpression") {
-            if (current.optional) return;
+            if (current.optional)
+              return;
             current = current.object;
             continue;
           }
@@ -37971,7 +38908,8 @@ ${errors.join("\n")}`);
         let defined = opts.aliases;
         if (!defined) {
           var _store$opts$inherits$;
-          if (opts.inherits) defined = (_store$opts$inherits$ = store[opts.inherits].aliases) == null ? void 0 : _store$opts$inherits$.slice();
+          if (opts.inherits)
+            defined = (_store$opts$inherits$ = store[opts.inherits].aliases) == null ? void 0 : _store$opts$inherits$.slice();
           defined != null ? defined : defined = [];
           opts.aliases = defined;
         }
@@ -38076,14 +39014,14 @@ var require_core = __commonJS({
     defineType("AssignmentExpression", {
       fields: {
         operator: {
-          validate: !process.env.BABEL_TYPES_8_BREAKING ? (0, _utils.assertValueType)("string") : Object.assign((function() {
+          validate: !process.env.BABEL_TYPES_8_BREAKING ? (0, _utils.assertValueType)("string") : Object.assign(function() {
             const identifier = (0, _utils.assertOneOf)(..._index.ASSIGNMENT_OPERATORS);
             const pattern3 = (0, _utils.assertOneOf)("=");
             return function(node, key, val) {
               const validator = (0, _is.default)("Pattern", node.left) ? pattern3 : identifier;
               validator(node, key, val);
             };
-          })(), {
+          }(), {
             oneOf: _index.ASSIGNMENT_OPERATORS
           })
         },
@@ -38105,7 +39043,7 @@ var require_core = __commonJS({
           validate: (0, _utils.assertOneOf)(..._index.BINARY_OPERATORS)
         },
         left: {
-          validate: (function() {
+          validate: function() {
             const expression = (0, _utils.assertNodeType)("Expression");
             const inOp = (0, _utils.assertNodeType)("Expression", "PrivateName");
             const validator = Object.assign(function(node, key, val) {
@@ -38115,7 +39053,7 @@ var require_core = __commonJS({
               oneOfNodeTypes: ["Expression", "PrivateName"]
             });
             return validator;
-          })()
+          }()
         },
         right: {
           validate: (0, _utils.assertNodeType)("Expression")
@@ -38366,14 +39304,14 @@ var require_core = __commonJS({
         }
       }),
       aliases: ["Scopable", "Function", "BlockParent", "FunctionParent", "Statement", "Pureish", "Declaration"],
-      validate: !process.env.BABEL_TYPES_8_BREAKING ? void 0 : (function() {
+      validate: !process.env.BABEL_TYPES_8_BREAKING ? void 0 : function() {
         const identifier = (0, _utils.assertNodeType)("Identifier");
         return function(parent, key, node) {
           if (!(0, _is.default)("ExportDefaultDeclaration", parent)) {
             identifier(node, "id", node.id);
           }
         };
-      })()
+      }()
     });
     defineType("FunctionExpression", {
       inherits: "FunctionDeclaration",
@@ -38424,27 +39362,35 @@ var require_core = __commonJS({
       }),
       validate: process.env.BABEL_TYPES_8_BREAKING ? function(parent, key, node) {
         const match = /\.(\w+)$/.exec(key.toString());
-        if (!match) return;
+        if (!match)
+          return;
         const [, parentKey] = match;
         const nonComp = {
           computed: false
         };
         if (parentKey === "property") {
-          if ((0, _is.default)("MemberExpression", parent, nonComp)) return;
-          if ((0, _is.default)("OptionalMemberExpression", parent, nonComp)) return;
+          if ((0, _is.default)("MemberExpression", parent, nonComp))
+            return;
+          if ((0, _is.default)("OptionalMemberExpression", parent, nonComp))
+            return;
         } else if (parentKey === "key") {
-          if ((0, _is.default)("Property", parent, nonComp)) return;
-          if ((0, _is.default)("Method", parent, nonComp)) return;
+          if ((0, _is.default)("Property", parent, nonComp))
+            return;
+          if ((0, _is.default)("Method", parent, nonComp))
+            return;
         } else if (parentKey === "exported") {
-          if ((0, _is.default)("ExportSpecifier", parent)) return;
+          if ((0, _is.default)("ExportSpecifier", parent))
+            return;
         } else if (parentKey === "imported") {
           if ((0, _is.default)("ImportSpecifier", parent, {
             imported: node
-          })) return;
+          }))
+            return;
         } else if (parentKey === "meta") {
           if ((0, _is.default)("MetaProperty", parent, {
             meta: node
-          })) return;
+          }))
+            return;
         }
         if (((0, _helperValidatorIdentifier.isKeyword)(node.name) || (0, _helperValidatorIdentifier.isReservedWord)(node.name, false)) && node.name !== "this") {
           throw new TypeError(`"${node.name}" is not a valid identifier`);
@@ -38564,7 +39510,7 @@ var require_core = __commonJS({
           validate: (0, _utils.assertNodeType)("Expression", "Super")
         },
         property: {
-          validate: (function() {
+          validate: function() {
             const normal = (0, _utils.assertNodeType)("Identifier", "PrivateName");
             const computed = (0, _utils.assertNodeType)("Expression");
             const validator = function(node, key, val) {
@@ -38573,7 +39519,7 @@ var require_core = __commonJS({
             };
             validator.oneOfNodeTypes = ["Expression", "Identifier", "PrivateName"];
             return validator;
-          })()
+          }()
         },
         computed: {
           default: false
@@ -38629,7 +39575,7 @@ var require_core = __commonJS({
           default: false
         },
         key: {
-          validate: (function() {
+          validate: function() {
             const normal = (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral");
             const computed = (0, _utils.assertNodeType)("Expression");
             const validator = function(node, key, val) {
@@ -38638,7 +39584,7 @@ var require_core = __commonJS({
             };
             validator.oneOfNodeTypes = ["Expression", "Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral"];
             return validator;
-          })()
+          }()
         },
         decorators: {
           validate: (0, _utils.arrayOfType)("Decorator"),
@@ -38657,7 +39603,7 @@ var require_core = __commonJS({
           default: false
         },
         key: {
-          validate: (function() {
+          validate: function() {
             const normal = (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "DecimalLiteral", "PrivateName");
             const computed = (0, _utils.assertNodeType)("Expression");
             const validator = Object.assign(function(node, key, val) {
@@ -38667,14 +39613,15 @@ var require_core = __commonJS({
               oneOfNodeTypes: ["Expression", "Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "DecimalLiteral", "PrivateName"]
             });
             return validator;
-          })()
+          }()
         },
         value: {
           validate: (0, _utils.assertNodeType)("Expression", "PatternLike")
         },
         shorthand: {
           validate: process.env.BABEL_TYPES_8_BREAKING ? (0, _utils.chain)((0, _utils.assertValueType)("boolean"), Object.assign(function(node, key, shorthand) {
-            if (!shorthand) return;
+            if (!shorthand)
+              return;
             if (node.computed) {
               throw new TypeError("Property shorthand of ObjectProperty cannot be true if computed is true");
             }
@@ -38693,14 +39640,14 @@ var require_core = __commonJS({
       },
       visitor: ["decorators", "key", "value"],
       aliases: ["UserWhitespacable", "Property", "ObjectMember"],
-      validate: !process.env.BABEL_TYPES_8_BREAKING ? void 0 : (function() {
+      validate: !process.env.BABEL_TYPES_8_BREAKING ? void 0 : function() {
         const pattern3 = (0, _utils.assertNodeType)("Identifier", "Pattern", "TSAsExpression", "TSSatisfiesExpression", "TSNonNullExpression", "TSTypeAssertion");
         const expression = (0, _utils.assertNodeType)("Expression");
         return function(parent, key, node) {
           const validator = (0, _is.default)("ObjectPattern", parent) ? pattern3 : expression;
           validator(node, "value", node.value);
         };
-      })()
+      }()
     });
     defineType("RestElement", {
       visitor: ["argument", "typeAnnotation"],
@@ -38714,7 +39661,8 @@ var require_core = __commonJS({
       }),
       validate: process.env.BABEL_TYPES_8_BREAKING ? function(parent, key) {
         const match = /(\w+)\[(\d+)\]/.exec(key.toString());
-        if (!match) throw new Error("Internal Babel error: malformed key.");
+        if (!match)
+          throw new Error("Internal Babel error: malformed key.");
         const [, listKey, index] = match;
         if (parent[listKey].length > +index + 1) {
           throw new TypeError(`RestElement must be last element of ${listKey}`);
@@ -39051,14 +39999,14 @@ var require_core = __commonJS({
           optional: true
         }
       },
-      validate: !process.env.BABEL_TYPES_8_BREAKING ? void 0 : (function() {
+      validate: !process.env.BABEL_TYPES_8_BREAKING ? void 0 : function() {
         const identifier = (0, _utils.assertNodeType)("Identifier");
         return function(parent, key, node) {
           if (!(0, _is.default)("ExportDefaultDeclaration", parent)) {
             identifier(node, "id", node.id);
           }
         };
-      })()
+      }()
     });
     var importAttributes = exports2.importAttributes = {
       attributes: {
@@ -39111,17 +40059,18 @@ var require_core = __commonJS({
       }, importAttributes, {
         specifiers: {
           default: [],
-          validate: (0, _utils.arrayOf)((function() {
+          validate: (0, _utils.arrayOf)(function() {
             const sourced = (0, _utils.assertNodeType)("ExportSpecifier", "ExportDefaultSpecifier", "ExportNamespaceSpecifier");
             const sourceless = (0, _utils.assertNodeType)("ExportSpecifier");
-            if (!process.env.BABEL_TYPES_8_BREAKING) return sourced;
+            if (!process.env.BABEL_TYPES_8_BREAKING)
+              return sourced;
             return Object.assign(function(node, key, val) {
               const validator = node.source ? sourced : sourceless;
               validator(node, key, val);
             }, {
               oneOfNodeTypes: ["ExportSpecifier", "ExportDefaultSpecifier", "ExportNamespaceSpecifier"]
             });
-          })())
+          }())
         },
         source: {
           validate: (0, _utils.assertNodeType)("StringLiteral"),
@@ -39152,7 +40101,7 @@ var require_core = __commonJS({
       aliases: ["Scopable", "Statement", "For", "BlockParent", "Loop", "ForXStatement"],
       fields: {
         left: {
-          validate: (function() {
+          validate: function() {
             if (!process.env.BABEL_TYPES_8_BREAKING) {
               return (0, _utils.assertNodeType)("VariableDeclaration", "LVal");
             }
@@ -39167,7 +40116,7 @@ var require_core = __commonJS({
             }, {
               oneOfNodeTypes: ["VariableDeclaration", "Identifier", "MemberExpression", "ArrayPattern", "ObjectPattern", "TSAsExpression", "TSSatisfiesExpression", "TSTypeAssertion", "TSNonNullExpression"]
             });
-          })()
+          }()
         },
         right: {
           validate: (0, _utils.assertNodeType)("Expression")
@@ -39310,14 +40259,14 @@ var require_core = __commonJS({
         optional: true
       },
       key: {
-        validate: (0, _utils.chain)((function() {
+        validate: (0, _utils.chain)(function() {
           const normal = (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral");
           const computed = (0, _utils.assertNodeType)("Expression");
           return function(node, key, val) {
             const validator = node.computed ? computed : normal;
             validator(node, key, val);
           };
-        })(), (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "Expression"))
+        }(), (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "Expression"))
       }
     });
     exports2.classMethodOrPropertyCommon = classMethodOrPropertyCommon;
@@ -39417,7 +40366,8 @@ var require_core = __commonJS({
               invalidDigit: error,
               invalidCodePoint: error
             });
-            if (!unterminatedCalled) throw new Error("Invalid raw");
+            if (!unterminatedCalled)
+              throw new Error("Invalid raw");
             node.value.cooked = firstInvalidLoc ? null : str;
           })
         },
@@ -39502,7 +40452,7 @@ Expected ${val.length + 1} quasis but got ${node.quasis.length}`);
           validate: (0, _utils.assertNodeType)("Expression")
         },
         property: {
-          validate: (function() {
+          validate: function() {
             const normal = (0, _utils.assertNodeType)("Identifier");
             const computed = (0, _utils.assertNodeType)("Expression");
             const validator = Object.assign(function(node, key, val) {
@@ -39512,7 +40462,7 @@ Expected ${val.length + 1} quasis but got ${node.quasis.length}`);
               oneOfNodeTypes: ["Expression", "Identifier"]
             });
             return validator;
-          })()
+          }()
         },
         computed: {
           default: false
@@ -39586,14 +40536,14 @@ Expected ${val.length + 1} quasis but got ${node.quasis.length}`);
       aliases: ["Property", "Accessor"],
       fields: Object.assign({}, classMethodOrPropertyCommon(), {
         key: {
-          validate: (0, _utils.chain)((function() {
+          validate: (0, _utils.chain)(function() {
             const normal = (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "PrivateName");
             const computed = (0, _utils.assertNodeType)("Expression");
             return function(node, key, val) {
               const validator = node.computed ? computed : normal;
               validator(node, key, val);
             };
-          })(), (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "Expression", "PrivateName"))
+          }(), (0, _utils.assertNodeType)("Identifier", "StringLiteral", "NumericLiteral", "BigIntLiteral", "Expression", "PrivateName"))
         },
         value: {
           validate: (0, _utils.assertNodeType)("Expression"),
@@ -40388,7 +41338,8 @@ var require_placeholders = __commonJS({
     };
     for (const type of PLACEHOLDERS) {
       const alias = _utils.ALIAS_KEYS[type];
-      if (alias != null && alias.length) PLACEHOLDERS_ALIAS[type] = alias;
+      if (alias != null && alias.length)
+        PLACEHOLDERS_ALIAS[type] = alias;
     }
     var PLACEHOLDERS_FLIPPED_ALIAS = exports2.PLACEHOLDERS_FLIPPED_ALIAS = {};
     Object.keys(PLACEHOLDERS_ALIAS).forEach((type) => {
@@ -40864,7 +41815,7 @@ Expected ${val.length + 1} quasis but got ${node.quasis.length}`);
       visitor: ["literal"],
       fields: {
         literal: {
-          validate: (function() {
+          validate: function() {
             const unaryExpression = (0, _utils.assertNodeType)("NumericLiteral", "BigIntLiteral");
             const unaryOperator = (0, _utils.assertOneOf)("-");
             const literal = (0, _utils.assertNodeType)("NumericLiteral", "StringLiteral", "BooleanLiteral", "BigIntLiteral", "TemplateLiteral");
@@ -40878,7 +41829,7 @@ Expected ${val.length + 1} quasis but got ${node.quasis.length}`);
             }
             validator.oneOfNodeTypes = ["NumericLiteral", "StringLiteral", "BooleanLiteral", "BigIntLiteral", "TemplateLiteral", "UnaryExpression"];
             return validator;
-          })()
+          }()
         }
       }
     });
@@ -41231,33 +42182,41 @@ var require_validate = __commonJS({
     exports2.validateInternal = validateInternal;
     var _index = require_definitions();
     function validate(node, key, val) {
-      if (!node) return;
+      if (!node)
+        return;
       const fields = _index.NODE_FIELDS[node.type];
-      if (!fields) return;
+      if (!fields)
+        return;
       const field = fields[key];
       validateField(node, key, val, field);
       validateChild(node, key, val);
     }
     function validateInternal(field, node, key, val, maybeNode) {
-      if (!(field != null && field.validate)) return;
-      if (field.optional && val == null) return;
+      if (!(field != null && field.validate))
+        return;
+      if (field.optional && val == null)
+        return;
       field.validate(node, key, val);
       if (maybeNode) {
         var _NODE_PARENT_VALIDATI;
         const type = val.type;
-        if (type == null) return;
+        if (type == null)
+          return;
         (_NODE_PARENT_VALIDATI = _index.NODE_PARENT_VALIDATIONS[type]) == null || _NODE_PARENT_VALIDATI.call(_index.NODE_PARENT_VALIDATIONS, node, key, val);
       }
     }
     function validateField(node, key, val, field) {
-      if (!(field != null && field.validate)) return;
-      if (field.optional && val == null) return;
+      if (!(field != null && field.validate))
+        return;
+      if (field.optional && val == null)
+        return;
       field.validate(node, key, val);
     }
     function validateChild(node, key, val) {
       var _NODE_PARENT_VALIDATI2;
       const type = val == null ? void 0 : val.type;
-      if (type == null) return;
+      if (type == null)
+        return;
       (_NODE_PARENT_VALIDATI2 = _index.NODE_PARENT_VALIDATIONS[type]) == null || _NODE_PARENT_VALIDATI2.call(_index.NODE_PARENT_VALIDATIONS, node, key, val);
     }
   }
@@ -44448,8 +45407,10 @@ var require_generated2 = __commonJS({
     });
     var _lowercase = require_lowercase();
     Object.keys(_lowercase).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _lowercase[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _lowercase[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -44459,8 +45420,10 @@ var require_generated2 = __commonJS({
     });
     var _uppercase = require_uppercase();
     Object.keys(_uppercase).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _uppercase[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _uppercase[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -44509,7 +45472,8 @@ var require_cleanJSXElementLiteralChild = __commonJS({
           str += trimmedLine;
         }
       }
-      if (str) args.push((0, _index2.inherits)((0, _index.stringLiteral)(str), child));
+      if (str)
+        args.push((0, _index2.inherits)((0, _index.stringLiteral)(str), child));
     }
   }
 });
@@ -44532,8 +45496,10 @@ var require_buildChildren = __commonJS({
           (0, _cleanJSXElementLiteralChild.default)(child, elements);
           continue;
         }
-        if ((0, _index.isJSXExpressionContainer)(child)) child = child.expression;
-        if ((0, _index.isJSXEmptyExpression)(child)) continue;
+        if ((0, _index.isJSXExpressionContainer)(child))
+          child = child.expression;
+        if ((0, _index.isJSXEmptyExpression)(child))
+          continue;
         elements.push(child);
       }
       return elements;
@@ -45883,7 +46849,8 @@ var require_removeTypeDuplicates = __commonJS({
       const types2 = [];
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
-        if (!node) continue;
+        if (!node)
+          continue;
         if (types2.includes(node)) {
           continue;
         }
@@ -45972,7 +46939,8 @@ var require_removeTypeDuplicates2 = __commonJS({
       const types2 = [];
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
-        if (!node) continue;
+        if (!node)
+          continue;
         if (types2.includes(node)) {
           continue;
         }
@@ -46092,7 +47060,8 @@ var require_cloneNode = __commonJS({
       return cloneNodeInternal(node, deep, withoutLoc, /* @__PURE__ */ new Map());
     }
     function cloneNodeInternal(node, deep = true, withoutLoc = false, commentsCache) {
-      if (!node) return node;
+      if (!node)
+        return node;
       const {
         type
       } = node;
@@ -46150,7 +47119,8 @@ var require_cloneNode = __commonJS({
       }
       return comments.map((comment) => {
         const cache = commentsCache.get(comment);
-        if (cache) return cache;
+        if (cache)
+          return cache;
         const {
           type,
           value,
@@ -46240,7 +47210,8 @@ var require_addComments = __commonJS({
     });
     exports2.default = addComments;
     function addComments(node, type, comments) {
-      if (!comments || !node) return node;
+      if (!comments || !node)
+        return node;
       const key = `${type}Comments`;
       if (node[key]) {
         if (type === "leading") {
@@ -46524,7 +47495,8 @@ var require_toBindingIdentifierName = __commonJS({
     var _toIdentifier = require_toIdentifier();
     function toBindingIdentifierName(name) {
       name = (0, _toIdentifier.default)(name);
-      if (name === "eval" || name === "arguments") name = "_" + name;
+      if (name === "eval" || name === "arguments")
+        name = "_" + name;
       return name;
     }
   }
@@ -46541,7 +47513,8 @@ var require_toComputedKey = __commonJS({
     var _index = require_generated();
     var _index2 = require_generated2();
     function toComputedKey(node, key = node.key || node.property) {
-      if (!node.computed && (0, _index.isIdentifier)(key)) key = (0, _index2.stringLiteral)(key.name);
+      if (!node.computed && (0, _index.isIdentifier)(key))
+        key = (0, _index2.stringLiteral)(key.name);
       return key;
     }
   }
@@ -46587,12 +47560,14 @@ var require_traverseFast = __commonJS({
     });
     exports2.default = traverseFast;
     var _index = require_definitions();
-    var _skip = /* @__PURE__ */ Symbol();
-    var _stop = /* @__PURE__ */ Symbol();
+    var _skip = Symbol();
+    var _stop = Symbol();
     function traverseFast(node, enter, opts) {
-      if (!node) return false;
+      if (!node)
+        return false;
       const keys = _index.VISITOR_KEYS[node.type];
-      if (!keys) return false;
+      if (!keys)
+        return false;
       opts = opts || {};
       const ret = enter(node, opts);
       if (ret !== void 0) {
@@ -46605,13 +47580,16 @@ var require_traverseFast = __commonJS({
       }
       for (const key of keys) {
         const subNode = node[key];
-        if (!subNode) continue;
+        if (!subNode)
+          continue;
         if (Array.isArray(subNode)) {
           for (const node2 of subNode) {
-            if (traverseFast(node2, enter, opts)) return true;
+            if (traverseFast(node2, enter, opts))
+              return true;
           }
         } else {
-          if (traverseFast(subNode, enter, opts)) return true;
+          if (traverseFast(subNode, enter, opts))
+            return true;
         }
       }
       return false;
@@ -46635,10 +47613,12 @@ var require_removeProperties = __commonJS({
     function removeProperties(node, opts = {}) {
       const map = opts.preserveComments ? CLEAR_KEYS : CLEAR_KEYS_PLUS_COMMENTS;
       for (const key of map) {
-        if (node[key] != null) node[key] = void 0;
+        if (node[key] != null)
+          node[key] = void 0;
       }
       for (const key of Object.keys(node)) {
-        if (key[0] === "_" && node[key] != null) node[key] = void 0;
+        if (key[0] === "_" && node[key] != null)
+          node[key] = void 0;
       }
       const symbols = Object.getOwnPropertySymbols(node);
       for (const sym of symbols) {
@@ -46868,7 +47848,8 @@ var require_inherits = __commonJS({
     var _index = require_constants();
     var _inheritsComments = require_inheritsComments();
     function inherits(child, parent) {
-      if (!child || !parent) return child;
+      if (!child || !parent)
+        return child;
       for (const key of _index.INHERIT_KEYS.optional) {
         if (child[key] == null) {
           child[key] = parent[key];
@@ -46921,7 +47902,8 @@ var require_getAssignmentIdentifiers = __commonJS({
       const ids = /* @__PURE__ */ Object.create(null);
       while (search.length) {
         const id = search.pop();
-        if (!id) continue;
+        if (!id)
+          continue;
         switch (id.type) {
           case "ArrayPattern":
             search.push(...id.elements);
@@ -46973,7 +47955,8 @@ var require_getBindingIdentifiers = __commonJS({
       const ids = /* @__PURE__ */ Object.create(null);
       while (search.length) {
         const id = search.shift();
-        if (!id) continue;
+        if (!id)
+          continue;
         if (newBindingsOnly && ((0, _index.isAssignmentExpression)(id) || (0, _index.isUnaryExpression)(id) || (0, _index.isUpdateExpression)(id))) {
           continue;
         }
@@ -47124,8 +48107,10 @@ var require_getFunctionName = __commonJS({
         id = getObjectMemberKey(parent);
       } else if ((0, _index.isObjectMethod)(node) || (0, _index.isClassMethod)(node)) {
         id = getObjectMemberKey(node);
-        if (node.kind === "get") prefix = "get ";
-        else if (node.kind === "set") prefix = "set ";
+        if (node.kind === "get")
+          prefix = "get ";
+        else if (node.kind === "set")
+          prefix = "set ";
       } else if ((0, _index.isVariableDeclarator)(parent, {
         init: node
       })) {
@@ -47136,9 +48121,11 @@ var require_getFunctionName = __commonJS({
       })) {
         id = parent.left;
       }
-      if (!id) return null;
+      if (!id)
+        return null;
       const name = (0, _index.isLiteral)(id) ? getNameFromLiteralId(id) : (0, _index.isIdentifier)(id) ? id.name : (0, _index.isPrivateName)(id) ? id.id.name : null;
-      if (name == null) return null;
+      if (name == null)
+        return null;
       return {
         name: prefix + name,
         originalNode: id
@@ -47170,14 +48157,17 @@ var require_traverse = __commonJS({
     }
     function traverseSimpleImpl(node, enter, exit, state, ancestors) {
       const keys = _index.VISITOR_KEYS[node.type];
-      if (!keys) return;
-      if (enter) enter(node, ancestors, state);
+      if (!keys)
+        return;
+      if (enter)
+        enter(node, ancestors, state);
       for (const key of keys) {
         const subNode = node[key];
         if (Array.isArray(subNode)) {
           for (let i = 0; i < subNode.length; i++) {
             const child = subNode[i];
-            if (!child) continue;
+            if (!child)
+              continue;
             ancestors.push({
               node,
               key,
@@ -47195,7 +48185,8 @@ var require_traverse = __commonJS({
           ancestors.pop();
         }
       }
-      if (exit) exit(node, ancestors, state);
+      if (exit)
+        exit(node, ancestors, state);
     }
   }
 });
@@ -47219,9 +48210,11 @@ var require_isBinding = __commonJS({
           const key = keys[i];
           const val = parent[key];
           if (Array.isArray(val)) {
-            if (val.includes(node)) return true;
+            if (val.includes(node))
+              return true;
           } else {
-            if (val === node) return true;
+            if (val === node)
+              return true;
           }
         }
       }
@@ -47240,7 +48233,7 @@ var require_isLet = __commonJS({
     exports2.default = isLet;
     var _index = require_generated();
     {
-      BLOCK_SCOPED_SYMBOL = /* @__PURE__ */ Symbol.for("var used to be block scoped");
+      BLOCK_SCOPED_SYMBOL = Symbol.for("var used to be block scoped");
     }
     var BLOCK_SCOPED_SYMBOL;
     function isLet(node) {
@@ -47278,7 +48271,8 @@ var require_isImmutable = __commonJS({
     var _isType = require_isType();
     var _index = require_generated();
     function isImmutable(node) {
-      if ((0, _isType.default)(node.type, "Immutable")) return true;
+      if ((0, _isType.default)(node.type, "Immutable"))
+        return true;
       if ((0, _index.isIdentifier)(node)) {
         if (node.name === "undefined") {
           return true;
@@ -47514,7 +48508,7 @@ var require_isVar = __commonJS({
     exports2.default = isVar;
     var _index = require_generated();
     {
-      BLOCK_SCOPED_SYMBOL = /* @__PURE__ */ Symbol.for("var used to be block scoped");
+      BLOCK_SCOPED_SYMBOL = Symbol.for("var used to be block scoped");
     }
     var BLOCK_SCOPED_SYMBOL;
     function isVar(node) {
@@ -47552,7 +48546,8 @@ var require_gatherSequenceExpressions = __commonJS({
         } else if ((0, _index.isExpressionStatement)(node)) {
           exprs.push(node.expression);
         } else if ((0, _index.isVariableDeclaration)(node)) {
-          if (node.kind !== "var") return;
+          if (node.kind !== "var")
+            return;
           for (const declar of node.declarations) {
             const bindings = (0, _getBindingIdentifiers.default)(declar);
             for (const key of Object.keys(bindings)) {
@@ -47569,11 +48564,13 @@ var require_gatherSequenceExpressions = __commonJS({
         } else if ((0, _index.isIfStatement)(node)) {
           const consequent = node.consequent ? gatherSequenceExpressions([node.consequent], declars) : (0, _productions.buildUndefinedNode)();
           const alternate = node.alternate ? gatherSequenceExpressions([node.alternate], declars) : (0, _productions.buildUndefinedNode)();
-          if (!consequent || !alternate) return;
+          if (!consequent || !alternate)
+            return;
           exprs.push((0, _index2.conditionalExpression)(node.test, consequent, alternate));
         } else if ((0, _index.isBlockStatement)(node)) {
           const body = gatherSequenceExpressions(node.body, declars);
-          if (!body) return;
+          if (!body)
+            return;
           exprs.push(body);
         } else if ((0, _index.isEmptyStatement)(node)) {
           if (nodes.indexOf(node) === 0) {
@@ -47605,10 +48602,12 @@ var require_toSequenceExpression = __commonJS({
     exports2.default = toSequenceExpression;
     var _gatherSequenceExpressions = require_gatherSequenceExpressions();
     function toSequenceExpression(nodes, scope) {
-      if (!(nodes != null && nodes.length)) return;
+      if (!(nodes != null && nodes.length))
+        return;
       const declars = [];
       const result = (0, _gatherSequenceExpressions.default)(nodes, declars);
-      if (!result) return;
+      if (!result)
+        return;
       for (const declar of declars) {
         scope.push(declar);
       }
@@ -48040,9 +49039,12 @@ var require_lib14 = __commonJS({
     var _assertNode = require_assertNode();
     var _index = require_generated3();
     Object.keys(_index).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _index[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _index[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48055,9 +49057,12 @@ var require_lib14 = __commonJS({
     var _createTSUnionType = require_createTSUnionType();
     var _productions = require_productions();
     Object.keys(_productions).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _productions[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _productions[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48067,9 +49072,12 @@ var require_lib14 = __commonJS({
     });
     var _index2 = require_generated2();
     Object.keys(_index2).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _index2[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _index2[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48091,9 +49099,12 @@ var require_lib14 = __commonJS({
     var _removeComments = require_removeComments();
     var _index3 = require_generated4();
     Object.keys(_index3).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _index3[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _index3[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48103,9 +49114,12 @@ var require_lib14 = __commonJS({
     });
     var _index4 = require_constants();
     Object.keys(_index4).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _index4[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _index4[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48124,9 +49138,12 @@ var require_lib14 = __commonJS({
     var _valueToNode = require_valueToNode();
     var _index5 = require_definitions();
     Object.keys(_index5).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _index5[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _index5[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48146,9 +49163,12 @@ var require_lib14 = __commonJS({
     var _getFunctionName = require_getFunctionName();
     var _traverse = require_traverse();
     Object.keys(_traverse).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _traverse[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _traverse[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48178,9 +49198,12 @@ var require_lib14 = __commonJS({
     var _buildMatchMemberExpression = require_buildMatchMemberExpression();
     var _index6 = require_generated();
     Object.keys(_index6).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (Object.prototype.hasOwnProperty.call(_exportNames, key)) return;
-      if (key in exports2 && exports2[key] === _index6[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (Object.prototype.hasOwnProperty.call(_exportNames, key))
+        return;
+      if (key in exports2 && exports2[key] === _index6[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -48225,7 +49248,7 @@ var require_sourcemap_codec_umd = __commonJS({
       function def(m) {
         return "default" in m.exports ? m.exports.default : m.exports;
       }
-    })(exports2, (function(module3) {
+    })(exports2, function(module3) {
       "use strict";
       var __defProp2 = Object.defineProperty;
       var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -48287,13 +49310,15 @@ var require_sourcemap_codec_umd = __commonJS({
         do {
           let clamped = delta & 31;
           delta >>>= 5;
-          if (delta > 0) clamped |= 32;
+          if (delta > 0)
+            clamped |= 32;
           builder.write(intToChar[clamped]);
         } while (delta > 0);
         return num;
       }
       function hasMoreVlq(reader, max) {
-        if (reader.pos >= max) return false;
+        if (reader.pos >= max)
+          return false;
         return reader.peek() !== comma;
       }
       var bufLength = 1024 * 16;
@@ -48391,13 +49416,15 @@ var require_sourcemap_codec_umd = __commonJS({
       function _encodeOriginalScopes(scopes, index, writer, state) {
         const scope = scopes[index];
         const { 0: startLine, 1: startColumn, 2: endLine, 3: endColumn, 4: kind, vars } = scope;
-        if (index > 0) writer.write(comma);
+        if (index > 0)
+          writer.write(comma);
         state[0] = encodeInteger(writer, startLine, state[0]);
         encodeInteger(writer, startColumn, 0);
         encodeInteger(writer, kind, 0);
         const fields = scope.length === 6 ? 1 : 0;
         encodeInteger(writer, fields, 0);
-        if (scope.length === 6) encodeInteger(writer, scope[5], 0);
+        if (scope.length === 6)
+          encodeInteger(writer, scope[5], 0);
         for (const v of vars) {
           encodeInteger(writer, v, 0);
         }
@@ -48502,7 +49529,8 @@ var require_sourcemap_codec_umd = __commonJS({
         return ranges;
       }
       function encodeGeneratedRanges(ranges) {
-        if (ranges.length === 0) return "";
+        if (ranges.length === 0)
+          return "";
         const writer = new StringWriter();
         for (let i = 0; i < ranges.length; ) {
           i = _encodeGeneratedRanges(ranges, i, writer, [0, 0, 0, 0, 0, 0, 0]);
@@ -48552,7 +49580,8 @@ var require_sourcemap_codec_umd = __commonJS({
         }
         if (bindings) {
           for (const binding of bindings) {
-            if (binding.length > 1) encodeInteger(writer, -binding.length, 0);
+            if (binding.length > 1)
+              encodeInteger(writer, -binding.length, 0);
             const expression = binding[0][0];
             encodeInteger(writer, expression, 0);
             let bindingStartLine = startLine;
@@ -48606,7 +49635,8 @@ var require_sourcemap_codec_umd = __commonJS({
           while (reader.pos < semi) {
             let seg;
             genColumn = decodeInteger(reader, genColumn);
-            if (genColumn < lastCol) sorted = false;
+            if (genColumn < lastCol)
+              sorted = false;
             lastCol = genColumn;
             if (hasMoreVlq(reader, semi)) {
               sourcesIndex = decodeInteger(reader, sourcesIndex);
@@ -48624,7 +49654,8 @@ var require_sourcemap_codec_umd = __commonJS({
             line.push(seg);
             reader.pos++;
           }
-          if (!sorted) sort(line);
+          if (!sorted)
+            sort(line);
           decoded.push(line);
           reader.pos = semi + 1;
         } while (reader.pos <= length);
@@ -48644,24 +49675,29 @@ var require_sourcemap_codec_umd = __commonJS({
         let namesIndex = 0;
         for (let i = 0; i < decoded.length; i++) {
           const line = decoded[i];
-          if (i > 0) writer.write(semicolon);
-          if (line.length === 0) continue;
+          if (i > 0)
+            writer.write(semicolon);
+          if (line.length === 0)
+            continue;
           let genColumn = 0;
           for (let j = 0; j < line.length; j++) {
             const segment = line[j];
-            if (j > 0) writer.write(comma);
+            if (j > 0)
+              writer.write(comma);
             genColumn = encodeInteger(writer, segment[0], genColumn);
-            if (segment.length === 1) continue;
+            if (segment.length === 1)
+              continue;
             sourcesIndex = encodeInteger(writer, segment[1], sourcesIndex);
             sourceLine = encodeInteger(writer, segment[2], sourceLine);
             sourceColumn = encodeInteger(writer, segment[3], sourceColumn);
-            if (segment.length === 4) continue;
+            if (segment.length === 4)
+              continue;
             namesIndex = encodeInteger(writer, segment[4], namesIndex);
           }
         }
         return writer.flush();
       }
-    }));
+    });
   }
 });
 
@@ -48670,7 +49706,7 @@ var require_resolve_uri_umd = __commonJS({
   "node_modules/@jridgewell/resolve-uri/dist/resolve-uri.umd.js"(exports2, module2) {
     (function(global2, factory) {
       typeof exports2 === "object" && typeof module2 !== "undefined" ? module2.exports = factory() : typeof define === "function" && define.amd ? define(factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, global2.resolveURI = factory());
-    })(exports2, (function() {
+    })(exports2, function() {
       "use strict";
       const schemeRegex = /^[\w+.-]+:\/\//;
       const urlRegex = /^([\w+.-]+:)\/\/([^@/#?]*@)?([^:/#?]*)(:\d+)?(\/[^#?]*)?(\?[^#]*)?(#.*)?/;
@@ -48797,19 +49833,15 @@ var require_resolve_uri_umd = __commonJS({
           switch (inputType) {
             case 1:
               url.hash = baseUrl.hash;
-            // fall through
             case 2:
               url.query = baseUrl.query;
-            // fall through
             case 3:
             case 4:
               mergePaths(url, baseUrl);
-            // fall through
             case 5:
               url.user = baseUrl.user;
               url.host = baseUrl.host;
               url.port = baseUrl.port;
-            // fall through
             case 6:
               url.scheme = baseUrl.scheme;
           }
@@ -48819,8 +49851,6 @@ var require_resolve_uri_umd = __commonJS({
         normalizePath(url, inputType);
         const queryHash = url.query + url.hash;
         switch (inputType) {
-          // This is impossible, because of the empty checks at the start of the function.
-          // case UrlType.Empty:
           case 2:
           case 3:
             return queryHash;
@@ -48840,7 +49870,7 @@ var require_resolve_uri_umd = __commonJS({
         }
       }
       return resolve;
-    }));
+    });
   }
 });
 
@@ -48865,7 +49895,7 @@ var require_trace_mapping_umd = __commonJS({
       function def(m) {
         return "default" in m.exports ? m.exports.default : m.exports;
       }
-    })(exports2, (function(module3, require_resolveURI, require_sourcemapCodec) {
+    })(exports2, function(module3, require_resolveURI, require_sourcemapCodec) {
       "use strict";
       var __create2 = Object.create;
       var __defProp2 = Object.defineProperty;
@@ -48931,7 +49961,8 @@ var require_trace_mapping_umd = __commonJS({
       var import_sourcemap_codec = __toESM2(require_sourcemap_codec());
       var import_resolve_uri = __toESM2(require_resolve_uri());
       function stripFilename(path5) {
-        if (!path5) return "";
+        if (!path5)
+          return "";
         const index = path5.lastIndexOf("/");
         return path5.slice(0, index + 1);
       }
@@ -48949,8 +49980,10 @@ var require_trace_mapping_umd = __commonJS({
       var REV_GENERATED_COLUMN = 2;
       function maybeSort(mappings, owned) {
         const unsortedIndex = nextUnsortedSegmentLine(mappings, 0);
-        if (unsortedIndex === mappings.length) return mappings;
-        if (!owned) mappings = mappings.slice();
+        if (unsortedIndex === mappings.length)
+          return mappings;
+        if (!owned)
+          mappings = mappings.slice();
         for (let i = unsortedIndex; i < mappings.length; i = nextUnsortedSegmentLine(mappings, i + 1)) {
           mappings[i] = sortSegments(mappings[i], owned);
         }
@@ -48958,7 +49991,8 @@ var require_trace_mapping_umd = __commonJS({
       }
       function nextUnsortedSegmentLine(mappings, start) {
         for (let i = start; i < mappings.length; i++) {
-          if (!isSorted(mappings[i])) return i;
+          if (!isSorted(mappings[i]))
+            return i;
         }
         return mappings.length;
       }
@@ -48971,7 +50005,8 @@ var require_trace_mapping_umd = __commonJS({
         return true;
       }
       function sortSegments(line, owned) {
-        if (!owned) line = line.slice();
+        if (!owned)
+          line = line.slice();
         return line.sort(sortComparator);
       }
       function sortComparator(a, b) {
@@ -48997,13 +50032,15 @@ var require_trace_mapping_umd = __commonJS({
       }
       function upperBound(haystack, needle, index) {
         for (let i = index + 1; i < haystack.length; index = i++) {
-          if (haystack[i][COLUMN] !== needle) break;
+          if (haystack[i][COLUMN] !== needle)
+            break;
         }
         return index;
       }
       function lowerBound(haystack, needle, index) {
         for (let i = index - 1; i >= 0; index = i--) {
-          if (haystack[i][COLUMN] !== needle) break;
+          if (haystack[i][COLUMN] !== needle)
+            break;
         }
         return index;
       }
@@ -49039,7 +50076,8 @@ var require_trace_mapping_umd = __commonJS({
           const line = decoded[i];
           for (let j = 0; j < line.length; j++) {
             const seg = line[j];
-            if (seg.length === 1) continue;
+            if (seg.length === 1)
+              continue;
             const sourceIndex2 = seg[SOURCES_INDEX];
             const sourceLine = seg[SOURCE_LINE];
             const sourceColumn = seg[SOURCE_COLUMN];
@@ -49135,7 +50173,8 @@ var require_trace_mapping_umd = __commonJS({
       }
       function addSection(input, mapUrl, mappings, sources, sourcesContent, names, ignoreList, lineOffset, columnOffset, stopLine, stopColumn) {
         const parsed = parse2(input);
-        if ("sections" in parsed) return recurse(...arguments);
+        if ("sections" in parsed)
+          return recurse(...arguments);
         const map = new TraceMap(parsed, mapUrl);
         const sourcesOffset = sources.length;
         const namesOffset = names.length;
@@ -49143,19 +50182,26 @@ var require_trace_mapping_umd = __commonJS({
         const { resolvedSources, sourcesContent: contents, ignoreList: ignores } = map;
         append(sources, resolvedSources);
         append(names, map.names);
-        if (contents) append(sourcesContent, contents);
-        else for (let i = 0; i < resolvedSources.length; i++) sourcesContent.push(null);
-        if (ignores) for (let i = 0; i < ignores.length; i++) ignoreList.push(ignores[i] + sourcesOffset);
+        if (contents)
+          append(sourcesContent, contents);
+        else
+          for (let i = 0; i < resolvedSources.length; i++)
+            sourcesContent.push(null);
+        if (ignores)
+          for (let i = 0; i < ignores.length; i++)
+            ignoreList.push(ignores[i] + sourcesOffset);
         for (let i = 0; i < decoded.length; i++) {
           const lineI = lineOffset + i;
-          if (lineI > stopLine) return;
+          if (lineI > stopLine)
+            return;
           const out = getLine(mappings, lineI);
           const cOffset = i === 0 ? columnOffset : 0;
           const line = decoded[i];
           for (let j = 0; j < line.length; j++) {
             const seg = line[j];
             const column = cOffset + seg[COLUMN];
-            if (lineI === stopLine && column >= stopColumn) return;
+            if (lineI === stopLine && column >= stopColumn)
+              return;
             if (seg.length === 1) {
               out.push([column]);
               continue;
@@ -49170,10 +50216,12 @@ var require_trace_mapping_umd = __commonJS({
         }
       }
       function append(arr, other) {
-        for (let i = 0; i < other.length; i++) arr.push(other[i]);
+        for (let i = 0; i < other.length; i++)
+          arr.push(other[i]);
       }
       function getLine(arr, index) {
-        for (let i = arr.length; i <= index; i++) arr[i] = [];
+        for (let i = arr.length; i <= index; i++)
+          arr[i] = [];
         return arr[index];
       }
       var LINE_GTR_ZERO = "`line` must be greater than 0 (lines start at line 1)";
@@ -49183,7 +50231,8 @@ var require_trace_mapping_umd = __commonJS({
       var TraceMap = class {
         constructor(map, mapUrl) {
           const isString = typeof map === "string";
-          if (!isString && map._decodedMemo) return map;
+          if (!isString && map._decodedMemo)
+            return map;
           const parsed = parse2(map);
           const { version, file, names, sourceRoot, sources, sourcesContent } = parsed;
           this.version = version;
@@ -49225,7 +50274,8 @@ var require_trace_mapping_umd = __commonJS({
       }
       function traceSegment(map, line, column) {
         const decoded = decodedMappings(map);
-        if (line >= decoded.length) return null;
+        if (line >= decoded.length)
+          return null;
         const segments = decoded[line];
         const index = traceSegmentInternal(
           segments,
@@ -49239,10 +50289,13 @@ var require_trace_mapping_umd = __commonJS({
       function originalPositionFor(map, needle) {
         let { line, column, bias } = needle;
         line--;
-        if (line < 0) throw new Error(LINE_GTR_ZERO);
-        if (column < 0) throw new Error(COL_GTR_EQ_ZERO);
+        if (line < 0)
+          throw new Error(LINE_GTR_ZERO);
+        if (column < 0)
+          throw new Error(COL_GTR_EQ_ZERO);
         const decoded = decodedMappings(map);
-        if (line >= decoded.length) return OMapping(null, null, null, null);
+        if (line >= decoded.length)
+          return OMapping(null, null, null, null);
         const segments = decoded[line];
         const index = traceSegmentInternal(
           segments,
@@ -49251,9 +50304,11 @@ var require_trace_mapping_umd = __commonJS({
           column,
           bias || GREATEST_LOWER_BOUND
         );
-        if (index === -1) return OMapping(null, null, null, null);
+        if (index === -1)
+          return OMapping(null, null, null, null);
         const segment = segments[index];
-        if (segment.length === 1) return OMapping(null, null, null, null);
+        if (segment.length === 1)
+          return OMapping(null, null, null, null);
         const { names, resolvedSources } = map;
         return OMapping(
           resolvedSources[segment[SOURCES_INDEX]],
@@ -49288,7 +50343,8 @@ var require_trace_mapping_umd = __commonJS({
               originalLine = seg[2] + 1;
               originalColumn = seg[3];
             }
-            if (seg.length === 5) name = names[seg[4]];
+            if (seg.length === 5)
+              name = names[seg[4]];
             cb({
               generatedLine,
               generatedColumn,
@@ -49303,18 +50359,21 @@ var require_trace_mapping_umd = __commonJS({
       function sourceIndex(map, source) {
         const { sources, resolvedSources } = map;
         let index = sources.indexOf(source);
-        if (index === -1) index = resolvedSources.indexOf(source);
+        if (index === -1)
+          index = resolvedSources.indexOf(source);
         return index;
       }
       function sourceContentFor(map, source) {
         const { sourcesContent } = map;
-        if (sourcesContent == null) return null;
+        if (sourcesContent == null)
+          return null;
         const index = sourceIndex(map, source);
         return index === -1 ? null : sourcesContent[index];
       }
       function isIgnored(map, source) {
         const { ignoreList } = map;
-        if (ignoreList == null) return false;
+        if (ignoreList == null)
+          return false;
         const index = sourceIndex(map, source);
         return index === -1 ? false : ignoreList.includes(index);
       }
@@ -49351,16 +50410,21 @@ var require_trace_mapping_umd = __commonJS({
         let index = memoizedBinarySearch(segments, column, memo, line);
         if (found) {
           index = (bias === LEAST_UPPER_BOUND ? upperBound : lowerBound)(segments, column, index);
-        } else if (bias === LEAST_UPPER_BOUND) index++;
-        if (index === -1 || index === segments.length) return -1;
+        } else if (bias === LEAST_UPPER_BOUND)
+          index++;
+        if (index === -1 || index === segments.length)
+          return -1;
         return index;
       }
       function sliceGeneratedPositions(segments, memo, line, column, bias) {
         let min = traceSegmentInternal(segments, memo, line, column, GREATEST_LOWER_BOUND);
-        if (!found && bias === LEAST_UPPER_BOUND) min++;
-        if (min === -1 || min === segments.length) return [];
+        if (!found && bias === LEAST_UPPER_BOUND)
+          min++;
+        if (min === -1 || min === segments.length)
+          return [];
         const matchedColumn = found ? column : segments[min][COLUMN];
-        if (!found) min = lowerBound(segments, matchedColumn, min);
+        if (!found)
+          min = lowerBound(segments, matchedColumn, min);
         const max = upperBound(segments, matchedColumn, min);
         const result = [];
         for (; min <= max; min++) {
@@ -49372,26 +50436,33 @@ var require_trace_mapping_umd = __commonJS({
       function generatedPosition(map, source, line, column, bias, all) {
         var _a;
         line--;
-        if (line < 0) throw new Error(LINE_GTR_ZERO);
-        if (column < 0) throw new Error(COL_GTR_EQ_ZERO);
+        if (line < 0)
+          throw new Error(LINE_GTR_ZERO);
+        if (column < 0)
+          throw new Error(COL_GTR_EQ_ZERO);
         const { sources, resolvedSources } = map;
         let sourceIndex2 = sources.indexOf(source);
-        if (sourceIndex2 === -1) sourceIndex2 = resolvedSources.indexOf(source);
-        if (sourceIndex2 === -1) return all ? [] : GMapping(null, null);
+        if (sourceIndex2 === -1)
+          sourceIndex2 = resolvedSources.indexOf(source);
+        if (sourceIndex2 === -1)
+          return all ? [] : GMapping(null, null);
         const generated = (_a = cast(map))._bySources || (_a._bySources = buildBySources(
           decodedMappings(map),
           cast(map)._bySourceMemos = sources.map(memoizedState)
         ));
         const segments = generated[sourceIndex2][line];
-        if (segments == null) return all ? [] : GMapping(null, null);
+        if (segments == null)
+          return all ? [] : GMapping(null, null);
         const memo = cast(map)._bySourceMemos[sourceIndex2];
-        if (all) return sliceGeneratedPositions(segments, memo, line, column, bias);
+        if (all)
+          return sliceGeneratedPositions(segments, memo, line, column, bias);
         const index = traceSegmentInternal(segments, memo, line, column, bias);
-        if (index === -1) return GMapping(null, null);
+        if (index === -1)
+          return GMapping(null, null);
         const segment = segments[index];
         return GMapping(segment[REV_GENERATED_LINE] + 1, segment[REV_GENERATED_COLUMN]);
       }
-    }));
+    });
   }
 });
 
@@ -49416,7 +50487,7 @@ var require_gen_mapping_umd = __commonJS({
       function def(m) {
         return "default" in m.exports ? m.exports.default : m.exports;
       }
-    })(exports2, (function(module3, require_sourcemapCodec, require_traceMapping) {
+    })(exports2, function(module3, require_sourcemapCodec, require_traceMapping) {
       "use strict";
       var __create2 = Object.create;
       var __defProp2 = Object.defineProperty;
@@ -49487,14 +50558,16 @@ var require_gen_mapping_umd = __commonJS({
       }
       function put(setarr, key) {
         const index = get(setarr, key);
-        if (index !== void 0) return index;
+        if (index !== void 0)
+          return index;
         const { array, _indexes: indexes } = cast(setarr);
         const length = array.push(key);
         return indexes[key] = length - 1;
       }
       function remove(setarr, key) {
         const index = get(setarr, key);
-        if (index === void 0) return;
+        if (index === void 0)
+          return;
         const { array, _indexes: indexes } = cast(setarr);
         for (let i = index + 1; i < array.length; i++) {
           const k = array[i];
@@ -49575,9 +50648,12 @@ var require_gen_mapping_umd = __commonJS({
           // _originalScopes: originalScopes,
         } = cast2(map);
         const index = put(sources, source);
-        if (index === sourcesContent.length) sourcesContent[index] = null;
-        if (ignore) put(ignoreList, index);
-        else remove(ignoreList, index);
+        if (index === sourcesContent.length)
+          sourcesContent[index] = null;
+        if (ignore)
+          put(ignoreList, index);
+        else
+          remove(ignoreList, index);
       }
       function toDecodedMap(map) {
         const {
@@ -49618,7 +50694,8 @@ var require_gen_mapping_umd = __commonJS({
         putAll(cast2(gen)._sources, map.sources);
         cast2(gen)._sourcesContent = map.sourcesContent || map.sources.map(() => null);
         cast2(gen)._mappings = (0, import_trace_mapping.decodedMappings)(map);
-        if (map.ignoreList) putAll(cast2(gen)._ignoreList, map.ignoreList);
+        if (map.ignoreList)
+          putAll(cast2(gen)._ignoreList, map.ignoreList);
         return gen;
       }
       function allMappings(map) {
@@ -49635,7 +50712,8 @@ var require_gen_mapping_umd = __commonJS({
             if (seg.length !== 1) {
               source = sources.array[seg[SOURCES_INDEX]];
               original = { line: seg[SOURCE_LINE] + 1, column: seg[SOURCE_COLUMN] };
-              if (seg.length === 5) name = names.array[seg[NAMES_INDEX]];
+              if (seg.length === 5)
+                name = names.array[seg[NAMES_INDEX]];
             }
             out.push({ generated, source, original, name });
           }
@@ -49653,14 +50731,16 @@ var require_gen_mapping_umd = __commonJS({
         const line = getIndex(mappings, genLine);
         const index = getColumnIndex(line, genColumn);
         if (!source) {
-          if (skipable && skipSourceless(line, index)) return;
+          if (skipable && skipSourceless(line, index))
+            return;
           return insert(line, index, [genColumn]);
         }
         assert(sourceLine);
         assert(sourceColumn);
         const sourcesIndex = put(sources, source);
         const namesIndex = name ? put(names, name) : NO_NAME;
-        if (sourcesIndex === sourcesContent.length) sourcesContent[sourcesIndex] = content != null ? content : null;
+        if (sourcesIndex === sourcesContent.length)
+          sourcesContent[sourcesIndex] = content != null ? content : null;
         if (skipable && skipSource(line, index, sourcesIndex, sourceLine, sourceColumn, namesIndex)) {
           return;
         }
@@ -49682,7 +50762,8 @@ var require_gen_mapping_umd = __commonJS({
         let index = line.length;
         for (let i = index - 1; i >= 0; index = i--) {
           const current = line[i];
-          if (genColumn >= current[COLUMN]) break;
+          if (genColumn >= current[COLUMN])
+            break;
         }
         return index;
       }
@@ -49696,22 +50777,28 @@ var require_gen_mapping_umd = __commonJS({
         const { length } = mappings;
         let len = length;
         for (let i = len - 1; i >= 0; len = i, i--) {
-          if (mappings[i].length > 0) break;
+          if (mappings[i].length > 0)
+            break;
         }
-        if (len < length) mappings.length = len;
+        if (len < length)
+          mappings.length = len;
       }
       function putAll(setarr, array) {
-        for (let i = 0; i < array.length; i++) put(setarr, array[i]);
+        for (let i = 0; i < array.length; i++)
+          put(setarr, array[i]);
       }
       function skipSourceless(line, index) {
-        if (index === 0) return true;
+        if (index === 0)
+          return true;
         const prev = line[index - 1];
         return prev.length === 1;
       }
       function skipSource(line, index, sourcesIndex, sourceLine, sourceColumn, namesIndex) {
-        if (index === 0) return false;
+        if (index === 0)
+          return false;
         const prev = line[index - 1];
-        if (prev.length === 1) return false;
+        if (prev.length === 1)
+          return false;
         return sourcesIndex === prev[SOURCES_INDEX] && sourceLine === prev[SOURCE_LINE] && sourceColumn === prev[SOURCE_COLUMN] && namesIndex === (prev.length === 5 ? prev[NAMES_INDEX] : NO_NAME);
       }
       function addMappingInternal(skipable, map, mapping) {
@@ -49742,7 +50829,7 @@ var require_gen_mapping_umd = __commonJS({
           content
         );
       }
-    }));
+    });
   }
 });
 
@@ -49961,7 +51048,8 @@ var require_buffer = __commonJS({
         this._pushQueue(char, 1, sourcePosition.line, sourcePosition.column, sourcePosition.filename);
       }
       queueIndentation(repeat) {
-        if (repeat === 0) return;
+        if (repeat === 0)
+          return;
         this._pushQueue(-1, repeat, void 0, void 0, void 0);
       }
       _flush() {
@@ -50063,7 +51151,8 @@ var require_buffer = __commonJS({
       getNewlineCount() {
         const queueCursor = this._queueCursor;
         let count = 0;
-        if (queueCursor === 0) return this._last === 10 ? 1 : 0;
+        if (queueCursor === 0)
+          return this._last === 10 ? 1 : 0;
         for (let i = queueCursor - 1; i >= 0; i--) {
           if (this._queue[i].char !== 10) {
             break;
@@ -50077,7 +51166,8 @@ var require_buffer = __commonJS({
         const queueCursor = this._queueCursor;
         if (queueCursor !== 0) {
           const lastCp = queue[queueCursor - 1].char;
-          if (lastCp !== 10) return;
+          if (lastCp !== 10)
+            return;
           if (queueCursor > 1) {
             return queue[queueCursor - 2].char;
           } else {
@@ -50109,11 +51199,13 @@ var require_buffer = __commonJS({
         this.source("end", loc);
       }
       source(prop, loc) {
-        if (!this._map) return;
+        if (!this._map)
+          return;
         this._normalizePosition(prop, loc, 0);
       }
       sourceWithOffset(prop, loc, columnOffset) {
-        if (!this._map) return;
+        if (!this._map)
+          return;
         this._normalizePosition(prop, loc, columnOffset);
       }
       _normalizePosition(prop, loc, columnOffset) {
@@ -50180,10 +51272,12 @@ var require_whitespace = __commonJS({
       isStringLiteral: isStringLiteral2
     } = _t;
     function crawlInternal(node, state) {
-      if (!node) return state;
+      if (!node)
+        return state;
       if (isMemberExpression2(node) || isOptionalMemberExpression(node)) {
         crawlInternal(node.object, state);
-        if (node.computed) crawlInternal(node.property, state);
+        if (node.computed)
+          crawlInternal(node.property, state);
       } else if (isBinary(node) || isAssignmentExpression(node)) {
         crawlInternal(node.left, state);
         crawlInternal(node.right, state);
@@ -50205,7 +51299,8 @@ var require_whitespace = __commonJS({
       });
     }
     function isHelper(node) {
-      if (!node) return false;
+      if (!node)
+        return false;
       if (isMemberExpression2(node)) {
         return isHelper(node.object) || isHelper(node.property);
       } else if (isIdentifier2(node)) {
@@ -50521,8 +51616,10 @@ var require_parentheses = __commonJS({
     }
     function LogicalExpression(node, parent) {
       const parentType = parent.type;
-      if (isTSTypeExpression(parentType)) return true;
-      if (parentType !== "LogicalExpression") return false;
+      if (isTSTypeExpression(parentType))
+        return true;
+      if (parentType !== "LogicalExpression")
+        return false;
       switch (node.operator) {
         case "||":
           return parent.operator === "??" || parent.operator === "&&";
@@ -50635,7 +51732,8 @@ var require_node2 = __commonJS({
     }
     function needsWhitespace(node, parent, type) {
       var _expandedWhitespaceNo;
-      if (!node) return false;
+      if (!node)
+        return false;
       if (isExpressionStatement(node)) {
         node = node.expression;
       }
@@ -50653,9 +51751,11 @@ var require_node2 = __commonJS({
     }
     function needsParens(node, parent, tokenContext, getRawIdentifier) {
       var _expandedParens$get;
-      if (!parent) return false;
+      if (!parent)
+        return false;
       if (isNewExpression(parent) && parent.callee === node) {
-        if (isOrHasCallExpression(node)) return true;
+        if (isOrHasCallExpression(node))
+          return true;
       }
       if (isDecorator(parent)) {
         return !isDecoratorMemberExpression(node) && !(isCallExpression2(node) && isDecoratorMemberExpression(node.callee)) && !isParenthesizedExpression(node);
@@ -50680,7 +51780,8 @@ var require_node2 = __commonJS({
           return true;
         } else if (Array.isArray(val)) {
           let j = val.length - 1;
-          while (j >= 0 && val[j] === null) j--;
+          while (j >= 0 && val[j] === null)
+            j--;
           return j >= 0 && val[j] === child;
         } else if (val) {
           return false;
@@ -50715,7 +51816,8 @@ var require_token_map = __commonJS({
         this._source = source;
         traverseFast(ast, (node) => {
           const indexes = this._getTokensIndexesOfNode(node);
-          if (indexes.length > 0) this._nodesToTokenIndexes.set(node, indexes);
+          if (indexes.length > 0)
+            this._nodesToTokenIndexes.set(node, indexes);
         });
         this._tokensCache = null;
       }
@@ -50731,7 +51833,8 @@ var require_token_map = __commonJS({
           for (let k = 0; k < indexes.length; k++) {
             const index = indexes[k];
             const tok = this._tokens[index];
-            if (condition(tok, index)) return tok;
+            if (condition(tok, index))
+              return tok;
           }
         }
         return null;
@@ -50742,7 +51845,8 @@ var require_token_map = __commonJS({
           for (let k = indexes.length - 1; k >= 0; k--) {
             const index = indexes[k];
             const tok = this._tokens[index];
-            if (condition(tok, index)) return index;
+            if (condition(tok, index))
+              return index;
           }
         }
         return -1;
@@ -50779,26 +51883,33 @@ var require_token_map = __commonJS({
         return null;
       }
       matchesOriginal(token, test) {
-        if (token.end - token.start !== test.length) return false;
-        if (token.value != null) return token.value === test;
+        if (token.end - token.start !== test.length)
+          return false;
+        if (token.value != null)
+          return token.value === test;
         return this._source.startsWith(test, token.start);
       }
       startMatches(node, test) {
         const indexes = this._nodesToTokenIndexes.get(node);
-        if (!indexes) return false;
+        if (!indexes)
+          return false;
         const tok = this._tokens[indexes[0]];
-        if (tok.start !== node.start) return false;
+        if (tok.start !== node.start)
+          return false;
         return this.matchesOriginal(tok, test);
       }
       endMatches(node, test) {
         const indexes = this._nodesToTokenIndexes.get(node);
-        if (!indexes) return false;
+        if (!indexes)
+          return false;
         const tok = this._tokens[indexes[indexes.length - 1]];
-        if (tok.end !== node.end) return false;
+        if (tok.end !== node.end)
+          return false;
         return this.matchesOriginal(tok, test);
       }
       _getTokensIndexesOfNode(node) {
-        if (node.start == null || node.end == null) return [];
+        if (node.start == null || node.end == null)
+          return [];
         const {
           first,
           last
@@ -50810,19 +51921,24 @@ var require_token_map = __commonJS({
         }
         const indexes = [];
         for (const child of children) {
-          if (child == null) continue;
-          if (child.start == null || child.end == null) continue;
+          if (child == null)
+            continue;
+          if (child.start == null || child.end == null)
+            continue;
           const childTok = this._findTokensOfNode(child, low, last);
           const high = childTok.first;
-          for (let k = low; k < high; k++) indexes.push(k);
+          for (let k = low; k < high; k++)
+            indexes.push(k);
           low = childTok.last + 1;
         }
-        for (let k = low; k <= last; k++) indexes.push(k);
+        for (let k = low; k <= last; k++)
+          indexes.push(k);
         return indexes;
       }
       _findTokensOfNode(node, low, high) {
         const cached = this._tokensCache.get(node);
-        if (cached) return cached;
+        if (cached)
+          return cached;
         const first = this._findFirstTokenOfNode(node.start, low, high);
         const last = this._findLastTokenOfNode(node.end, first, high);
         this._tokensCache.set(node, {
@@ -50874,7 +51990,8 @@ var require_token_map = __commonJS({
       const keys = VISITOR_KEYS[node.type];
       for (const key of keys) {
         const child = node[key];
-        if (!child) continue;
+        if (!child)
+          continue;
         if (Array.isArray(child)) {
           yield* child;
         } else {
@@ -50916,7 +52033,8 @@ var require_template_literals = __commonJS({
         partRaw = "}";
         if (this.tokenMap) {
           const token = this.tokenMap.findMatching(node, "}", i);
-          if (token) this._catchUpTo(token.loc.start);
+          if (token)
+            this._catchUpTo(token.loc.start);
         }
       }
       partRaw += quasis[quasis.length - 1].value.raw;
@@ -51155,7 +52273,8 @@ var require_expressions = __commonJS({
     function AssignmentPattern(node) {
       this.print(node.left);
       if (node.left.type === "Identifier" || isPattern(node.left)) {
-        if (node.left.optional) this.tokenChar(63);
+        if (node.left.optional)
+          this.tokenChar(63);
         this.print(node.left.typeAnnotation);
       }
       this.space();
@@ -51291,7 +52410,8 @@ var require_statements = __commonJS({
         this.tokenChar(125);
       }
       if (node.alternate) {
-        if (this.endsWith(125)) this.space();
+        if (this.endsWith(125))
+          this.space();
         this.word("else");
         this.space();
         this.printAndIndentOnComments(node.alternate);
@@ -51439,7 +52559,8 @@ var require_statements = __commonJS({
       this.space();
       this.tokenChar(123);
       this.printSequence(node.cases, true, void 0, function addNewlines(leading, cas) {
-        if (!leading && node.cases[node.cases.length - 1] === cas) return -1;
+        if (!leading && node.cases[node.cases.length - 1] === cas)
+          return -1;
       });
       this.rightBrace(node);
     }
@@ -51492,16 +52613,19 @@ var require_statements = __commonJS({
       } : void 0);
       if (isFor(parent)) {
         if (isForStatement(parent)) {
-          if (parent.init === node) return;
+          if (parent.init === node)
+            return;
         } else {
-          if (parent.left === node) return;
+          if (parent.left === node)
+            return;
         }
       }
       this.semicolon();
     }
     function VariableDeclarator(node) {
       this.print(node.id);
-      if (node.definite) this.tokenChar(33);
+      if (node.definite)
+        this.tokenChar(33);
       this.print(node.id.typeAnnotation);
       if (node.init) {
         this.space();
@@ -51580,7 +52704,8 @@ var require_classes = __commonJS({
         const exit = this.enterDelimited();
         this.printJoin(node.body, true, true, separator, true);
         exit();
-        if (!this.endsWith(10)) this.newline();
+        if (!this.endsWith(10))
+          this.newline();
         this.rightBrace(node);
       }
     }
@@ -51589,7 +52714,8 @@ var require_classes = __commonJS({
         return null;
       }
       const indexes = printer.tokenMap.getIndexes(node);
-      if (!indexes) return null;
+      if (!indexes)
+        return null;
       let k = 1;
       let occurrenceCount = 0;
       let nextLocIndex = 0;
@@ -51617,7 +52743,8 @@ var require_classes = __commonJS({
       if (!node.static && !this.format.preserveFormat) {
         var _node$key$loc;
         const endLine = (_node$key$loc = node.key.loc) == null || (_node$key$loc = _node$key$loc.end) == null ? void 0 : _node$key$loc.line;
-        if (endLine) this.catchUp(endLine);
+        if (endLine)
+          this.catchUp(endLine);
       }
       this.tsPrintClassMemberModifiers(node);
       if (node.computed) {
@@ -51647,7 +52774,8 @@ var require_classes = __commonJS({
       var _node$key$loc2;
       this.printJoin(node.decorators);
       const endLine = (_node$key$loc2 = node.key.loc) == null || (_node$key$loc2 = _node$key$loc2.end) == null ? void 0 : _node$key$loc2.line;
-      if (endLine) this.catchUp(endLine);
+      if (endLine)
+        this.catchUp(endLine);
       this.tsPrintClassMemberModifiers(node);
       this.word("accessor", true);
       this.space();
@@ -51708,7 +52836,8 @@ var require_classes = __commonJS({
       if (!this.format.preserveFormat) {
         var _node$key$loc3;
         const endLine = (_node$key$loc3 = node.key.loc) == null || (_node$key$loc3 = _node$key$loc3.end) == null ? void 0 : _node$key$loc3.line;
-        if (endLine) this.catchUp(endLine);
+        if (endLine)
+          this.catchUp(endLine);
       }
       this.tsPrintClassMemberModifiers(node);
       this._methodHead(node);
@@ -51869,7 +52998,8 @@ var require_methods = __commonJS({
     }
     function _shouldPrintArrowParamsParens(node) {
       var _firstParam$leadingCo, _firstParam$trailingC;
-      if (node.params.length !== 1) return true;
+      if (node.params.length !== 1)
+        return true;
       if (node.typeParameters || node.returnType || node.predicate) {
         return true;
       }
@@ -51878,13 +53008,17 @@ var require_methods = __commonJS({
         return true;
       }
       if (this.tokenMap) {
-        if (node.loc == null) return true;
-        if (this.tokenMap.findMatching(node, "(") !== null) return true;
+        if (node.loc == null)
+          return true;
+        if (this.tokenMap.findMatching(node, "(") !== null)
+          return true;
         const arrowToken = this.tokenMap.findMatching(node, "=>");
-        if ((arrowToken == null ? void 0 : arrowToken.loc) == null) return true;
+        if ((arrowToken == null ? void 0 : arrowToken.loc) == null)
+          return true;
         return arrowToken.loc.start.line !== node.loc.start.line;
       }
-      if (this.format.retainLines) return true;
+      if (this.format.retainLines)
+        return true;
       return false;
     }
     function _getFuncIdName(idNode, parent) {
@@ -51903,7 +53037,8 @@ var require_methods = __commonJS({
           id = parent.key;
         }
       }
-      if (!id) return;
+      if (!id)
+        return;
       let nameInfo;
       if (id.type === "Identifier") {
         var _id$loc, _id$loc2;
@@ -52064,7 +53199,8 @@ Please specify the "importAttributesKeyword" generator option, whose value can b
       if (node.declaration) {
         const declar = node.declaration;
         this.print(declar);
-        if (!isStatement(declar)) this.semicolon();
+        if (!isStatement(declar))
+          this.semicolon();
       } else {
         if (node.exportKind === "type") {
           this.word("type");
@@ -52122,7 +53258,8 @@ Please specify the "importAttributesKeyword" generator option, whose value can b
       this.tokenContext |= _index.TokenContext.exportDefault;
       const declar = node.declaration;
       this.print(declar);
-      if (!isStatement(declar)) this.semicolon();
+      if (!isStatement(declar))
+        this.semicolon();
     }
     function ImportDeclaration(node) {
       var _node$attributes3, _node$assertions3;
@@ -52252,7 +53389,8 @@ var require_jsesc = __commonJS({
     };
     var hexadecimal = (code, lowercase) => {
       let hexadecimal2 = code.toString(16);
-      if (lowercase) return hexadecimal2;
+      if (lowercase)
+        return hexadecimal2;
       return hexadecimal2.toUpperCase();
     };
     var toString = object.toString;
@@ -52444,7 +53582,8 @@ var require_jsesc = __commonJS({
       const regex = options2.escapeEverything ? escapeEverythingRegex : escapeNonAsciiRegex;
       result = argument.replace(regex, (char, pair, lone, quoteChar, index, string) => {
         if (pair) {
-          if (options2.minimal) return pair;
+          if (options2.minimal)
+            return pair;
           const first = pair.charCodeAt(0);
           const second = pair.charCodeAt(1);
           if (options2.es6) {
@@ -52531,7 +53670,8 @@ var require_types3 = __commonJS({
     var lastRawIdentNode = null;
     var lastRawIdentResult = "";
     function _getRawIdentifier(node) {
-      if (node === lastRawIdentNode) return lastRawIdentResult;
+      if (node === lastRawIdentNode)
+        return lastRawIdentResult;
       lastRawIdentNode = node;
       const {
         name
@@ -52602,7 +53742,8 @@ var require_types3 = __commonJS({
       for (let i = 0; i < elems.length; i++) {
         const elem = elems[i];
         if (elem) {
-          if (i > 0) this.space();
+          if (i > 0)
+            this.space();
           this.print(elem);
           if (i < len - 1 || this.shouldPrintTrailingComma("]")) {
             this.token(",", false, i);
@@ -52657,7 +53798,8 @@ var require_types3 = __commonJS({
       for (let i = 0; i < elems.length; i++) {
         const elem = elems[i];
         if (elem) {
-          if (i > 0) this.space();
+          if (i > 0)
+            this.space();
           this.print(elem);
           if (i < len - 1 || this.shouldPrintTrailingComma(endToken)) {
             this.token(",", false, i);
@@ -53027,7 +54169,8 @@ var require_flow2 = __commonJS({
       if (node.declaration) {
         const declar = node.declaration;
         this.print(declar);
-        if (!isStatement(declar)) this.semicolon();
+        if (!isStatement(declar))
+          this.semicolon();
       } else {
         this.tokenChar(123);
         if (node.specifiers.length) {
@@ -53083,7 +54226,8 @@ var require_flow2 = __commonJS({
     }
     function FunctionTypeParam(node) {
       this.print(node.name);
-      if (node.optional) this.tokenChar(63);
+      if (node.optional)
+        this.tokenChar(63);
       if (node.name) {
         this.tokenChar(58);
         this.space();
@@ -53257,7 +54401,8 @@ var require_flow2 = __commonJS({
         this.newline();
         this.space();
         this.printJoin(props, true, true, void 0, void 0, function addNewlines(leading) {
-          if (leading && !props[0]) return 1;
+          if (leading && !props[0])
+            return 1;
         }, () => {
           if (props.length !== 1 || node.inexact) {
             this.tokenChar(44);
@@ -53290,7 +54435,8 @@ var require_flow2 = __commonJS({
       this.print(node.id);
       this.tokenChar(93);
       this.tokenChar(93);
-      if (node.optional) this.tokenChar(63);
+      if (node.optional)
+        this.tokenChar(63);
       if (!node.method) {
         this.tokenChar(58);
         this.space();
@@ -53337,7 +54483,8 @@ var require_flow2 = __commonJS({
       }
       this._variance(node);
       this.print(node.key);
-      if (node.optional) this.tokenChar(63);
+      if (node.optional)
+        this.tokenChar(63);
       if (!node.method) {
         this.tokenChar(58);
         this.space();
@@ -53558,7 +54705,8 @@ var require_jsx2 = __commonJS({
     function JSXElement(node) {
       const open = node.openingElement;
       this.print(open);
-      if (open.selfClosing) return;
+      if (open.selfClosing)
+        return;
       this.indent();
       for (const child of node.children) {
         this.print(child);
@@ -53696,7 +54844,8 @@ var require_typescript2 = __commonJS({
     function TSTypeAnnotation(node, parent) {
       this.token((parent.type === "TSFunctionType" || parent.type === "TSConstructorType") && parent.typeAnnotation === node ? "=>" : ":");
       this.space();
-      if (node.optional) this.tokenChar(63);
+      if (node.optional)
+        this.tokenChar(63);
       this.print(node.typeAnnotation);
     }
     function TSTypeParameterInstantiation(node, parent) {
@@ -53955,7 +55104,8 @@ var require_typescript2 = __commonJS({
     }
     function TSNamedTupleMember(node) {
       this.print(node.label);
-      if (node.optional) this.tokenChar(63);
+      if (node.optional)
+        this.tokenChar(63);
       this.tokenChar(58);
       this.space();
       this.print(node.elementType);
@@ -54326,7 +55476,8 @@ var require_typescript2 = __commonJS({
       var _printer$tokenMap2;
       const modifiersSet = /* @__PURE__ */ new Set();
       for (const modifier of modifiers) {
-        if (modifier) modifiersSet.add(modifier);
+        if (modifier)
+          modifiersSet.add(modifier);
       }
       (_printer$tokenMap2 = printer.tokenMap) == null || _printer$tokenMap2.find(node, (tok) => {
         if (modifiersSet.has(tok.value)) {
@@ -54353,8 +55504,10 @@ var require_generators = __commonJS({
     });
     var _templateLiterals = require_template_literals();
     Object.keys(_templateLiterals).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _templateLiterals[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _templateLiterals[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54364,8 +55517,10 @@ var require_generators = __commonJS({
     });
     var _expressions = require_expressions();
     Object.keys(_expressions).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _expressions[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _expressions[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54375,8 +55530,10 @@ var require_generators = __commonJS({
     });
     var _statements = require_statements();
     Object.keys(_statements).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _statements[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _statements[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54386,8 +55543,10 @@ var require_generators = __commonJS({
     });
     var _classes = require_classes();
     Object.keys(_classes).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _classes[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _classes[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54397,8 +55556,10 @@ var require_generators = __commonJS({
     });
     var _methods = require_methods();
     Object.keys(_methods).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _methods[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _methods[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54408,8 +55569,10 @@ var require_generators = __commonJS({
     });
     var _modules = require_modules();
     Object.keys(_modules).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _modules[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _modules[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54419,8 +55582,10 @@ var require_generators = __commonJS({
     });
     var _types = require_types3();
     Object.keys(_types).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _types[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _types[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54430,8 +55595,10 @@ var require_generators = __commonJS({
     });
     var _flow = require_flow2();
     Object.keys(_flow).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _flow[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _flow[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54441,8 +55608,10 @@ var require_generators = __commonJS({
     });
     var _base = require_base();
     Object.keys(_base).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _base[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _base[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54452,8 +55621,10 @@ var require_generators = __commonJS({
     });
     var _jsx = require_jsx2();
     Object.keys(_jsx).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _jsx[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _jsx[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54463,8 +55634,10 @@ var require_generators = __commonJS({
     });
     var _typescript = require_typescript2();
     Object.keys(_typescript).forEach(function(key) {
-      if (key === "default" || key === "__esModule") return;
-      if (key in exports2 && exports2[key] === _typescript[key]) return;
+      if (key === "default" || key === "__esModule")
+        return;
+      if (key in exports2 && exports2[key] === _typescript[key])
+        return;
       Object.defineProperty(exports2, key, {
         enumerable: true,
         get: function() {
@@ -54659,7 +55832,8 @@ var require_printer = __commonJS({
         const {
           format
         } = this;
-        if (format.compact || format.preserveFormat) return;
+        if (format.compact || format.preserveFormat)
+          return;
         if (force) {
           this._space();
         } else if (this._buf.hasContent()) {
@@ -54673,7 +55847,8 @@ var require_printer = __commonJS({
         this.tokenContext &= _index.TokenContext.forInOrInitHeadAccumulatePassThroughMask;
         this._maybePrintInnerComments(str);
         this._maybeAddAuxComment();
-        if (this.tokenMap) this._catchUpToCurrentToken(str);
+        if (this.tokenMap)
+          this._catchUpToCurrentToken(str);
         if (this._endsWithWord || this._endsWithDiv && str.charCodeAt(0) === 47) {
           this._space();
         }
@@ -54696,7 +55871,8 @@ var require_printer = __commonJS({
         this.tokenContext &= _index.TokenContext.forInOrInitHeadAccumulatePassThroughMask;
         this._maybePrintInnerComments(str, occurrenceCount);
         this._maybeAddAuxComment();
-        if (this.tokenMap) this._catchUpToCurrentToken(str, occurrenceCount);
+        if (this.tokenMap)
+          this._catchUpToCurrentToken(str, occurrenceCount);
         const lastChar = this.getLastChar();
         const strFirst = str.charCodeAt(0);
         if (lastChar === 33 && (str === "--" || strFirst === 61) || strFirst === 43 && lastChar === 43 || strFirst === 45 && lastChar === 45 || strFirst === 46 && this._endsWithInteger) {
@@ -54710,7 +55886,8 @@ var require_printer = __commonJS({
         const str = String.fromCharCode(char);
         this._maybePrintInnerComments(str);
         this._maybeAddAuxComment();
-        if (this.tokenMap) this._catchUpToCurrentToken(str);
+        if (this.tokenMap)
+          this._catchUpToCurrentToken(str);
         const lastChar = this.getLastChar();
         if (char === 43 && lastChar === 43 || char === 45 && lastChar === 45 || char === 46 && this._endsWithInteger) {
           this._space();
@@ -54719,15 +55896,18 @@ var require_printer = __commonJS({
         this._noLineTerminator = false;
       }
       newline(i = 1, force) {
-        if (i <= 0) return;
+        if (i <= 0)
+          return;
         if (!force) {
-          if (this.format.retainLines || this.format.compact) return;
+          if (this.format.retainLines || this.format.compact)
+            return;
           if (this.format.concise) {
             this.space();
             return;
           }
         }
-        if (i > 2) i = 2;
+        if (i > 2)
+          i = 2;
         i -= this._buf.getNewlineCount();
         for (let j = 0; j < i; j++) {
           this._newline();
@@ -54755,17 +55935,20 @@ var require_printer = __commonJS({
         this._buf.exactSource(loc, cb);
       }
       source(prop, loc) {
-        if (!loc) return;
+        if (!loc)
+          return;
         this._catchUp(prop, loc);
         this._buf.source(prop, loc);
       }
       sourceWithOffset(prop, loc, columnOffset) {
-        if (!loc || this.format.preserveFormat) return;
+        if (!loc || this.format.preserveFormat)
+          return;
         this._catchUp(prop, loc);
         this._buf.sourceWithOffset(prop, loc, columnOffset);
       }
       sourceIdentifierName(identifierName, pos) {
-        if (!this._buf._canMarkIdName) return;
+        if (!this._buf._canMarkIdName)
+          return;
         const sourcePosition = this._buf._sourcePosition;
         sourcePosition.identifierNamePos = pos;
         sourcePosition.identifierName = identifierName;
@@ -54778,7 +55961,8 @@ var require_printer = __commonJS({
       }
       _catchUpToCurrentToken(str, occurrenceCount = 0) {
         const token = this.tokenMap.findMatching(this._currentNode, str, occurrenceCount);
-        if (token) this._catchUpTo(token.loc.start);
+        if (token)
+          this._catchUpTo(token.loc.start);
         if (this._printSemicolonBeforeNextToken !== -1 && this._printSemicolonBeforeNextToken === this._buf.getCurrentLine()) {
           this._buf.appendChar(59);
           this._endsWithWord = false;
@@ -54819,7 +56003,8 @@ var require_printer = __commonJS({
         }
       }
       catchUp(line) {
-        if (!this.format.retainLines) return;
+        if (!this.format.retainLines)
+          return;
         const count = line - this._buf.getCurrentLine();
         for (let i = 0; i < count; i++) {
           this._newline();
@@ -54836,7 +56021,8 @@ var require_printer = __commonJS({
           return;
         }
         const pos = loc == null ? void 0 : loc[prop];
-        if (pos != null) this._catchUpTo(pos);
+        if (pos != null)
+          this._catchUpTo(pos);
       }
       _catchUpTo({
         line,
@@ -54865,7 +56051,8 @@ var require_printer = __commonJS({
       }
       print(node, noLineTerminatorAfter, trailingCommentsLineOffset) {
         var _node$extra, _node$leadingComments, _node$leadingComments2;
-        if (!node) return;
+        if (!node)
+          return;
         this._endsWithInnerRaw = false;
         const nodeType = node.type;
         const format = this.format;
@@ -54898,7 +56085,8 @@ var require_printer = __commonJS({
             case "CallExpression":
             case "OptionalCallExpression":
             case "NewExpression":
-              if (parent.callee !== node) break;
+              if (parent.callee !== node)
+                break;
             default:
               shouldPrintParens = true;
           }
@@ -54915,7 +56103,8 @@ var require_printer = __commonJS({
           if (noLineTerminatorAfter) {
             var _node$trailingComment;
             if ((_node$trailingComment = node.trailingComments) != null && _node$trailingComment.some(commentIsNewline)) {
-              if (isExpression(node)) shouldPrintParens = true;
+              if (isExpression(node))
+                shouldPrintParens = true;
             } else {
               oldNoLineTerminatorAfterNode = this._noLineTerminatorAfterNode;
               this._noLineTerminatorAfterNode = node;
@@ -54924,7 +56113,8 @@ var require_printer = __commonJS({
         }
         if (shouldPrintParens) {
           this.tokenChar(40);
-          if (indentParenthesized) this.indent();
+          if (indentParenthesized)
+            this.indent();
           this._endsWithInnerRaw = false;
           if (this.tokenContext & _index.TokenContext.forInOrInitHeadAccumulate) {
             oldTokenContext = this.tokenContext;
@@ -54945,7 +56135,8 @@ var require_printer = __commonJS({
           }
           this.tokenChar(41);
           this._noLineTerminator = noLineTerminatorAfter;
-          if (oldTokenContext) this.tokenContext = oldTokenContext;
+          if (oldTokenContext)
+            this.tokenContext = oldTokenContext;
         } else if (noLineTerminatorAfter && !this._noLineTerminator) {
           this._noLineTerminator = true;
           this._printTrailingComments(node, parent);
@@ -54961,11 +56152,14 @@ var require_printer = __commonJS({
         this._endsWithInnerRaw = false;
       }
       _maybeAddAuxComment(enteredPositionlessNode) {
-        if (enteredPositionlessNode) this._printAuxBeforeComment();
-        if (!this._insideAux) this._printAuxAfterComment();
+        if (enteredPositionlessNode)
+          this._printAuxBeforeComment();
+        if (!this._insideAux)
+          this._printAuxAfterComment();
       }
       _printAuxBeforeComment() {
-        if (this._printAuxAfterOnNextUserNode) return;
+        if (this._printAuxAfterOnNextUserNode)
+          return;
         this._printAuxAfterOnNextUserNode = true;
         const comment = this.format.auxiliaryCommentBefore;
         if (comment) {
@@ -54976,7 +56170,8 @@ var require_printer = __commonJS({
         }
       }
       _printAuxAfterComment() {
-        if (!this._printAuxAfterOnNextUserNode) return;
+        if (!this._printAuxAfterOnNextUserNode)
+          return;
         this._printAuxAfterOnNextUserNode = false;
         const comment = this.format.auxiliaryCommentAfter;
         if (comment) {
@@ -54993,7 +56188,8 @@ var require_printer = __commonJS({
         }
       }
       printJoin(nodes, statement, indent, separator, printTrailingSeparator, addNewlines, iterator, trailingCommentsLineOffset) {
-        if (!(nodes != null && nodes.length)) return;
+        if (!(nodes != null && nodes.length))
+          return;
         if (indent == null && this.format.retainLines) {
           var _nodes$0$loc;
           const startLine = (_nodes$0$loc = nodes[0].loc) == null ? void 0 : _nodes$0$loc.start.line;
@@ -55001,7 +56197,8 @@ var require_printer = __commonJS({
             indent = true;
           }
         }
-        if (indent) this.indent();
+        if (indent)
+          this.indent();
         const newlineOpts = {
           addNewlines,
           nextNodeStartLine: 0
@@ -55010,13 +56207,17 @@ var require_printer = __commonJS({
         const len = nodes.length;
         for (let i = 0; i < len; i++) {
           const node = nodes[i];
-          if (!node) continue;
-          if (statement) this._printNewline(i === 0, newlineOpts);
+          if (!node)
+            continue;
+          if (statement)
+            this._printNewline(i === 0, newlineOpts);
           this.print(node, void 0, trailingCommentsLineOffset || 0);
           iterator == null || iterator(node, i);
           if (boundSeparator != null) {
-            if (i < len - 1) boundSeparator(i, false);
-            else if (printTrailingSeparator) boundSeparator(i, true);
+            if (i < len - 1)
+              boundSeparator(i, false);
+            else if (printTrailingSeparator)
+              boundSeparator(i, true);
           }
           if (statement) {
             var _node$trailingComment2;
@@ -55033,13 +56234,16 @@ var require_printer = __commonJS({
             }
           }
         }
-        if (indent) this.dedent();
+        if (indent)
+          this.dedent();
       }
       printAndIndentOnComments(node) {
         const indent = node.leadingComments && node.leadingComments.length > 0;
-        if (indent) this.indent();
+        if (indent)
+          this.indent();
         this.print(node);
-        if (indent) this.dedent();
+        if (indent)
+          this.dedent();
       }
       printBlock(parent) {
         const node = parent.body;
@@ -55062,7 +56266,8 @@ var require_printer = __commonJS({
       }
       _printLeadingComments(node, parent) {
         const comments = node.leadingComments;
-        if (!(comments != null && comments.length)) return;
+        if (!(comments != null && comments.length))
+          return;
         this._printComments(0, comments, node, parent);
       }
       _maybePrintInnerComments(nextTokenStr, nextTokenOccurrenceCount) {
@@ -55076,16 +56281,19 @@ var require_printer = __commonJS({
       printInnerComments(nextToken) {
         const node = this._currentNode;
         const comments = node.innerComments;
-        if (!(comments != null && comments.length)) return;
+        if (!(comments != null && comments.length))
+          return;
         const hasSpace = this.endsWith(32);
         const indent = this._indentInnerComments;
         const printedCommentsCount = this._printedComments.size;
-        if (indent) this.indent();
+        if (indent)
+          this.indent();
         this._printComments(1, comments, node, void 0, void 0, nextToken);
         if (hasSpace && printedCommentsCount !== this._printedComments.size) {
           this.space();
         }
-        if (indent) this.dedent();
+        if (indent)
+          this.dedent();
       }
       noIndentInnerCommentsHere() {
         this._indentInnerComments = false;
@@ -55097,14 +56305,17 @@ var require_printer = __commonJS({
         this.printJoin(items, statement, indent, separator != null ? separator : commaSeparator, printTrailingSeparator, void 0, iterator);
       }
       shouldPrintTrailingComma(listEnd) {
-        if (!this.tokenMap) return null;
+        if (!this.tokenMap)
+          return null;
         const listEndIndex = this.tokenMap.findLastIndex(this._currentNode, (token) => this.tokenMap.matchesOriginal(token, listEnd));
-        if (listEndIndex <= 0) return null;
+        if (listEndIndex <= 0)
+          return null;
         return this.tokenMap.matchesOriginal(this._tokens[listEndIndex - 1], ",");
       }
       _printNewline(newLine, opts) {
         const format = this.format;
-        if (format.retainLines || format.compact) return;
+        if (format.retainLines || format.compact)
+          return;
         if (format.concise) {
           this.space();
           return;
@@ -55126,8 +56337,10 @@ var require_printer = __commonJS({
         }
       }
       _shouldPrintComment(comment, nextToken) {
-        if (comment.ignore) return 0;
-        if (this._printedComments.has(comment)) return 0;
+        if (comment.ignore)
+          return 0;
+        if (this._printedComments.has(comment))
+          return 0;
         if (this._noLineTerminator && HAS_NEWLINE_OR_BlOCK_COMMENT_END.test(comment.value)) {
           return 2;
         }
@@ -55181,7 +56394,8 @@ ${" ".repeat(indentSize)}`);
         } else {
           val = `/*${comment.value}*/`;
         }
-        if (this._endsWithDiv) this._space();
+        if (this._endsWithDiv)
+          this._space();
         if (this.tokenMap) {
           const {
             _printSemicolonBeforeNextToken,
@@ -55291,7 +56505,8 @@ ${" ".repeat(indentSize)}`);
     var _default = exports2.default = Printer;
     function commaSeparator(occurrenceCount, last) {
       this.token(",", false, occurrenceCount);
-      if (!last) this.space();
+      if (!last)
+        this.space();
     }
   }
 });
@@ -56145,7 +57360,8 @@ var require_virtual_types_validator = __commonJS({
       } = this;
       if (!isIdentifier2(node, opts) && !isJSXMemberExpression(parent, opts)) {
         if (isJSXIdentifier(node, opts)) {
-          if (isCompatTag(node.name)) return false;
+          if (isCompatTag(node.name))
+            return false;
         } else {
           return false;
         }
@@ -56176,10 +57392,12 @@ var require_virtual_types_validator = __commonJS({
         if (isVariableDeclaration(node)) {
           if (isForXStatement(parent, {
             left: node
-          })) return false;
+          }))
+            return false;
           if (isForStatement(parent, {
             init: node
-          })) return false;
+          }))
+            return false;
         }
         return true;
       } else {
@@ -56284,12 +57502,15 @@ var require_visitors = __commonJS({
       return visitor == null ? void 0 : visitor._exploded;
     }
     function explode$1(visitor) {
-      if (isExplodedVisitor(visitor)) return visitor;
+      if (isExplodedVisitor(visitor))
+        return visitor;
       visitor._exploded = true;
       for (const nodeType of Object.keys(visitor)) {
-        if (shouldIgnoreKey(nodeType)) continue;
+        if (shouldIgnoreKey(nodeType))
+          continue;
         const parts = nodeType.split("|");
-        if (parts.length === 1) continue;
+        if (parts.length === 1)
+          continue;
         const fns = visitor[nodeType];
         delete visitor[nodeType];
         for (const part of parts) {
@@ -56301,8 +57522,10 @@ var require_visitors = __commonJS({
       ensureEntranceObjects(visitor);
       ensureCallbackArrays(visitor);
       for (const nodeType of Object.keys(visitor)) {
-        if (shouldIgnoreKey(nodeType)) continue;
-        if (!isVirtualType(nodeType)) continue;
+        if (shouldIgnoreKey(nodeType))
+          continue;
+        if (!isVirtualType(nodeType))
+          continue;
         const fns = visitor[nodeType];
         for (const type of Object.keys(fns)) {
           fns[type] = wrapCheck(nodeType, fns[type]);
@@ -56322,7 +57545,8 @@ var require_visitors = __commonJS({
         }
       }
       for (const nodeType of Object.keys(visitor)) {
-        if (shouldIgnoreKey(nodeType)) continue;
+        if (shouldIgnoreKey(nodeType))
+          continue;
         let aliases = FLIPPED_ALIAS_KEYS[nodeType];
         if (nodeType in DEPRECATED_KEYS) {
           const deprecatedKey = DEPRECATED_KEYS[nodeType];
@@ -56333,7 +57557,8 @@ var require_visitors = __commonJS({
           deprecationWarning(nodeType, deprecatedAlias, "Visitor ");
           aliases = FLIPPED_ALIAS_KEYS[deprecatedAlias];
         }
-        if (!aliases) continue;
+        if (!aliases)
+          continue;
         const fns = visitor[nodeType];
         delete visitor[nodeType];
         for (const alias of aliases) {
@@ -56346,13 +57571,15 @@ var require_visitors = __commonJS({
         }
       }
       for (const nodeType of Object.keys(visitor)) {
-        if (shouldIgnoreKey(nodeType)) continue;
+        if (shouldIgnoreKey(nodeType))
+          continue;
         ensureCallbackArrays(visitor[nodeType]);
       }
       return visitor;
     }
     function verify$1(visitor) {
-      if (visitor._verified) return;
+      if (visitor._verified)
+        return;
       if (typeof visitor === "function") {
         throw new Error("You passed `traverse()` a function when it expected a visitor object, are you sure you didn't mean `{ enter: Function }`?");
       }
@@ -56360,7 +57587,8 @@ var require_visitors = __commonJS({
         if (nodeType === "enter" || nodeType === "exit") {
           validateVisitorMethods(nodeType, visitor[nodeType]);
         }
-        if (shouldIgnoreKey(nodeType)) continue;
+        if (shouldIgnoreKey(nodeType))
+          continue;
         if (!TYPES.includes(nodeType)) {
           throw new Error(`You gave us a visitor for the node type ${nodeType} but it's not a valid type in @babel/traverse ${"7.28.0"}`);
         }
@@ -56407,7 +57635,8 @@ var require_visitors = __commonJS({
         }
         mergePair(mergedVisitor, topVisitor);
         for (const key of Object.keys(visitor)) {
-          if (shouldIgnoreKey(key)) continue;
+          if (shouldIgnoreKey(key))
+            continue;
           let typeVisitor = visitor[key];
           if (state || wrapper) {
             typeVisitor = wrapWithStateOrWrapper(typeVisitor, state, wrapper);
@@ -56422,7 +57651,8 @@ var require_visitors = __commonJS({
       const newVisitor = {};
       for (const phase of ["enter", "exit"]) {
         let fns = oldVisitor[phase];
-        if (!Array.isArray(fns)) continue;
+        if (!Array.isArray(fns))
+          continue;
         fns = fns.map(function(fn) {
           let newFn = fn;
           if (state) {
@@ -56444,7 +57674,8 @@ var require_visitors = __commonJS({
     }
     function ensureEntranceObjects(obj) {
       for (const key of Object.keys(obj)) {
-        if (shouldIgnoreKey(key)) continue;
+        if (shouldIgnoreKey(key))
+          continue;
         const fns = obj[key];
         if (typeof fns === "function") {
           obj[key] = {
@@ -56454,8 +57685,10 @@ var require_visitors = __commonJS({
       }
     }
     function ensureCallbackArrays(obj) {
-      if (obj.enter && !Array.isArray(obj.enter)) obj.enter = [obj.enter];
-      if (obj.exit && !Array.isArray(obj.exit)) obj.exit = [obj.exit];
+      if (obj.enter && !Array.isArray(obj.enter))
+        obj.enter = [obj.enter];
+      if (obj.exit && !Array.isArray(obj.exit))
+        obj.exit = [obj.exit];
     }
     function wrapCheck(nodeType, fn) {
       const fnKey = `is${nodeType}`;
@@ -56469,8 +57702,10 @@ var require_visitors = __commonJS({
       return newFn;
     }
     function shouldIgnoreKey(key) {
-      if (key[0] === "_") return true;
-      if (key === "enter" || key === "exit" || key === "shouldSkip") return true;
+      if (key[0] === "_")
+        return true;
+      if (key === "enter" || key === "exit" || key === "shouldSkip")
+        return true;
       if (key === "denylist" || key === "noScope" || key === "skipKeys") {
         return true;
       }
@@ -56483,13 +57718,15 @@ var require_visitors = __commonJS({
     }
     function mergePair(dest, src) {
       for (const phase of ["enter", "exit"]) {
-        if (!src[phase]) continue;
+        if (!src[phase])
+          continue;
         dest[phase] = [].concat(dest[phase] || [], src[phase]);
       }
     }
     var _environmentVisitor = {
       FunctionParent(path5) {
-        if (path5.isArrowFunctionExpression()) return;
+        if (path5.isArrowFunctionExpression())
+          return;
         path5.skip();
         if (path5.isMethod()) {
           if (!path5.requeueComputedKeyAndDecorators) {
@@ -56500,7 +57737,8 @@ var require_visitors = __commonJS({
         }
       },
       Property(path5) {
-        if (path5.isObjectProperty()) return;
+        if (path5.isObjectProperty())
+          return;
         path5.skip();
         if (!path5.requeueComputedKeyAndDecorators) {
           _context.requeueComputedKeyAndDecorators.call(path5);
@@ -56562,15 +57800,18 @@ var require_renamer = __commonJS({
           node.shorthand = false;
           {
             var _node$extra;
-            if ((_node$extra = node.extra) != null && _node$extra.shorthand) node.extra.shorthand = false;
+            if ((_node$extra = node.extra) != null && _node$extra.shorthand)
+              node.extra.shorthand = false;
           }
         }
       },
       "AssignmentExpression|Declaration|VariableDeclarator"(path5, state) {
-        if (path5.isVariableDeclaration()) return;
+        if (path5.isVariableDeclaration())
+          return;
         const ids = path5.isAssignmentExpression() ? getAssignmentIdentifiers(path5.node) : path5.getOuterBindingIdentifiers();
         for (const name in ids) {
-          if (name === state.oldName) ids[name].name = state.newName;
+          if (name === state.oldName)
+            ids[name].name = state.newName;
         }
       }
     };
@@ -56687,7 +57928,8 @@ var require_binding = __commonJS({
         this.hasDeoptedValue = true;
       }
       setValue(value) {
-        if (this.hasDeoptedValue) return;
+        if (this.hasDeoptedValue)
+          return;
         this.hasValue = true;
         this.value = value;
       }
@@ -56726,7 +57968,8 @@ var require_binding = __commonJS({
         parentPath,
         key
       } = parentPath) {
-        if (parentPath.isFunctionParent()) return false;
+        if (parentPath.isFunctionParent())
+          return false;
         if (key === "left" && parentPath.isForXStatement() || isFunctionDeclarationOrHasInit && key === "body" && parentPath.isLoop()) {
           return true;
         }
@@ -56771,7 +58014,8 @@ var require_cache = __commonJS({
     function getOrCreateCachedPaths(node, parentPath) {
       ;
       let paths = pathsCache.get(node);
-      if (!paths) pathsCache.set(node, paths = /* @__PURE__ */ new Map());
+      if (!paths)
+        pathsCache.set(node, paths = /* @__PURE__ */ new Map());
       return paths;
     }
   }
@@ -56929,7 +58173,8 @@ var require_scope = __commonJS({
             if ((isExportAllDeclaration(node) || isExportNamedDeclaration(node) || isImportDeclaration(node)) && node.source) {
               gatherNodeParts(node.source, parts);
             } else if ((isExportNamedDeclaration(node) || isImportDeclaration(node)) && (_node$specifiers = node.specifiers) != null && _node$specifiers.length) {
-              for (const e of node.specifiers) gatherNodeParts(e, parts);
+              for (const e of node.specifiers)
+                gatherNodeParts(e, parts);
             } else if ((isExportDefaultDeclaration(node) || isExportNamedDeclaration(node)) && node.declaration) {
               gatherNodeParts(node.declaration, parts);
             }
@@ -57046,7 +58291,7 @@ var require_scope = __commonJS({
       scope.globals = /* @__PURE__ */ Object.create(null);
     }
     {
-      NOT_LOCAL_BINDING = /* @__PURE__ */ Symbol.for("should not be considered a local binding");
+      NOT_LOCAL_BINDING = Symbol.for("should not be considered a local binding");
     }
     var NOT_LOCAL_BINDING;
     var collectorVisitor = {
@@ -57061,9 +58306,12 @@ var require_scope = __commonJS({
         }
       },
       Declaration(path5) {
-        if (path5.isBlockScoped()) return;
-        if (path5.isImportDeclaration()) return;
-        if (path5.isExportDeclaration()) return;
+        if (path5.isBlockScoped())
+          return;
+        if (path5.isImportDeclaration())
+          return;
+        if (path5.isExportDeclaration())
+          return;
         const parent = path5.scope.getFunctionParent() || path5.scope.getProgramParent();
         parent.registerDeclaration(path5);
       },
@@ -57079,7 +58327,8 @@ var require_scope = __commonJS({
         if (t.isTSQualifiedName(path5.parent) && path5.parent.right === path5.node) {
           return;
         }
-        if (path5.parentPath.isTSImportEqualsDeclaration()) return;
+        if (path5.parentPath.isTSImportEqualsDeclaration())
+          return;
         state.references.push(path5);
       },
       ForXStatement(path5, state) {
@@ -57100,11 +58349,13 @@ var require_scope = __commonJS({
             node,
             scope
           } = path5;
-          if (isExportAllDeclaration(node)) return;
+          if (isExportAllDeclaration(node))
+            return;
           const declar = node.declaration;
           if (isClassDeclaration(declar) || isFunctionDeclaration2(declar)) {
             const id = declar.id;
-            if (!id) return;
+            if (!id)
+              return;
             const binding = scope.getBinding(id.name);
             binding == null || binding.reference(path5);
           } else if (isVariableDeclaration(declar)) {
@@ -57133,7 +58384,8 @@ var require_scope = __commonJS({
       },
       BlockScoped(path5) {
         let scope = path5.scope;
-        if (scope.path === path5) scope = scope.parent;
+        if (scope.path === path5)
+          scope = scope.parent;
         const parent = scope.getBlockParent();
         parent.registerDeclaration(path5);
         if (path5.isClassDeclaration() && path5.node.id) {
@@ -57215,8 +58467,10 @@ var require_scope = __commonJS({
           var _path;
           const shouldSkip = path5.key === "key" || path5.listKey === "decorators";
           path5 = path5.parentPath;
-          if (shouldSkip && path5.isMethod()) path5 = path5.parentPath;
-          if ((_path = path5) != null && _path.isScope()) parent = path5;
+          if (shouldSkip && path5.isMethod())
+            path5 = path5.parentPath;
+          if ((_path = path5) != null && _path.isScope())
+            parent = path5;
         } while (path5 && !parent);
         return (_parent = parent) == null ? void 0 : _parent.scope;
       }
@@ -57242,9 +58496,12 @@ var require_scope = __commonJS({
         let i = 0;
         do {
           uid2 = `_${name}`;
-          if (i >= 11) uid2 += i - 1;
-          else if (i >= 9) uid2 += i - 9;
-          else if (i >= 1) uid2 += i + 1;
+          if (i >= 11)
+            uid2 += i - 1;
+          else if (i >= 9)
+            uid2 += i - 9;
+          else if (i >= 1)
+            uid2 += i + 1;
           i++;
         } while (this.hasLabel(uid2) || this.hasBinding(uid2) || this.hasGlobal(uid2) || this.hasReference(uid2));
         const program2 = this.getProgramParent();
@@ -57293,8 +58550,10 @@ var require_scope = __commonJS({
         }
       }
       checkBlockScopedCollisions(local, kind, name, id) {
-        if (kind === "param") return;
-        if (local.kind === "local") return;
+        if (kind === "param")
+          return;
+        if (local.kind === "local")
+          return;
         const duplicate = kind === "let" || local.kind === "let" || local.kind === "const" || local.kind === "module" || local.kind === "param" && kind === "const";
         if (duplicate) {
           throw this.path.hub.buildError(id, `Duplicate declaration "${name}"`, TypeError);
@@ -57351,7 +58610,8 @@ var require_scope = __commonJS({
             this.registerBinding(kind === "using" || kind === "await using" ? "const" : kind, declar);
           }
         } else if (path5.isClassDeclaration()) {
-          if (path5.node.declare) return;
+          if (path5.node.declare)
+            return;
           this.registerBinding("let", path5);
         } else if (path5.isImportDeclaration()) {
           const isTypeDeclaration = path5.node.importKind === "type" || path5.node.importKind === "typeof";
@@ -57380,7 +58640,8 @@ var require_scope = __commonJS({
         }
       }
       registerBinding(kind, path5, bindingPath = path5) {
-        if (!kind) throw new ReferenceError("no `kind`");
+        if (!kind)
+          throw new ReferenceError("no `kind`");
         if (path5.isVariableDeclaration()) {
           const declarators = path5.get("declarations");
           for (const declar of declarators) {
@@ -57397,7 +58658,8 @@ var require_scope = __commonJS({
           for (const id of ids[name]) {
             const local = this.getOwnBinding(name);
             if (local) {
-              if (local.identifier === id) continue;
+              if (local.identifier === id)
+                continue;
               this.checkBlockScopedCollisions(local, kind, name, id);
             }
             if (local) {
@@ -57420,7 +58682,8 @@ var require_scope = __commonJS({
         {
           let scope = this;
           do {
-            if (scope.uids[name]) return true;
+            if (scope.uids[name])
+              return true;
           } while (scope = scope.parent);
           return false;
         }
@@ -57428,7 +58691,8 @@ var require_scope = __commonJS({
       hasGlobal(name) {
         let scope = this;
         do {
-          if (scope.globals[name]) return true;
+          if (scope.globals[name])
+            return true;
         } while (scope = scope.parent);
         return false;
       }
@@ -57440,8 +58704,10 @@ var require_scope = __commonJS({
       isPure(node, constantsOnly) {
         if (isIdentifier2(node)) {
           const binding = this.getBinding(node.name);
-          if (!binding) return false;
-          if (constantsOnly) return binding.constant;
+          if (!binding)
+            return false;
+          if (constantsOnly)
+            return binding.constant;
           return true;
         } else if (isThisExpression(node) || isMetaProperty(node) || isTopicReference(node) || isPrivateName(node)) {
           return true;
@@ -57456,31 +58722,36 @@ var require_scope = __commonJS({
           return this.isPure(node.body, constantsOnly);
         } else if (isClassBody(node)) {
           for (const method of node.body) {
-            if (!this.isPure(method, constantsOnly)) return false;
+            if (!this.isPure(method, constantsOnly))
+              return false;
           }
           return true;
         } else if (isBinary(node)) {
           return this.isPure(node.left, constantsOnly) && this.isPure(node.right, constantsOnly);
         } else if (isArrayExpression(node) || isTupleExpression(node)) {
           for (const elem of node.elements) {
-            if (elem !== null && !this.isPure(elem, constantsOnly)) return false;
+            if (elem !== null && !this.isPure(elem, constantsOnly))
+              return false;
           }
           return true;
         } else if (isObjectExpression(node) || isRecordExpression(node)) {
           for (const prop of node.properties) {
-            if (!this.isPure(prop, constantsOnly)) return false;
+            if (!this.isPure(prop, constantsOnly))
+              return false;
           }
           return true;
         } else if (isMethod(node)) {
           var _node$decorators2;
-          if (node.computed && !this.isPure(node.key, constantsOnly)) return false;
+          if (node.computed && !this.isPure(node.key, constantsOnly))
+            return false;
           if (((_node$decorators2 = node.decorators) == null ? void 0 : _node$decorators2.length) > 0) {
             return false;
           }
           return true;
         } else if (isProperty(node)) {
           var _node$decorators3;
-          if (node.computed && !this.isPure(node.key, constantsOnly)) return false;
+          if (node.computed && !this.isPure(node.key, constantsOnly))
+            return false;
           if (((_node$decorators3 = node.decorators) == null ? void 0 : _node$decorators3.length) > 0) {
             return false;
           }
@@ -57494,7 +58765,8 @@ var require_scope = __commonJS({
           return this.isPure(node.argument, constantsOnly);
         } else if (isTemplateLiteral(node)) {
           for (const expression of node.expressions) {
-            if (!this.isPure(expression, constantsOnly)) return false;
+            if (!this.isPure(expression, constantsOnly))
+              return false;
           }
           return true;
         } else if (isTaggedTemplateExpression(node)) {
@@ -57520,14 +58792,16 @@ var require_scope = __commonJS({
         let scope = this;
         do {
           const data = scope.data[key];
-          if (data != null) return data;
+          if (data != null)
+            return data;
         } while (scope = scope.parent);
       }
       removeData(key) {
         let scope = this;
         do {
           const data = scope.data[key];
-          if (data != null) scope.data[key] = null;
+          if (data != null)
+            scope.data[key] = null;
         } while (scope = scope.parent);
       }
       init() {
@@ -57542,7 +58816,8 @@ var require_scope = __commonJS({
         this.data = /* @__PURE__ */ Object.create(null);
         let scope = this;
         do {
-          if (scope.crawling) return;
+          if (scope.crawling)
+            return;
           if (scope.path.isProgram()) {
             break;
           }
@@ -57575,7 +58850,8 @@ var require_scope = __commonJS({
         for (const path6 of state.assignments) {
           const ids = path6.getAssignmentIdentifiers();
           for (const name of Object.keys(ids)) {
-            if (path6.scope.getBinding(name)) continue;
+            if (path6.scope.getBinding(name))
+              continue;
             programParent.addGlobal(ids[name]);
           }
           path6.scope.registerConstantViolation(path6);
@@ -57626,7 +58902,8 @@ var require_scope = __commonJS({
           const declar = variableDeclaration(kind, []);
           declar._blockHoist = blockHoist;
           [declarPath] = path5.unshiftContainer("body", [declar]);
-          if (!unique) path5.setData(dataKey, declarPath);
+          if (!unique)
+            path5.setData(dataKey, declarPath);
         }
         const declarator = variableDeclarator(id, init);
         const len = declarPath.node.declarations.push(declarator);
@@ -57716,7 +58993,8 @@ var require_scope = __commonJS({
         return !!this.getOwnBinding(name);
       }
       hasBinding(name, opts) {
-        if (!name) return false;
+        if (!name)
+          return false;
         let noGlobals;
         let noUids;
         let upToScope;
@@ -57736,9 +59014,12 @@ var require_scope = __commonJS({
             return true;
           }
         } while (scope = scope.parent);
-        if (!noUids && this.hasUid(name)) return true;
-        if (!noGlobals && _Scope.globals.includes(name)) return true;
-        if (!noGlobals && _Scope.contextVariables.includes(name)) return true;
+        if (!noUids && this.hasUid(name))
+          return true;
+        if (!noGlobals && _Scope.globals.includes(name))
+          return true;
+        if (!noGlobals && _Scope.contextVariables.includes(name))
+          return true;
         return false;
       }
       parentHasBinding(name, opts) {
@@ -57775,16 +59056,19 @@ var require_scope = __commonJS({
         const seen = /* @__PURE__ */ new Set();
         for (const name of Object.keys(this.bindings)) {
           const binding = this.bindings[name];
-          if (!binding) continue;
+          if (!binding)
+            continue;
           const {
             path: path5
           } = binding;
-          if (!path5.isVariableDeclarator()) continue;
+          if (!path5.isVariableDeclarator())
+            continue;
           const {
             parent,
             parentPath
           } = path5;
-          if (parent.kind !== "var" || seen.has(parent)) continue;
+          if (parent.kind !== "var" || seen.has(parent))
+            continue;
           seen.add(path5.parent);
           let firstId;
           const init = [];
@@ -57832,7 +59116,8 @@ var require_scope = __commonJS({
       };
       Scope.prototype._generateUid = function _generateUid(name, i) {
         let id = name;
-        if (i > 1) id += i;
+        if (i > 1)
+          id += i;
         return `_${id}`;
       };
       Scope.prototype.toArray = function toArray(node, i, arrayLikeIsIterable) {
@@ -57873,7 +59158,8 @@ var require_scope = __commonJS({
           do {
             for (const name of Object.keys(scope.bindings)) {
               const binding = scope.bindings[name];
-              if (binding.kind === kind) ids[name] = binding;
+              if (binding.kind === kind)
+                ids[name] = binding;
             }
             scope = scope.parent;
           } while (scope);
@@ -57924,14 +59210,16 @@ var require_ancestry = __commonJS({
     function findParent(callback) {
       let path5 = this;
       while (path5 = path5.parentPath) {
-        if (callback(path5)) return path5;
+        if (callback(path5))
+          return path5;
       }
       return null;
     }
     function find(callback) {
       let path5 = this;
       do {
-        if (callback(path5)) return path5;
+        if (callback(path5))
+          return path5;
       } while (path5 = path5.parentPath);
       return null;
     }
@@ -57997,16 +59285,17 @@ var require_ancestry = __commonJS({
         return ancestry;
       });
       const first = ancestries[0];
-      depthLoop: for (let i = 0; i < minDepth; i++) {
-        const shouldMatch = first[i];
-        for (const ancestry of ancestries) {
-          if (ancestry[i] !== shouldMatch) {
-            break depthLoop;
+      depthLoop:
+        for (let i = 0; i < minDepth; i++) {
+          const shouldMatch = first[i];
+          for (const ancestry of ancestries) {
+            if (ancestry[i] !== shouldMatch) {
+              break depthLoop;
+            }
           }
+          lastCommonIndex = i;
+          lastCommon = shouldMatch;
         }
-        lastCommonIndex = i;
-        lastCommon = shouldMatch;
-      }
       if (lastCommon) {
         if (filter) {
           return filter(lastCommon, lastCommonIndex, ancestries);
@@ -58034,7 +59323,8 @@ var require_ancestry = __commonJS({
     function inType(...candidateTypes) {
       let path5 = this;
       while (path5) {
-        if (candidateTypes.includes(path5.node.type)) return true;
+        if (candidateTypes.includes(path5.node.type))
+          return true;
         path5 = path5.parentPath;
       }
       return false;
@@ -58092,7 +59382,8 @@ var require_inferer_reference = __commonJS({
       voidTypeAnnotation
     } = _t;
     function _default(node) {
-      if (!this.isReferenced()) return;
+      if (!this.isReferenced())
+        return;
       const binding = this.scope.getBinding(node.name);
       if (binding) {
         if (binding.identifier.typeAnnotation) {
@@ -58135,7 +59426,8 @@ var require_inferer_reference = __commonJS({
       return violations.filter((violation) => {
         violation = violation.resolve();
         const status = violation._guessExecutionStatusRelativeTo(path5);
-        if (functions && status === "unknown") functions.push(violation);
+        if (functions && status === "unknown")
+          functions.push(violation);
         return status === "before";
       });
     }
@@ -58162,7 +59454,8 @@ var require_inferer_reference = __commonJS({
         }
         return;
       }
-      if (operator !== "===" && operator !== "==") return;
+      if (operator !== "===" && operator !== "==")
+        return;
       let typeofPath;
       let typePath;
       if (left.isUnaryExpression({
@@ -58176,14 +59469,18 @@ var require_inferer_reference = __commonJS({
         typeofPath = right;
         typePath = left;
       }
-      if (!typeofPath) return;
+      if (!typeofPath)
+        return;
       if (!typeofPath.get("argument").isIdentifier({
         name
-      })) return;
+      }))
+        return;
       typePath = typePath.resolve();
-      if (!typePath.isLiteral()) return;
+      if (!typePath.isLiteral())
+        return;
       const typeValue = typePath.node.value;
-      if (typeof typeValue !== "string") return;
+      if (typeof typeValue !== "string")
+        return;
       return createTypeAnnotationBasedOnTypeof(typeValue);
     }
     function getParentConditionalPath(binding, path5, name) {
@@ -58196,14 +59493,16 @@ var require_inferer_reference = __commonJS({
           return parentPath;
         }
         if (parentPath.isFunction()) {
-          if (parentPath.parentPath.scope.getBinding(name) !== binding) return;
+          if (parentPath.parentPath.scope.getBinding(name) !== binding)
+            return;
         }
         path5 = parentPath;
       }
     }
     function getConditionalAnnotation(binding, path5, name) {
       const ifStatement = getParentConditionalPath(binding, path5, name);
-      if (!ifStatement) return;
+      if (!ifStatement)
+        return;
       const test = ifStatement.get("test");
       const paths = [test];
       const types2 = [];
@@ -58216,7 +59515,8 @@ var require_inferer_reference = __commonJS({
           }
         } else if (path6.isBinaryExpression()) {
           const type = inferAnnotationFromBinaryExpression(name, path6);
-          if (type) types2.push(type);
+          if (type)
+            types2.push(type);
         }
       }
       if (types2.length) {
@@ -58292,7 +59592,8 @@ var require_inferers = __commonJS({
       isIdentifier: isIdentifier2
     } = _t;
     function VariableDeclarator() {
-      if (!this.get("id").isIdentifier()) return;
+      if (!this.get("id").isIdentifier())
+        return;
       return this.get("init").getTypeAnnotation();
     }
     function TypeCastExpression(node) {
@@ -58557,7 +59858,8 @@ var require_inference = __commonJS({
     }
     function couldBeBaseType(name) {
       const type = this.getTypeAnnotation();
-      if (isAnyTypeAnnotation(type)) return true;
+      if (isAnyTypeAnnotation(type))
+        return true;
       if (isUnionTypeAnnotation(type)) {
         for (const type2 of type.types) {
           if (isAnyTypeAnnotation(type2) || _isBaseType(name, type2, true)) {
@@ -58674,14 +59976,22 @@ var require_js_tokens = __commonJS({
     exports2.default = /((['"])(?:(?!\2|\\).|\\(?:\r\n|[\s\S]))*(\2)?|`(?:[^`\\$]|\\[\s\S]|\$(?!\{)|\$\{(?:[^{}]|\{[^}]*\}?)*\}?)*(`)?)|(\/\/.*)|(\/\*(?:[^*]|\*(?!\/))*(\*\/)?)|(\/(?!\*)(?:\[(?:(?![\]\\]).|\\.)*\]|(?![\/\]\\]).|\\.)+\/(?:(?!\s*(?:\b|[\u0080-\uFFFF$\\'"~({]|[+\-!](?!=)|\.?\d))|[gmiyus]{1,6}\b(?![\u0080-\uFFFF$\\]|\s*(?:[+\-*%&|^<>!=?({]|\/(?![\/*])))))|(0[xX][\da-fA-F]+|0[oO][0-7]+|0[bB][01]+|(?:\d*\.\d+|\d+\.?)(?:[eE][+-]?\d+)?)|((?!\d)(?:(?!\s)[$\w\u0080-\uFFFF]|\\u[\da-fA-F]{4}|\\u\{[\da-fA-F]+\})+)|(--|\+\+|&&|\|\||=>|\.{3}|(?:[+\-\/%&|^]|\*{1,2}|<{1,2}|>{1,3}|!=?|={1,2})=?|[?~.,:;[\](){}])|(\s+)|(^$|[\s\S])/g;
     exports2.matchToToken = function(match) {
       var token = { type: "invalid", value: match[0], closed: void 0 };
-      if (match[1]) token.type = "string", token.closed = !!(match[3] || match[4]);
-      else if (match[5]) token.type = "comment";
-      else if (match[6]) token.type = "comment", token.closed = !!match[7];
-      else if (match[8]) token.type = "regex";
-      else if (match[9]) token.type = "number";
-      else if (match[10]) token.type = "name";
-      else if (match[11]) token.type = "punctuator";
-      else if (match[12]) token.type = "whitespace";
+      if (match[1])
+        token.type = "string", token.closed = !!(match[3] || match[4]);
+      else if (match[5])
+        token.type = "comment";
+      else if (match[6])
+        token.type = "comment", token.closed = !!match[7];
+      else if (match[8])
+        token.type = "regex";
+      else if (match[9])
+        token.type = "number";
+      else if (match[10])
+        token.type = "name";
+      else if (match[11])
+        token.type = "punctuator";
+      else if (match[12])
+        token.type = "whitespace";
       return token;
     };
   }
@@ -58759,7 +60069,8 @@ var require_lib16 = __commonJS({
       };
     }
     function highlight(text) {
-      if (text === "") return "";
+      if (text === "")
+        return "";
       const defs = getDefs(true);
       let highlighted = "";
       for (const {
@@ -58987,7 +60298,8 @@ var require_removal = __commonJS({
     function _callRemovalHooks() {
       if (this.parentPath) {
         for (const fn of _removalHooks.hooks) {
-          if (fn(this, this.parentPath)) return true;
+          if (fn(this, this.parentPath))
+            return true;
         }
       }
     }
@@ -59046,10 +60358,12 @@ var require_hoister = __commonJS({
               break;
             }
           } while (scope = scope.parent);
-          if (scope) state.breakOnScopePaths.push(scope.path);
+          if (scope)
+            state.breakOnScopePaths.push(scope.path);
         }
         const binding = path5.scope.getBinding(path5.node.name);
-        if (!binding) return;
+        if (!binding)
+          return;
         for (const violation of binding.constantViolations) {
           if (violation.scope !== binding.path.scope) {
             state.mutableBinding = true;
@@ -59057,7 +60371,8 @@ var require_hoister = __commonJS({
             return;
           }
         }
-        if (binding !== state.scope.getBinding(path5.node.name)) return;
+        if (binding !== state.scope.getBinding(path5.node.name))
+          return;
         state.bindings[path5.node.name] = binding;
       }
     };
@@ -59102,14 +60417,16 @@ var require_hoister = __commonJS({
       }
       getAttachmentPath() {
         let path5 = this._getAttachmentPath();
-        if (!path5) return;
+        if (!path5)
+          return;
         let targetScope = path5.scope;
         if (targetScope.path === path5) {
           targetScope = path5.scope.parent;
         }
         if (targetScope.path.isProgram() || targetScope.path.isFunction()) {
           for (const name of Object.keys(this.bindings)) {
-            if (!targetScope.hasOwnBinding(name)) continue;
+            if (!targetScope.hasOwnBinding(name))
+              continue;
             const binding = this.bindings[name];
             if (binding.kind === "param" || binding.path.parentKey === "params") {
               continue;
@@ -59131,13 +60448,16 @@ var require_hoister = __commonJS({
       _getAttachmentPath() {
         const scopes = this.scopes;
         const scope = scopes.pop();
-        if (!scope) return;
+        if (!scope)
+          return;
         if (scope.path.isFunction()) {
           if (this.hasOwnParamBindings(scope)) {
-            if (this.scope === scope) return;
+            if (this.scope === scope)
+              return;
             const bodies = scope.path.get("body").get("body");
             for (let i = 0; i < bodies.length; i++) {
-              if (bodies[i].node._blockHoist) continue;
+              if (bodies[i].node._blockHoist)
+                continue;
               return bodies[i];
             }
           } else {
@@ -59149,7 +60469,8 @@ var require_hoister = __commonJS({
       }
       getNextScopeAttachmentParent() {
         const scope = this.scopes.pop();
-        if (scope) return this.getAttachmentParentForPath(scope.path);
+        if (scope)
+          return this.getAttachmentParentForPath(scope.path);
       }
       getAttachmentParentForPath(path5) {
         do {
@@ -59160,19 +60481,24 @@ var require_hoister = __commonJS({
       }
       hasOwnParamBindings(scope) {
         for (const name of Object.keys(this.bindings)) {
-          if (!scope.hasOwnBinding(name)) continue;
+          if (!scope.hasOwnBinding(name))
+            continue;
           const binding = this.bindings[name];
-          if (binding.kind === "param" && binding.constant) return true;
+          if (binding.kind === "param" && binding.constant)
+            return true;
         }
         return false;
       }
       run() {
         this.path.traverse(referenceVisitor, this);
-        if (this.mutableBinding) return;
+        if (this.mutableBinding)
+          return;
         this.getCompatibleScopes();
         const attachTo = this.getAttachmentPath();
-        if (!attachTo) return;
-        if (attachTo.getFunctionParent() === this.path.getFunctionParent()) return;
+        if (!attachTo)
+          return;
+        if (attachTo.getFunctionParent() === this.path.getFunctionParent())
+          return;
         let uid = attachTo.scope.generateUidIdentifier("ref");
         const declarator = variableDeclarator(uid, this.path.node);
         const insertFn = this.attachAfter ? "insertAfter" : "insertBefore";
@@ -59238,7 +60564,8 @@ var require_modification = __commonJS({
       if (parentPath.isExpressionStatement() || parentPath.isLabeledStatement() || isExportNamedDeclaration(parent) || parentPath.isExportDefaultDeclaration() && this.isDeclaration()) {
         return parentPath.insertBefore(nodes);
       } else if (this.isNodeType("Expression") && !this.isJSXElement() || parentPath.isForStatement() && this.key === "init") {
-        if (this.node) nodes.push(this.node);
+        if (this.node)
+          nodes.push(this.node);
         return this.replaceExpressionWithStatements(nodes);
       } else if (Array.isArray(this.container)) {
         return _containerInsertBefore.call(this, nodes);
@@ -59353,9 +60680,11 @@ var require_modification = __commonJS({
       }
     }
     function updateSiblingKeys(fromIndex, incrementBy) {
-      if (!this.parent) return;
+      if (!this.parent)
+        return;
       const paths = (0, _cache.getCachedPaths)(this);
-      if (!paths) return;
+      if (!paths)
+        return;
       for (const [, path5] of paths) {
         if (typeof path5.key === "number" && path5.container === this.container && path5.key >= fromIndex) {
           path5.key += incrementBy;
@@ -59575,9 +60904,10 @@ var require_replacement = __commonJS({
       const declars = [];
       const nodesAsSingleExpression = gatherSequenceExpressions(nodes, declars);
       if (nodesAsSingleExpression) {
-        for (const id of declars) this.scope.push({
-          id
-        });
+        for (const id of declars)
+          this.scope.push({
+            id
+          });
         return this.replaceWith(nodesAsSingleExpression)[0].get("expressions");
       }
       const functionParent = this.getFunctionParent();
@@ -59591,7 +60921,8 @@ var require_replacement = __commonJS({
       }));
       const completionRecords = callee.getCompletionRecords();
       for (const path5 of completionRecords) {
-        if (!path5.isExpressionStatement()) continue;
+        if (!path5.isExpressionStatement())
+          continue;
         const loop = path5.findParent((path6) => path6.isLoop());
         if (loop) {
           let uid = loop.getData("expressionReplacementReturnUid");
@@ -59635,7 +60966,8 @@ var require_replacement = __commonJS({
         } else if (isExpressionStatement(node)) {
           exprs.push(node.expression);
         } else if (isVariableDeclaration(node)) {
-          if (node.kind !== "var") return;
+          if (node.kind !== "var")
+            return;
           for (const declar of node.declarations) {
             const bindings = getBindingIdentifiers(declar);
             for (const key of Object.keys(bindings)) {
@@ -59649,11 +60981,13 @@ var require_replacement = __commonJS({
         } else if (isIfStatement(node)) {
           const consequent = node.consequent ? gatherSequenceExpressions([node.consequent], declars) : buildUndefinedNode();
           const alternate = node.alternate ? gatherSequenceExpressions([node.alternate], declars) : buildUndefinedNode();
-          if (!consequent || !alternate) return;
+          if (!consequent || !alternate)
+            return;
           exprs.push(conditionalExpression(node.test, consequent, alternate));
         } else if (isBlockStatement(node)) {
           const body = gatherSequenceExpressions(node.body, declars);
-          if (!body) return;
+          if (!body)
+            return;
           exprs.push(body);
         } else if (isEmptyStatement(node)) {
           if (nodes.indexOf(node) === 0) {
@@ -59663,7 +60997,8 @@ var require_replacement = __commonJS({
           return;
         }
       }
-      if (ensureLastUndefined) exprs.push(buildUndefinedNode());
+      if (ensureLastUndefined)
+        exprs.push(buildUndefinedNode());
       if (exprs.length === 1) {
         return exprs[0];
       } else {
@@ -59711,10 +61046,12 @@ var require_evaluation = __commonJS({
     }
     function evaluateTruthy() {
       const res = this.evaluate();
-      if (res.confident) return !!res.value;
+      if (res.confident)
+        return !!res.value;
     }
     function deopt(path5, state) {
-      if (!state.confident) return;
+      if (!state.confident)
+        return;
       state.deoptPath = path5;
       state.confident = false;
     }
@@ -59748,7 +61085,8 @@ var require_evaluation = __commonJS({
       }
     }
     function _evaluate(path5, state) {
-      if (!state.confident) return;
+      if (!state.confident)
+        return;
       if (path5.isSequenceExpression()) {
         const exprs = path5.get("expressions");
         return evaluateCached(exprs[exprs.length - 1], state);
@@ -59776,7 +61114,8 @@ var require_evaluation = __commonJS({
       }
       if (path5.isConditionalExpression()) {
         const testResult = evaluateCached(path5.get("test"), state);
-        if (!state.confident) return;
+        if (!state.confident)
+          return;
         if (testResult) {
           return evaluateCached(path5.get("consequent"), state);
         } else {
@@ -59797,7 +61136,8 @@ var require_evaluation = __commonJS({
           let key = null;
           if (path5.node.computed) {
             key = evaluateCached(property, state);
-            if (!state.confident) return;
+            if (!state.confident)
+              return;
           } else if (property.isIdentifier()) {
             key = property.node.name;
           }
@@ -59865,7 +61205,8 @@ var require_evaluation = __commonJS({
           return "function";
         }
         const arg = evaluateCached(argument, state);
-        if (!state.confident) return;
+        if (!state.confident)
+          return;
         switch (path5.node.operator) {
           case "!":
             return !arg;
@@ -59936,23 +61277,28 @@ var require_evaluation = __commonJS({
         switch (path5.node.operator) {
           case "||":
             state.confident = leftConfident && (!!left || rightConfident);
-            if (!state.confident) return;
+            if (!state.confident)
+              return;
             return left || right;
           case "&&":
             state.confident = leftConfident && (!left || rightConfident);
-            if (!state.confident) return;
+            if (!state.confident)
+              return;
             return left && right;
           case "??":
             state.confident = leftConfident && (left != null || rightConfident);
-            if (!state.confident) return;
+            if (!state.confident)
+              return;
             return left != null ? left : right;
         }
       }
       if (path5.isBinaryExpression()) {
         const left = evaluateCached(path5.get("left"), state);
-        if (!state.confident) return;
+        if (!state.confident)
+          return;
         const right = evaluateCached(path5.get("right"), state);
-        if (!state.confident) return;
+        if (!state.confident)
+          return;
         switch (path5.node.operator) {
           case "-":
             return left - right;
@@ -60023,7 +61369,8 @@ var require_evaluation = __commonJS({
         }
         if (func) {
           const args = path5.get("arguments").map((arg) => evaluateCached(arg, state));
-          if (!state.confident) return;
+          if (!state.confident)
+            return;
           return func.apply(context, args);
         }
       }
@@ -60034,12 +61381,15 @@ var require_evaluation = __commonJS({
       let i = 0;
       const exprs = path5.isTemplateLiteral() ? path5.get("expressions") : path5.get("quasi.expressions");
       for (const elem of quasis) {
-        if (!state.confident) break;
+        if (!state.confident)
+          break;
         str += raw ? elem.value.raw : elem.value.cooked;
         const expr = exprs[i++];
-        if (expr) str += String(evaluateCached(expr, state));
+        if (expr)
+          str += String(evaluateCached(expr, state));
       }
-      if (!state.confident) return;
+      if (!state.confident)
+        return;
       return str;
     }
     function evaluate() {
@@ -60049,7 +61399,8 @@ var require_evaluation = __commonJS({
         seen: /* @__PURE__ */ new Map()
       };
       let value = evaluateCached(this, state);
-      if (!state.confident) value = void 0;
+      if (!state.confident)
+        value = void 0;
       return {
         confident: state.confident,
         deopt: state.deoptPath,
@@ -60140,12 +61491,15 @@ var require_options2 = __commonJS({
     exports2.validate = validate;
     var _excluded = ["placeholderWhitelist", "placeholderPattern", "preserveComments", "syntacticPlaceholders"];
     function _objectWithoutPropertiesLoose(r, e) {
-      if (null == r) return {};
+      if (null == r)
+        return {};
       var t = {};
-      for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
-        if (-1 !== e.indexOf(n)) continue;
-        t[n] = r[n];
-      }
+      for (var n in r)
+        if ({}.hasOwnProperty.call(r, n)) {
+          if (-1 !== e.indexOf(n))
+            continue;
+          t[n] = r[n];
+        }
       return t;
     }
     function merge(a, b) {
@@ -60470,7 +61824,8 @@ var require_populate = __commonJS({
         if (typeof replacement === "string") {
           replacement = identifier(replacement);
         }
-        if (index === void 0) throw new Error("Assertion failure.");
+        if (index === void 0)
+          throw new Error("Assertion failure.");
       } else {
         if (typeof replacement === "string") {
           replacement = identifier(replacement);
@@ -60533,7 +61888,8 @@ var require_string = __commonJS({
       let metadata;
       return (arg) => {
         const replacements = (0, _options.normalizeReplacements)(arg);
-        if (!metadata) metadata = (0, _parse.default)(formatter, code, opts);
+        if (!metadata)
+          metadata = (0, _parse.default)(formatter, code, opts);
         return formatter.unwrap((0, _populate.default)(metadata, replacements));
       };
     }
@@ -60632,7 +61988,8 @@ var require_builder = __commonJS({
       const cachedOpts = defaultOpts || (0, _options.validate)(null);
       return Object.assign((tpl, ...args) => {
         if (typeof tpl === "string") {
-          if (args.length > 1) throw new Error("Unexpected extra params.");
+          if (args.length > 1)
+            throw new Error("Unexpected extra params.");
           return extendedTrace((0, _string.default)(formatter, tpl, (0, _options.merge)(cachedOpts, (0, _options.validate)(args[0]))));
         } else if (Array.isArray(tpl)) {
           let builder = templateFnCache.get(tpl);
@@ -60642,14 +61999,16 @@ var require_builder = __commonJS({
           }
           return extendedTrace(builder(args));
         } else if (typeof tpl === "object" && tpl) {
-          if (args.length > 0) throw new Error("Unexpected extra params.");
+          if (args.length > 0)
+            throw new Error("Unexpected extra params.");
           return createTemplateBuilder(formatter, (0, _options.merge)(cachedOpts, (0, _options.validate)(tpl)));
         }
         throw new Error(`Unexpected template param ${typeof tpl}`);
       }, {
         ast: (tpl, ...args) => {
           if (typeof tpl === "string") {
-            if (args.length > 1) throw new Error("Unexpected extra params.");
+            if (args.length > 1)
+              throw new Error("Unexpected extra params.");
             return (0, _string.default)(formatter, tpl, (0, _options.merge)((0, _options.merge)(cachedOpts, (0, _options.validate)(args[0])), NO_PLACEHOLDER))();
           } else if (Array.isArray(tpl)) {
             let builder = templateAstCache.get(tpl);
@@ -60777,7 +62136,8 @@ var require_conversion = __commonJS({
         throw new ReferenceError("todo");
       }
       if (!this.node.computed) {
-        if (isIdentifier2(key)) key = stringLiteral2(key.name);
+        if (isIdentifier2(key))
+          key = stringLiteral2(key.name);
       }
       return key;
     }
@@ -60818,7 +62178,8 @@ var require_conversion = __commonJS({
     }
     {
       exports2.arrowFunctionToShadowed = function() {
-        if (!this.isArrowFunctionExpression()) return;
+        if (!this.isArrowFunctionExpression())
+          return;
         this.arrowFunctionToExpression();
       };
     }
@@ -60868,7 +62229,8 @@ var require_conversion = __commonJS({
       CallExpression(child, {
         allSuperCalls
       }) {
-        if (!child.get("callee").isSuper()) return;
+        if (!child.get("callee").isSuper())
+          return;
         allSuperCalls.push(child);
       }
     });
@@ -60997,7 +62359,8 @@ var require_conversion = __commonJS({
             thisRef.loc = thisChild.node.loc;
             thisChild.replaceWith(thisRef);
           });
-          if (!noNewArrows) thisBinding = null;
+          if (!noNewArrows)
+            thisBinding = null;
         }
       }
       return {
@@ -61062,15 +62425,18 @@ var require_conversion = __commonJS({
         supers,
         thisBinding
       }) {
-        if (!child.get("callee").isSuper()) return;
-        if (supers.has(child.node)) return;
+        if (!child.get("callee").isSuper())
+          return;
+        if (supers.has(child.node))
+          return;
         supers.add(child.node);
         child.replaceWithMultiple([child.node, assignmentExpression("=", identifier(thisBinding), identifier("this"))]);
       }
     });
     function getThisBinding(thisEnvFn, inConstructor) {
       return getBinding(thisEnvFn, "this", (thisBinding) => {
-        if (!inConstructor || !hasSuperClass(thisEnvFn)) return thisExpression();
+        if (!inConstructor || !hasSuperClass(thisEnvFn))
+          return thisExpression();
         thisEnvFn.traverse(assignSuperThisVisitor, {
           supers: /* @__PURE__ */ new WeakSet(),
           thisBinding
@@ -61126,7 +62492,8 @@ var require_conversion = __commonJS({
       JSXIdentifier(child, {
         thisPaths
       }) {
-        if (child.node.name !== "this") return;
+        if (child.node.name !== "this")
+          return;
         if (!child.parentPath.isJSXMemberExpression({
           object: child.node
         }) && !child.parentPath.isJSXOpeningElement({
@@ -61139,19 +62506,22 @@ var require_conversion = __commonJS({
       CallExpression(child, {
         superCalls
       }) {
-        if (child.get("callee").isSuper()) superCalls.push(child);
+        if (child.get("callee").isSuper())
+          superCalls.push(child);
       },
       MemberExpression(child, {
         superProps
       }) {
-        if (child.get("object").isSuper()) superProps.push(child);
+        if (child.get("object").isSuper())
+          superProps.push(child);
       },
       Identifier(child, {
         argumentsPaths
       }) {
         if (!child.isReferencedIdentifier({
           name: "arguments"
-        })) return;
+        }))
+          return;
         let curr = child.scope;
         do {
           if (curr.hasOwnBinding("arguments")) {
@@ -61169,10 +62539,12 @@ var require_conversion = __commonJS({
       }) {
         if (!child.get("meta").isIdentifier({
           name: "new"
-        })) return;
+        }))
+          return;
         if (!child.get("property").isIdentifier({
           name: "target"
-        })) return;
+        }))
+          return;
         newTargetPaths.push(child);
       }
     });
@@ -61243,7 +62615,8 @@ var require_conversion = __commonJS({
     }
     var refersOuterBindingVisitor = {
       "ReferencedIdentifier|BindingIdentifier"(path5, state) {
-        if (path5.node.name !== state.name) return;
+        if (path5.node.name !== state.name)
+          return;
         state.needsRename = true;
         path5.stop();
       },
@@ -61254,9 +62627,11 @@ var require_conversion = __commonJS({
       }
     };
     function ensureFunctionName(supportUnicodeId) {
-      if (this.node.id) return this;
+      if (this.node.id)
+        return this;
       const res = getFunctionName(this.node, this.parent);
-      if (res == null) return this;
+      if (res == null)
+        return this;
       let {
         name
       } = res;
@@ -61300,7 +62675,8 @@ var require_conversion = __commonJS({
         }
         return this;
       }
-      if (!isFunction(this.node)) return null;
+      if (!isFunction(this.node))
+        return null;
       const key = scope.generateUidIdentifier(id.name);
       const params = [];
       for (let i = 0, len = getFunctionArity(this.node); i < len; i++) {
@@ -61441,12 +62817,15 @@ var require_introspection = __commonJS({
         return false;
       }
       const binding = this.scope.getBinding(this.node.name);
-      if (!binding || binding.kind !== "module") return false;
+      if (!binding || binding.kind !== "module")
+        return false;
       const path5 = binding.path;
       const parent = path5.parentPath;
-      if (!parent.isImportDeclaration()) return false;
+      if (!parent.isImportDeclaration())
+        return false;
       if (parent.node.source.value === moduleSource) {
-        if (!importName) return true;
+        if (!importName)
+          return true;
       } else {
         return false;
       }
@@ -61467,7 +62846,8 @@ var require_introspection = __commonJS({
       const node = this.node;
       if (node.end) {
         const code = this.hub.getCode();
-        if (code) return code.slice(node.start, node.end);
+        if (code)
+          return code.slice(node.start, node.end);
       }
       return "";
     }
@@ -61514,7 +62894,7 @@ var require_introspection = __commonJS({
       }
       return false;
     }
-    var SYMBOL_CHECKING = /* @__PURE__ */ Symbol();
+    var SYMBOL_CHECKING = Symbol();
     function _guessExecutionStatusRelativeTo(target) {
       return _guessExecutionStatusRelativeToCached(this, target, /* @__PURE__ */ new Map());
     }
@@ -61530,8 +62910,10 @@ var require_introspection = __commonJS({
         target: target.getAncestry(),
         this: base.getAncestry()
       };
-      if (paths.target.includes(base)) return "after";
-      if (paths.this.includes(target)) return "before";
+      if (paths.target.includes(base))
+        return "after";
+      if (paths.this.includes(target))
+        return "before";
       let commonPath;
       const commonIndex = {
         target: 0,
@@ -61576,12 +62958,14 @@ var require_introspection = __commonJS({
         return "unknown";
       }
       const binding = target.scope.getBinding(target.node.id.name);
-      if (!binding.references) return "before";
+      if (!binding.references)
+        return "before";
       const referencePaths = binding.referencePaths;
       let allStatus;
       for (const path5 of referencePaths) {
         const childOfFunction = !!path5.find((path6) => path6.node === target.node);
-        if (childOfFunction) continue;
+        if (childOfFunction)
+          continue;
         if (path5.key !== "callee" || !path5.parentPath.isCallExpression()) {
           return "unknown";
         }
@@ -61615,7 +62999,8 @@ var require_introspection = __commonJS({
     }
     function _resolve(dangerous, resolved) {
       var _resolved;
-      if ((_resolved = resolved) != null && _resolved.includes(this)) return;
+      if ((_resolved = resolved) != null && _resolved.includes(this))
+        return;
       resolved = resolved || [];
       resolved.push(this);
       if (this.isVariableDeclarator()) {
@@ -61625,25 +63010,31 @@ var require_introspection = __commonJS({
         }
       } else if (this.isReferencedIdentifier()) {
         const binding = this.scope.getBinding(this.node.name);
-        if (!binding) return;
-        if (!binding.constant) return;
-        if (binding.kind === "module") return;
+        if (!binding)
+          return;
+        if (!binding.constant)
+          return;
+        if (binding.kind === "module")
+          return;
         if (binding.path !== this) {
           const ret = binding.path.resolve(dangerous, resolved);
-          if (this.find((parent) => parent.node === ret.node)) return;
+          if (this.find((parent) => parent.node === ret.node))
+            return;
           return ret;
         }
       } else if (this.isTypeCastExpression()) {
         return this.get("expression").resolve(dangerous, resolved);
       } else if (dangerous && this.isMemberExpression()) {
         const targetKey = this.toComputedKey();
-        if (!isLiteral(targetKey)) return;
+        if (!isLiteral(targetKey))
+          return;
         const targetName = targetKey.value;
         const target = this.get("object").resolve(dangerous, resolved);
         if (target.isObjectExpression()) {
           const props = target.get("properties");
           for (const prop of props) {
-            if (!prop.isProperty()) continue;
+            if (!prop.isProperty())
+              continue;
             const key = prop.get("key");
             let match = prop.isnt("computed") && key.isIdentifier({
               name: targetName
@@ -61651,19 +63042,22 @@ var require_introspection = __commonJS({
             match = match || key.isLiteral({
               value: targetName
             });
-            if (match) return prop.get("value").resolve(dangerous, resolved);
+            if (match)
+              return prop.get("value").resolve(dangerous, resolved);
           }
         } else if (target.isArrayExpression() && !isNaN(+targetName)) {
           const elems = target.get("elements");
           const elem = elems[targetName];
-          if (elem) return elem.resolve(dangerous, resolved);
+          if (elem)
+            return elem.resolve(dangerous, resolved);
         }
       }
     }
     function isConstantExpression() {
       if (this.isIdentifier()) {
         const binding = this.scope.getBinding(this.node.name);
-        if (!binding) return false;
+        if (!binding)
+          return false;
         return binding.constant;
       }
       if (this.isLiteral()) {
@@ -61706,8 +63100,10 @@ var require_introspection = __commonJS({
       const strictParent = start.find((path5) => {
         if (path5.isProgram({
           sourceType: "module"
-        })) return true;
-        if (path5.isClass()) return true;
+        }))
+          return true;
+        if (path5.isClass())
+          return true;
         if (path5.isArrowFunctionExpression() && !path5.get("body").isBlockStatement()) {
           return false;
         }
@@ -61971,7 +63367,8 @@ var require_family = __commonJS({
       return siblings;
     }
     function get(key, context = true) {
-      if (context === true) context = this.context;
+      if (context === true)
+        context = this.context;
       const parts = key.split(".");
       if (parts.length === 1) {
         return _getKey.call(this, key, context);
@@ -62031,8 +63428,10 @@ var require_family = __commonJS({
       const ids = /* @__PURE__ */ Object.create(null);
       while (search.length) {
         const id = search.shift();
-        if (!id) continue;
-        if (!id.node) continue;
+        if (!id)
+          continue;
+        if (!id.node)
+          continue;
         const keys = _getBindingIdentifiers.keys[id.node.type];
         if (id.isIdentifier()) {
           if (duplicates) {
@@ -62095,12 +63494,15 @@ var require_comments = __commonJS({
       addComments: _addComments
     } = _t;
     function shareCommentsWithSiblings() {
-      if (typeof this.key === "string") return;
+      if (typeof this.key === "string")
+        return;
       const node = this.node;
-      if (!node) return;
+      if (!node)
+        return;
       const trailing = node.trailingComments;
       const leading = node.leadingComments;
-      if (!trailing && !leading) return;
+      if (!trailing && !leading)
+        return;
       const prev = this.getSibling(this.key - 1);
       const next = this.getSibling(this.key + 1);
       const hasPrev = Boolean(prev.node);
@@ -62109,17 +63511,20 @@ var require_comments = __commonJS({
         if (leading) {
           prev.addComments("trailing", removeIfExisting(leading, prev.node.trailingComments));
         }
-        if (trailing && !hasNext) prev.addComments("trailing", trailing);
+        if (trailing && !hasNext)
+          prev.addComments("trailing", trailing);
       }
       if (hasNext) {
         if (trailing) {
           next.addComments("leading", removeIfExisting(trailing, next.node.leadingComments));
         }
-        if (leading && !hasPrev) next.addComments("leading", leading);
+        if (leading && !hasPrev)
+          next.addComments("leading", leading);
       }
     }
     function removeIfExisting(list, toRemove) {
-      if (!(toRemove != null && toRemove.length)) return list;
+      if (!(toRemove != null && toRemove.length))
+        return list;
       const set = new Set(toRemove);
       return list.filter((el) => {
         return !set.has(el);
@@ -62194,22 +63599,28 @@ var require_path = __commonJS({
         return (this._traverseFlags & 1) > 0;
       }
       set removed(v) {
-        if (v) this._traverseFlags |= 1;
-        else this._traverseFlags &= -2;
+        if (v)
+          this._traverseFlags |= 1;
+        else
+          this._traverseFlags &= -2;
       }
       get shouldStop() {
         return (this._traverseFlags & 2) > 0;
       }
       set shouldStop(v) {
-        if (v) this._traverseFlags |= 2;
-        else this._traverseFlags &= -3;
+        if (v)
+          this._traverseFlags |= 2;
+        else
+          this._traverseFlags &= -3;
       }
       get shouldSkip() {
         return (this._traverseFlags & 4) > 0;
       }
       set shouldSkip(v) {
-        if (v) this._traverseFlags |= 4;
-        else this._traverseFlags &= -5;
+        if (v)
+          this._traverseFlags |= 4;
+        else
+          this._traverseFlags &= -5;
       }
       static get({
         hub,
@@ -62230,7 +63641,8 @@ var require_path = __commonJS({
         let path5 = paths.get(targetNode);
         if (!path5) {
           path5 = new NodePath(hub, parent);
-          if (targetNode) paths.set(targetNode, path5);
+          if (targetNode)
+            paths.set(targetNode, path5);
         }
         _context.setup.call(path5, parentPath, container, listKey, key);
         return path5;
@@ -62249,7 +63661,8 @@ var require_path = __commonJS({
           this.data = /* @__PURE__ */ Object.create(null);
         }
         let val = this.data[key];
-        if (val === void 0 && def !== void 0) val = this.data[key] = def;
+        if (val === void 0 && def !== void 0)
+          val = this.data[key] = def;
         return val;
       }
       hasNode() {
@@ -62270,13 +63683,15 @@ var require_path = __commonJS({
         let path5 = this;
         do {
           let key = path5.key;
-          if (path5.inList) key = `${path5.listKey}[${key}]`;
+          if (path5.inList)
+            key = `${path5.listKey}[${key}]`;
           parts.unshift(key);
         } while (path5 = path5.parentPath);
         return parts.join(".");
       }
       debug(message) {
-        if (!debug.enabled) return;
+        if (!debug.enabled)
+          return;
         debug(`${this.getPathLocation()} ${this.type}: ${message}`);
       }
       toString() {
@@ -62427,8 +63842,10 @@ var require_path = __commonJS({
     }
     Object.assign(NodePath_Final.prototype, NodePath_virtual_types_validator);
     for (const type of Object.keys(virtualTypes)) {
-      if (type[0] === "_") continue;
-      if (!t.TYPES.includes(type)) t.TYPES.push(type);
+      if (type[0] === "_")
+        continue;
+      if (!t.TYPES.includes(type))
+        t.TYPES.push(type);
     }
   }
 });
@@ -62458,10 +63875,13 @@ var require_context = __commonJS({
       }
       shouldVisit(node) {
         const opts = this.opts;
-        if (opts.enter || opts.exit) return true;
-        if (opts[node.type]) return true;
+        if (opts.enter || opts.exit)
+          return true;
+        if (opts[node.type])
+          return true;
         const keys = VISITOR_KEYS[node.type];
-        if (!(keys != null && keys.length)) return false;
+        if (!(keys != null && keys.length))
+          return false;
         for (const key of keys) {
           if (node[key]) {
             return true;
@@ -62488,7 +63908,8 @@ var require_context = __commonJS({
         }
       }
       visitMultiple(container, parent, listKey) {
-        if (container.length === 0) return false;
+        if (container.length === 0)
+          return false;
         const queue = [];
         for (let key = 0; key < container.length; key++) {
           const node = container[key];
@@ -62518,12 +63939,15 @@ var require_context = __commonJS({
           if (path5.contexts.length === 0 || path5.contexts[path5.contexts.length - 1] !== this) {
             _context.pushContext.call(path5, this);
           }
-          if (path5.key === null) continue;
+          if (path5.key === null)
+            continue;
           const {
             node
           } = path5;
-          if (visited.has(node)) continue;
-          if (node) visited.add(node);
+          if (visited.has(node))
+            continue;
+          if (node)
+            visited.add(node);
           if (path5.visit()) {
             stop = true;
             break;
@@ -62532,7 +63956,8 @@ var require_context = __commonJS({
             stop = this.visitQueue(this.priorityQueue);
             this.priorityQueue = [];
             this.queue = queue;
-            if (stop) break;
+            if (stop)
+              break;
           }
         }
         for (let i = 0; i < visitIndex; i++) {
@@ -62543,7 +63968,8 @@ var require_context = __commonJS({
       }
       visit(node, key) {
         const nodes = node[key];
-        if (!nodes) return false;
+        if (!nodes)
+          return false;
         if (Array.isArray(nodes)) {
           return this.visitMultiple(nodes, node, key);
         } else {
@@ -62573,14 +63999,17 @@ var require_traverse_node = __commonJS({
     function traverseNode(node, opts, scope, state, path5, skipKeys, visitSelf) {
       ;
       const keys = VISITOR_KEYS[node.type];
-      if (!keys) return false;
+      if (!keys)
+        return false;
       const context = new _context.default(scope, opts, state, path5);
       if (visitSelf) {
-        if (skipKeys != null && skipKeys[path5.parentKey]) return false;
+        if (skipKeys != null && skipKeys[path5.parentKey])
+          return false;
         return context.visitQueue([path5]);
       }
       for (const key of keys) {
-        if (skipKeys != null && skipKeys[key]) continue;
+        if (skipKeys != null && skipKeys[key])
+          continue;
         if (context.visit(node, key)) {
           return true;
         }
@@ -62626,7 +64055,8 @@ var require_context2 = __commonJS({
       const opts = this.opts;
       this.debug(key);
       if (this.node) {
-        if (_call.call(this, opts[key])) return true;
+        if (_call.call(this, opts[key]))
+          return true;
       }
       if (this.node) {
         var _opts$this$node$type;
@@ -62635,11 +64065,14 @@ var require_context2 = __commonJS({
       return false;
     }
     function _call(fns) {
-      if (!fns) return false;
+      if (!fns)
+        return false;
       for (const fn of fns) {
-        if (!fn) continue;
+        if (!fn)
+          continue;
         const node = this.node;
-        if (!node) return true;
+        if (!node)
+          return true;
         const ret = fn.call(this.state, this, this.state);
         if (ret && typeof ret === "object" && typeof ret.then === "function") {
           throw new Error(`You appear to be using a plugin with an async traversal visitor, which your current version of Babel does not support. If you're using a published plugin, you may need to upgrade your @babel/core version.`);
@@ -62647,8 +64080,10 @@ var require_context2 = __commonJS({
         if (ret) {
           throw new Error(`Unexpected return value from visitor method ${fn}`);
         }
-        if (this.node !== node) return true;
-        if (this._traverseFlags > 0) return true;
+        if (this.node !== node)
+          return true;
+        if (this._traverseFlags > 0)
+          return true;
       }
       return false;
     }
@@ -62704,7 +64139,8 @@ var require_context2 = __commonJS({
     }
     function setScope() {
       var _this$opts2, _this$scope;
-      if ((_this$opts2 = this.opts) != null && _this$opts2.noScope) return;
+      if ((_this$opts2 = this.opts) != null && _this$opts2.noScope)
+        return;
       let path5 = this.parentPath;
       if ((this.key === "key" || this.listKey === "decorators") && path5.isMethod() || this.key === "discriminant" && path5.isSwitchStatement()) {
         path5 = path5.parentPath;
@@ -62712,7 +64148,8 @@ var require_context2 = __commonJS({
       let target;
       while (path5 && !target) {
         var _path$opts;
-        if ((_path$opts = path5.opts) != null && _path$opts.noScope) return;
+        if ((_path$opts = path5.opts) != null && _path$opts.noScope)
+          return;
         target = path5.scope;
         path5 = path5.parentPath;
       }
@@ -62733,7 +64170,8 @@ var require_context2 = __commonJS({
       return this;
     }
     function resync() {
-      if (this.removed) return;
+      if (this.removed)
+        return;
       _resyncParent.call(this);
       _resyncList.call(this);
       _resyncKey.call(this);
@@ -62744,7 +64182,8 @@ var require_context2 = __commonJS({
       }
     }
     function _resyncKey() {
-      if (!this.container) return;
+      if (!this.container)
+        return;
       if (this.node === this.container[this.key]) {
         return;
       }
@@ -62766,9 +64205,11 @@ var require_context2 = __commonJS({
       this.key = null;
     }
     function _resyncList() {
-      if (!this.parent || !this.inList) return;
+      if (!this.parent || !this.inList)
+        return;
       const newContainer = this.parent[this.listKey];
-      if (this.container === newContainer) return;
+      if (this.container === newContainer)
+        return;
       this.container = newContainer || null;
     }
     function _resyncRemoved() {
@@ -62801,7 +64242,8 @@ var require_context2 = __commonJS({
       this.type = (_this$node = this.node) == null ? void 0 : _this$node.type;
     }
     function requeue(pathToQueue = this) {
-      if (pathToQueue.removed) return;
+      if (pathToQueue.removed)
+        return;
       ;
       const contexts = this.contexts;
       for (const context of contexts) {
@@ -62827,7 +64269,8 @@ var require_context2 = __commonJS({
       let contexts = this.contexts;
       while (!contexts.length) {
         path5 = path5.parentPath;
-        if (!path5) break;
+        if (!path5)
+          break;
         contexts = path5.contexts;
       }
       return contexts;
@@ -62900,7 +64343,8 @@ var require_lib18 = __commonJS({
       traverseFast
     } = _t;
     function traverse2(parent, opts = {}, scope, state, parentPath, visitSelf) {
-      if (!parent) return;
+      if (!parent)
+        return;
       if (!opts.noScope && !scope) {
         if (parent.type !== "Program" && parent.type !== "File") {
           throw new Error(`You must pass a scope and parentPath unless traversing a Program/File. Instead of that you tried to traverse a ${parent.type} node without passing scope and parentPath.`);
@@ -62934,8 +64378,10 @@ var require_lib18 = __commonJS({
       return tree;
     };
     traverse2.hasType = function(tree, type, denylistTypes) {
-      if (denylistTypes != null && denylistTypes.includes(tree.type)) return false;
-      if (tree.type === type) return true;
+      if (denylistTypes != null && denylistTypes.includes(tree.type))
+        return false;
+      if (tree.type === type)
+        return true;
       return traverseFast(tree, function(node) {
         if (denylistTypes != null && denylistTypes.includes(node.type)) {
           return traverseFast.skip;
@@ -63310,15 +64756,12 @@ var require_formatter = __commonJS({
       const fullMargin = Math.max(0, params.maxWidth - _stringWidth(s) - 2);
       const halfMargin = Math.floor(fullMargin / 2);
       switch (options2.align) {
-        // fill start-of-line with whitespaces
         case "right":
           s = fullMargin > 0 ? " ".repeat(fullMargin) + s : s;
           break;
-        // distribute whitespaces to left+right
         case "center":
           s = halfMargin > 0 ? " ".repeat(halfMargin) + s : s;
           break;
-        // default: left align, no additional whitespaces
         case "left":
         default:
           break;
@@ -64642,9 +66085,9 @@ var require_source3 = __commonJS({
     } = require("dns");
     var { promisify } = require("util");
     var os = require("os");
-    var kCacheableLookupCreateConnection = /* @__PURE__ */ Symbol("cacheableLookupCreateConnection");
-    var kCacheableLookupInstance = /* @__PURE__ */ Symbol("cacheableLookupInstance");
-    var kExpires = /* @__PURE__ */ Symbol("expires");
+    var kCacheableLookupCreateConnection = Symbol("cacheableLookupCreateConnection");
+    var kCacheableLookupInstance = Symbol("cacheableLookupInstance");
+    var kExpires = Symbol("expires");
     var supportsALL = typeof ALL === "number";
     var verifyAgent = (agent) => {
       if (!(agent && typeof agent.createConnection === "function")) {
@@ -65133,7 +66576,8 @@ var require_wrappy = __commonJS({
   "node_modules/wrappy/wrappy.js"(exports2, module2) {
     module2.exports = wrappy;
     function wrappy(fn, cb) {
-      if (fn && cb) return wrappy(fn)(cb);
+      if (fn && cb)
+        return wrappy(fn)(cb);
       if (typeof fn !== "function")
         throw new TypeError("need wrapper function");
       Object.keys(fn).forEach(function(k) {
@@ -65180,7 +66624,8 @@ var require_once = __commonJS({
     });
     function once(fn) {
       var f = function() {
-        if (f.called) return f.value;
+        if (f.called)
+          return f.value;
         f.called = true;
         return f.value = fn.apply(this, arguments);
       };
@@ -65216,8 +66661,10 @@ var require_end_of_stream = __commonJS({
       return stream.stdio && Array.isArray(stream.stdio) && stream.stdio.length === 3;
     };
     var eos = function(stream, opts, callback) {
-      if (typeof opts === "function") return eos(stream, null, opts);
-      if (!opts) opts = {};
+      if (typeof opts === "function")
+        return eos(stream, null, opts);
+      if (!opts)
+        opts = {};
       callback = once(callback || noop);
       var ws = stream._writableState;
       var rs = stream._readableState;
@@ -65225,15 +66672,18 @@ var require_end_of_stream = __commonJS({
       var writable = opts.writable || opts.writable !== false && stream.writable;
       var cancelled = false;
       var onlegacyfinish = function() {
-        if (!stream.writable) onfinish();
+        if (!stream.writable)
+          onfinish();
       };
       var onfinish = function() {
         writable = false;
-        if (!readable) callback.call(stream);
+        if (!readable)
+          callback.call(stream);
       };
       var onend = function() {
         readable = false;
-        if (!writable) callback.call(stream);
+        if (!writable)
+          callback.call(stream);
       };
       var onexit = function(exitCode) {
         callback.call(stream, exitCode ? new Error("exited with error code: " + exitCode) : null);
@@ -65245,9 +66695,12 @@ var require_end_of_stream = __commonJS({
         qnt(onclosenexttick);
       };
       var onclosenexttick = function() {
-        if (cancelled) return;
-        if (readable && !(rs && (rs.ended && !rs.destroyed))) return callback.call(stream, new Error("premature close"));
-        if (writable && !(ws && (ws.ended && !ws.destroyed))) return callback.call(stream, new Error("premature close"));
+        if (cancelled)
+          return;
+        if (readable && !(rs && (rs.ended && !rs.destroyed)))
+          return callback.call(stream, new Error("premature close"));
+        if (writable && !(ws && (ws.ended && !ws.destroyed)))
+          return callback.call(stream, new Error("premature close"));
       };
       var onrequest = function() {
         stream.req.on("finish", onfinish);
@@ -65255,23 +66708,28 @@ var require_end_of_stream = __commonJS({
       if (isRequest(stream)) {
         stream.on("complete", onfinish);
         stream.on("abort", onclose);
-        if (stream.req) onrequest();
-        else stream.on("request", onrequest);
+        if (stream.req)
+          onrequest();
+        else
+          stream.on("request", onrequest);
       } else if (writable && !ws) {
         stream.on("end", onlegacyfinish);
         stream.on("close", onlegacyfinish);
       }
-      if (isChildProcess(stream)) stream.on("exit", onexit);
+      if (isChildProcess(stream))
+        stream.on("exit", onexit);
       stream.on("end", onend);
       stream.on("finish", onfinish);
-      if (opts.error !== false) stream.on("error", onerror);
+      if (opts.error !== false)
+        stream.on("error", onerror);
       stream.on("close", onclose);
       return function() {
         cancelled = true;
         stream.removeListener("complete", onfinish);
         stream.removeListener("abort", onclose);
         stream.removeListener("request", onrequest);
-        if (stream.req) stream.req.removeListener("finish", onfinish);
+        if (stream.req)
+          stream.req.removeListener("finish", onfinish);
         stream.removeListener("end", onlegacyfinish);
         stream.removeListener("close", onlegacyfinish);
         stream.removeListener("finish", onfinish);
@@ -65302,8 +66760,10 @@ var require_pump = __commonJS({
       return typeof fn === "function";
     };
     var isFS = function(stream) {
-      if (!ancient) return false;
-      if (!fs5) return false;
+      if (!ancient)
+        return false;
+      if (!fs5)
+        return false;
       return (stream instanceof (fs5.ReadStream || noop) || stream instanceof (fs5.WriteStream || noop)) && isFn(stream.close);
     };
     var isRequest = function(stream) {
@@ -65316,18 +66776,24 @@ var require_pump = __commonJS({
         closed = true;
       });
       eos(stream, { readable: reading, writable: writing }, function(err) {
-        if (err) return callback(err);
+        if (err)
+          return callback(err);
         closed = true;
         callback();
       });
       var destroyed = false;
       return function(err) {
-        if (closed) return;
-        if (destroyed) return;
+        if (closed)
+          return;
+        if (destroyed)
+          return;
         destroyed = true;
-        if (isFS(stream)) return stream.close(noop);
-        if (isRequest(stream)) return stream.abort();
-        if (isFn(stream.destroy)) return stream.destroy();
+        if (isFS(stream))
+          return stream.close(noop);
+        if (isRequest(stream))
+          return stream.abort();
+        if (isFn(stream.destroy))
+          return stream.destroy();
         callback(err || new Error("stream was destroyed"));
       };
     };
@@ -65340,16 +66806,21 @@ var require_pump = __commonJS({
     var pump = function() {
       var streams = Array.prototype.slice.call(arguments);
       var callback = isFn(streams[streams.length - 1] || noop) && streams.pop() || noop;
-      if (Array.isArray(streams[0])) streams = streams[0];
-      if (streams.length < 2) throw new Error("pump requires two streams per minimum");
+      if (Array.isArray(streams[0]))
+        streams = streams[0];
+      if (streams.length < 2)
+        throw new Error("pump requires two streams per minimum");
       var error;
       var destroys = streams.map(function(stream, i) {
         var reading = i < streams.length - 1;
         var writing = i > 0;
         return destroyer(stream, reading, writing, function(err) {
-          if (!error) error = err;
-          if (err) destroys.forEach(call);
-          if (reading) return;
+          if (!error)
+            error = err;
+          if (err)
+            destroys.forEach(call);
+          if (reading)
+            return;
           destroys.forEach(call);
           callback(error);
         });
@@ -65529,7 +67000,8 @@ var require_http_cache_semantics = __commonJS({
     }
     function parseCacheControl(header) {
       const cc = {};
-      if (!header) return cc;
+      if (!header)
+        return cc;
       const parts = header.trim().split(/,/);
       for (const part of parts) {
         const [k, v] = part.split(/=/, 2);
@@ -65776,7 +67248,8 @@ var require_http_cache_semantics = __commonJS({
         }
         const fields = this._resHeaders.vary.trim().toLowerCase().split(/\s*,\s*/);
         for (const name of fields) {
-          if (req.headers[name] !== this._reqHeaders[name]) return false;
+          if (req.headers[name] !== this._reqHeaders[name])
+            return false;
         }
         return true;
       }
@@ -65788,7 +67261,8 @@ var require_http_cache_semantics = __commonJS({
       _copyWithoutHopByHopHeaders(inHeaders) {
         const headers = {};
         for (const name in inHeaders) {
-          if (hopByHopHeaders[name]) continue;
+          if (hopByHopHeaders[name])
+            continue;
           headers[name] = inHeaders[name];
         }
         if (inHeaders.connection) {
@@ -65948,8 +67422,10 @@ var require_http_cache_semantics = __commonJS({
        * @throws {Error} If already initialized or if the object is invalid.
        */
       _fromObject(obj) {
-        if (this._responseTime) throw Error("Reinitialized");
-        if (!obj || obj.v !== 1) throw Error("Invalid serialization");
+        if (this._responseTime)
+          throw Error("Reinitialized");
+        if (!obj || obj.v !== 1)
+          throw Error("Invalid serialization");
         this._responseTime = obj.t;
         this._isShared = obj.sh;
         this._cacheHeuristic = obj.ch;
@@ -66201,7 +67677,8 @@ var require_src3 = __commonJS({
 var require_json_buffer = __commonJS({
   "node_modules/json-buffer/index.js"(exports2) {
     exports2.stringify = function stringify(o) {
-      if ("undefined" == typeof o) return o;
+      if ("undefined" == typeof o)
+        return o;
       if (o && Buffer.isBuffer(o))
         return JSON.stringify(":base64:" + o.toString("base64"));
       if (o && o.toJSON)
@@ -66894,10 +68371,10 @@ var require_agent = __commonJS({
     var tls = require("tls");
     var http2 = require("http2");
     var QuickLRU = require_quick_lru();
-    var kCurrentStreamsCount = /* @__PURE__ */ Symbol("currentStreamsCount");
-    var kRequest = /* @__PURE__ */ Symbol("request");
-    var kOriginSet = /* @__PURE__ */ Symbol("cachedOriginSet");
-    var kGracefullyClosing = /* @__PURE__ */ Symbol("gracefullyClosing");
+    var kCurrentStreamsCount = Symbol("currentStreamsCount");
+    var kRequest = Symbol("request");
+    var kOriginSet = Symbol("cachedOriginSet");
+    var kGracefullyClosing = Symbol("gracefullyClosing");
     var nameKeys = [
       // `http2.connect()` options
       "maxDeflateDynamicTableSize",
@@ -67509,12 +68986,12 @@ var require_client_request = __commonJS({
       HTTP2_HEADER_PATH,
       HTTP2_METHOD_CONNECT
     } = http2.constants;
-    var kHeaders = /* @__PURE__ */ Symbol("headers");
-    var kOrigin = /* @__PURE__ */ Symbol("origin");
-    var kSession = /* @__PURE__ */ Symbol("session");
-    var kOptions = /* @__PURE__ */ Symbol("options");
-    var kFlushedHeaders = /* @__PURE__ */ Symbol("flushedHeaders");
-    var kJobs = /* @__PURE__ */ Symbol("jobs");
+    var kHeaders = Symbol("headers");
+    var kOrigin = Symbol("origin");
+    var kSession = Symbol("session");
+    var kOptions = Symbol("options");
+    var kFlushedHeaders = Symbol("flushedHeaders");
+    var kJobs = Symbol("jobs");
     var isValidHttpToken = /^[\^`\-\w!#$%&*+.|~]+$/;
     var isInvalidHeaderValue = /[^\t\u0020-\u007E\u0080-\u00FF]/;
     var ClientRequest = class extends Writable {
@@ -68139,7 +69616,7 @@ var require_timed_out = __commonJS({
     exports2.TimeoutError = void 0;
     var net = require("net");
     var unhandle_1 = require_unhandle();
-    var reentry = /* @__PURE__ */ Symbol("reentry");
+    var reentry = Symbol("reentry");
     var noop = () => {
     };
     var TimeoutError = class extends Error {
@@ -68592,24 +70069,24 @@ var require_core2 = __commonJS({
     var normalize_arguments_1 = require_normalize_arguments();
     var calculate_retry_delay_1 = require_calculate_retry_delay();
     var globalDnsCache;
-    var kRequest = /* @__PURE__ */ Symbol("request");
-    var kResponse = /* @__PURE__ */ Symbol("response");
-    var kResponseSize = /* @__PURE__ */ Symbol("responseSize");
-    var kDownloadedSize = /* @__PURE__ */ Symbol("downloadedSize");
-    var kBodySize = /* @__PURE__ */ Symbol("bodySize");
-    var kUploadedSize = /* @__PURE__ */ Symbol("uploadedSize");
-    var kServerResponsesPiped = /* @__PURE__ */ Symbol("serverResponsesPiped");
-    var kUnproxyEvents = /* @__PURE__ */ Symbol("unproxyEvents");
-    var kIsFromCache = /* @__PURE__ */ Symbol("isFromCache");
-    var kCancelTimeouts = /* @__PURE__ */ Symbol("cancelTimeouts");
-    var kStartedReading = /* @__PURE__ */ Symbol("startedReading");
-    var kStopReading = /* @__PURE__ */ Symbol("stopReading");
-    var kTriggerRead = /* @__PURE__ */ Symbol("triggerRead");
-    var kBody = /* @__PURE__ */ Symbol("body");
-    var kJobs = /* @__PURE__ */ Symbol("jobs");
-    var kOriginalResponse = /* @__PURE__ */ Symbol("originalResponse");
-    var kRetryTimeout = /* @__PURE__ */ Symbol("retryTimeout");
-    exports2.kIsNormalizedAlready = /* @__PURE__ */ Symbol("isNormalizedAlready");
+    var kRequest = Symbol("request");
+    var kResponse = Symbol("response");
+    var kResponseSize = Symbol("responseSize");
+    var kDownloadedSize = Symbol("downloadedSize");
+    var kBodySize = Symbol("bodySize");
+    var kUploadedSize = Symbol("uploadedSize");
+    var kServerResponsesPiped = Symbol("serverResponsesPiped");
+    var kUnproxyEvents = Symbol("unproxyEvents");
+    var kIsFromCache = Symbol("isFromCache");
+    var kCancelTimeouts = Symbol("cancelTimeouts");
+    var kStartedReading = Symbol("startedReading");
+    var kStopReading = Symbol("stopReading");
+    var kTriggerRead = Symbol("triggerRead");
+    var kBody = Symbol("body");
+    var kJobs = Symbol("jobs");
+    var kOriginalResponse = Symbol("originalResponse");
+    var kRetryTimeout = Symbol("retryTimeout");
+    exports2.kIsNormalizedAlready = Symbol("isNormalizedAlready");
     var supportsBrotli = is_1.default.string(process.versions.brotli);
     exports2.withoutBody = /* @__PURE__ */ new Set(["GET", "HEAD"]);
     exports2.knownHookEvents = [
@@ -69041,7 +70518,7 @@ var require_core2 = __commonJS({
         const { cache } = options2;
         if (cache) {
           if (!cacheableStore.has(cache)) {
-            cacheableStore.set(cache, new CacheableRequest(((requestOptions, handler) => {
+            cacheableStore.set(cache, new CacheableRequest((requestOptions, handler) => {
               const result = requestOptions[kRequest](requestOptions, handler);
               if (is_1.default.promise(result)) {
                 result.once = (event, handler2) => {
@@ -69062,7 +70539,7 @@ var require_core2 = __commonJS({
                 };
               }
               return result;
-            }), cache));
+            }, cache));
           }
         }
         options2.cacheOptions = { ...options2.cacheOptions };
@@ -69877,17 +71354,21 @@ var require_core2 = __commonJS({
 var require_types4 = __commonJS({
   "node_modules/got/dist/source/as-promise/types.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CancelError = exports2.ParseError = void 0;
@@ -69950,17 +71431,21 @@ var require_parse_body = __commonJS({
 var require_as_promise = __commonJS({
   "node_modules/got/dist/source/as-promise/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     var events_1 = require("events");
@@ -70179,17 +71664,21 @@ var require_types5 = __commonJS({
 var require_create = __commonJS({
   "node_modules/got/dist/source/create.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.defaultHandler = void 0;
@@ -70241,7 +71730,7 @@ var require_create = __commonJS({
     };
     var create = (defaults) => {
       defaults._rawHandlers = defaults.handlers;
-      defaults.handlers = defaults.handlers.map((fn) => ((options2, next) => {
+      defaults.handlers = defaults.handlers.map((fn) => (options2, next) => {
         let root;
         const result = fn(options2, (newOptions) => {
           root = next(newOptions);
@@ -70257,8 +71746,8 @@ var require_create = __commonJS({
           typedResult.finally = promiseFianlly;
         }
         return result;
-      }));
-      const got2 = ((url, options2 = {}, _defaults) => {
+      });
+      const got2 = (url, options2 = {}, _defaults) => {
         var _a, _b;
         let iteration = 0;
         const iterateHandlers = (newOptions) => {
@@ -70294,7 +71783,7 @@ var require_create = __commonJS({
             return create_rejection_1.default(error, defaults.options.hooks.beforeError, (_b = options2.hooks) === null || _b === void 0 ? void 0 : _b.beforeError);
           }
         }
-      });
+      };
       got2.extend = (...instancesOrOptions) => {
         const optionsArray = [defaults.options];
         let handlers = [...defaults._rawHandlers];
@@ -70322,7 +71811,7 @@ var require_create = __commonJS({
           mutableDefaults: Boolean(isMutableDefaults)
         });
       };
-      const paginateEach = (async function* (url, options2) {
+      const paginateEach = async function* (url, options2) {
         let normalizedOptions = normalizeArguments(url, options2, defaults.options);
         normalizedOptions.resolveBodyOnly = false;
         const pagination = normalizedOptions.pagination;
@@ -70365,22 +71854,22 @@ var require_create = __commonJS({
           }
           numberOfRequests++;
         }
-      });
+      };
       got2.paginate = paginateEach;
-      got2.paginate.all = (async (url, options2) => {
+      got2.paginate.all = async (url, options2) => {
         const results = [];
         for await (const item of paginateEach(url, options2)) {
           results.push(item);
         }
         return results;
-      });
+      };
       got2.paginate.each = paginateEach;
-      got2.stream = ((url, options2) => got2(url, { ...options2, isStream: true }));
+      got2.stream = (url, options2) => got2(url, { ...options2, isStream: true });
       for (const method of aliases) {
-        got2[method] = ((url, options2) => got2(url, { ...options2, method }));
-        got2.stream[method] = ((url, options2) => {
+        got2[method] = (url, options2) => got2(url, { ...options2, method });
+        got2.stream[method] = (url, options2) => {
           return got2(url, { ...options2, method, isStream: true });
-        });
+        };
       }
       Object.assign(got2, errors);
       Object.defineProperty(got2, "defaults", {
@@ -70401,17 +71890,21 @@ var require_create = __commonJS({
 var require_source5 = __commonJS({
   "node_modules/got/dist/source/index.js"(exports2, module2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
+    } : function(o, m, k, k2) {
+      if (k2 === void 0)
+        k2 = k;
       o[k2] = m[k];
-    }));
+    });
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+      for (var p in m)
+        if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p))
+          __createBinding(exports3, m, p);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     var url_1 = require("url");
@@ -70549,7 +72042,8 @@ var require_rfdc = __commonJS({
     }
     function rfdc(opts) {
       opts = opts || {};
-      if (opts.circles) return rfdcCircles(opts);
+      if (opts.circles)
+        return rfdcCircles(opts);
       const constructorHandlers = /* @__PURE__ */ new Map();
       constructorHandlers.set(Date, (o) => new Date(o));
       constructorHandlers.set(Map, (o, fn) => new Map(cloneArray(Array.from(o), fn)));
@@ -70580,14 +72074,17 @@ var require_rfdc = __commonJS({
         return a2;
       }
       function clone(o) {
-        if (typeof o !== "object" || o === null) return o;
-        if (Array.isArray(o)) return cloneArray(o, clone);
+        if (typeof o !== "object" || o === null)
+          return o;
+        if (Array.isArray(o))
+          return cloneArray(o, clone);
         if (o.constructor !== Object && (handler = constructorHandlers.get(o.constructor))) {
           return handler(o, clone);
         }
         const o2 = {};
         for (const k in o) {
-          if (Object.hasOwnProperty.call(o, k) === false) continue;
+          if (Object.hasOwnProperty.call(o, k) === false)
+            continue;
           const cur = o[k];
           if (typeof cur !== "object" || cur === null) {
             o2[k] = cur;
@@ -70602,8 +72099,10 @@ var require_rfdc = __commonJS({
         return o2;
       }
       function cloneProto(o) {
-        if (typeof o !== "object" || o === null) return o;
-        if (Array.isArray(o)) return cloneArray(o, cloneProto);
+        if (typeof o !== "object" || o === null)
+          return o;
+        if (Array.isArray(o))
+          return cloneArray(o, cloneProto);
         if (o.constructor !== Object && (handler = constructorHandlers.get(o.constructor))) {
           return handler(o, cloneProto);
         }
@@ -70661,8 +72160,10 @@ var require_rfdc = __commonJS({
         return a2;
       }
       function clone(o) {
-        if (typeof o !== "object" || o === null) return o;
-        if (Array.isArray(o)) return cloneArray(o, clone);
+        if (typeof o !== "object" || o === null)
+          return o;
+        if (Array.isArray(o))
+          return cloneArray(o, clone);
         if (o.constructor !== Object && (handler = constructorHandlers.get(o.constructor))) {
           return handler(o, clone);
         }
@@ -70670,7 +72171,8 @@ var require_rfdc = __commonJS({
         refs.push(o);
         refsNew.push(o2);
         for (const k in o) {
-          if (Object.hasOwnProperty.call(o, k) === false) continue;
+          if (Object.hasOwnProperty.call(o, k) === false)
+            continue;
           const cur = o[k];
           if (typeof cur !== "object" || cur === null) {
             o2[k] = cur;
@@ -70692,8 +72194,10 @@ var require_rfdc = __commonJS({
         return o2;
       }
       function cloneProto(o) {
-        if (typeof o !== "object" || o === null) return o;
-        if (Array.isArray(o)) return cloneArray(o, cloneProto);
+        if (typeof o !== "object" || o === null)
+          return o;
+        if (Array.isArray(o))
+          return cloneArray(o, cloneProto);
         if (o.constructor !== Object && (handler = constructorHandlers.get(o.constructor))) {
           return handler(o, cloneProto);
         }
@@ -71049,7 +72553,6 @@ var require_layouts = __commonJS({
                 "[log4js-node-DEP0003]",
                 "DEPRECATION: Pattern %d{ABSOLUTE} is deprecated and replaced by %d{ABSOLUTETIME}."
               );
-            // falls through
             case "ABSOLUTETIME":
             case "ABSOLUTETIME_FORMAT":
               format = dateFormat.ABSOLUTETIME_FORMAT;
@@ -71064,7 +72567,6 @@ var require_layouts = __commonJS({
                 "[log4js-node-DEP0004]",
                 "DEPRECATION: Pattern %d{DATE} is deprecated and replaced by %d{DATETIME}."
               );
-            // falls through
             case "DATETIME":
             case "DATETIME_FORMAT":
               format = dateFormat.DATETIME_FORMAT;
@@ -71508,7 +73010,8 @@ var require_cjs3 = __commonJS({
         const after = $.call(this, key, value2);
         switch (typeof after) {
           case object:
-            if (after === null) return after;
+            if (after === null)
+              return after;
           case primitive:
             return known.get(after) || set(known, input, after);
         }
@@ -71544,18 +73047,21 @@ var require_LoggingEvent = __commonJS({
         });
       }
       canSerialise(key) {
-        if (typeof key === "string") return false;
+        if (typeof key === "string")
+          return false;
         return key in this.serMap;
       }
       serialise(key) {
-        if (this.canSerialise(key)) return this.serMap[key];
+        if (this.canSerialise(key))
+          return this.serMap[key];
         return key;
       }
       canDeserialise(key) {
         return key in this.deMap;
       }
       deserialise(key) {
-        if (this.canDeserialise(key)) return this.deMap[key];
+        if (this.canDeserialise(key))
+          return this.deMap[key];
         return key;
       }
     };
@@ -71584,7 +73090,8 @@ var require_LoggingEvent = __commonJS({
               "Invalid location type passed to LoggingEvent constructor"
             );
           this.constructor._getLocationKeys().forEach((key) => {
-            if (typeof location[key] !== "undefined") this[key] = location[key];
+            if (typeof location[key] !== "undefined")
+              this[key] = location[key];
           });
         }
       }
@@ -71627,7 +73134,8 @@ var require_LoggingEvent = __commonJS({
           });
           this._getLocationKeys().forEach((key) => {
             if (typeof rehydratedEvent[key] !== "undefined") {
-              if (!rehydratedEvent.location) rehydratedEvent.location = {};
+              if (!rehydratedEvent.location)
+                rehydratedEvent.location = {};
               rehydratedEvent.location[key] = rehydratedEvent[key];
             }
           });
@@ -71879,7 +73387,8 @@ var require_categoryFilter = __commonJS({
   "node_modules/log4js/lib/appenders/categoryFilter.js"(exports2, module2) {
     var debug = require_src()("log4js:categoryFilter");
     function categoryFilter(excludes, appender) {
-      if (typeof excludes === "string") excludes = [excludes];
+      if (typeof excludes === "string")
+        excludes = [excludes];
       return (logEvent) => {
         debug(`Checking ${logEvent.categoryName} against ${excludes}`);
         if (excludes.indexOf(logEvent.categoryName) === -1) {
@@ -71932,11 +73441,13 @@ var require_universalify = __commonJS({
     "use strict";
     exports2.fromCallback = function(fn) {
       return Object.defineProperty(function() {
-        if (typeof arguments[arguments.length - 1] === "function") fn.apply(this, arguments);
+        if (typeof arguments[arguments.length - 1] === "function")
+          fn.apply(this, arguments);
         else {
           return new Promise((resolve, reject) => {
             arguments[arguments.length] = (err, res) => {
-              if (err) return reject(err);
+              if (err)
+                return reject(err);
               resolve(res);
             };
             arguments.length++;
@@ -71948,8 +73459,10 @@ var require_universalify = __commonJS({
     exports2.fromPromise = function(fn) {
       return Object.defineProperty(function() {
         const cb = arguments[arguments.length - 1];
-        if (typeof cb !== "function") return fn.apply(this, arguments);
-        else fn.apply(this, arguments).then((r) => cb(null, r), cb);
+        if (typeof cb !== "function")
+          return fn.apply(this, arguments);
+        else
+          fn.apply(this, arguments).then((r) => cb(null, r), cb);
       }, "name", { value: fn.name });
     };
   }
@@ -71977,7 +73490,8 @@ var require_polyfills = __commonJS({
         cwd = null;
         chdir.call(process, d);
       };
-      if (Object.setPrototypeOf) Object.setPrototypeOf(process.chdir, chdir);
+      if (Object.setPrototypeOf)
+        Object.setPrototypeOf(process.chdir, chdir);
     }
     var chdir;
     module2.exports = patch;
@@ -72008,20 +73522,22 @@ var require_polyfills = __commonJS({
       fs5.lstatSync = statFixSync(fs5.lstatSync);
       if (fs5.chmod && !fs5.lchmod) {
         fs5.lchmod = function(path5, mode, cb) {
-          if (cb) process.nextTick(cb);
+          if (cb)
+            process.nextTick(cb);
         };
         fs5.lchmodSync = function() {
         };
       }
       if (fs5.chown && !fs5.lchown) {
         fs5.lchown = function(path5, uid, gid, cb) {
-          if (cb) process.nextTick(cb);
+          if (cb)
+            process.nextTick(cb);
         };
         fs5.lchownSync = function() {
         };
       }
       if (platform === "win32") {
-        fs5.rename = typeof fs5.rename !== "function" ? fs5.rename : (function(fs$rename) {
+        fs5.rename = typeof fs5.rename !== "function" ? fs5.rename : function(fs$rename) {
           function rename(from, to, cb) {
             var start = Date.now();
             var backoff = 0;
@@ -72039,14 +73555,16 @@ var require_polyfills = __commonJS({
                   backoff += 10;
                 return;
               }
-              if (cb) cb(er);
+              if (cb)
+                cb(er);
             });
           }
-          if (Object.setPrototypeOf) Object.setPrototypeOf(rename, fs$rename);
+          if (Object.setPrototypeOf)
+            Object.setPrototypeOf(rename, fs$rename);
           return rename;
-        })(fs5.rename);
+        }(fs5.rename);
       }
-      fs5.read = typeof fs5.read !== "function" ? fs5.read : (function(fs$read) {
+      fs5.read = typeof fs5.read !== "function" ? fs5.read : function(fs$read) {
         function read(fd, buffer, offset, length, position, callback_) {
           var callback;
           if (callback_ && typeof callback_ === "function") {
@@ -72061,10 +73579,11 @@ var require_polyfills = __commonJS({
           }
           return fs$read.call(fs5, fd, buffer, offset, length, position, callback);
         }
-        if (Object.setPrototypeOf) Object.setPrototypeOf(read, fs$read);
+        if (Object.setPrototypeOf)
+          Object.setPrototypeOf(read, fs$read);
         return read;
-      })(fs5.read);
-      fs5.readSync = typeof fs5.readSync !== "function" ? fs5.readSync : /* @__PURE__ */ (function(fs$readSync) {
+      }(fs5.read);
+      fs5.readSync = typeof fs5.readSync !== "function" ? fs5.readSync : /* @__PURE__ */ function(fs$readSync) {
         return function(fd, buffer, offset, length, position) {
           var eagCounter = 0;
           while (true) {
@@ -72079,7 +73598,7 @@ var require_polyfills = __commonJS({
             }
           }
         };
-      })(fs5.readSync);
+      }(fs5.readSync);
       function patchLchmod(fs6) {
         fs6.lchmod = function(path5, mode, callback) {
           fs6.open(
@@ -72088,12 +73607,14 @@ var require_polyfills = __commonJS({
             mode,
             function(err, fd) {
               if (err) {
-                if (callback) callback(err);
+                if (callback)
+                  callback(err);
                 return;
               }
               fs6.fchmod(fd, mode, function(err2) {
                 fs6.close(fd, function(err22) {
-                  if (callback) callback(err2 || err22);
+                  if (callback)
+                    callback(err2 || err22);
                 });
               });
             }
@@ -72124,12 +73645,14 @@ var require_polyfills = __commonJS({
           fs6.lutimes = function(path5, at, mt, cb) {
             fs6.open(path5, constants.O_SYMLINK, function(er, fd) {
               if (er) {
-                if (cb) cb(er);
+                if (cb)
+                  cb(er);
                 return;
               }
               fs6.futimes(fd, at, mt, function(er2) {
                 fs6.close(fd, function(er22) {
-                  if (cb) cb(er2 || er22);
+                  if (cb)
+                    cb(er2 || er22);
                 });
               });
             });
@@ -72155,52 +73678,64 @@ var require_polyfills = __commonJS({
           };
         } else if (fs6.futimes) {
           fs6.lutimes = function(_a, _b, _c, cb) {
-            if (cb) process.nextTick(cb);
+            if (cb)
+              process.nextTick(cb);
           };
           fs6.lutimesSync = function() {
           };
         }
       }
       function chmodFix(orig) {
-        if (!orig) return orig;
+        if (!orig)
+          return orig;
         return function(target, mode, cb) {
           return orig.call(fs5, target, mode, function(er) {
-            if (chownErOk(er)) er = null;
-            if (cb) cb.apply(this, arguments);
+            if (chownErOk(er))
+              er = null;
+            if (cb)
+              cb.apply(this, arguments);
           });
         };
       }
       function chmodFixSync(orig) {
-        if (!orig) return orig;
+        if (!orig)
+          return orig;
         return function(target, mode) {
           try {
             return orig.call(fs5, target, mode);
           } catch (er) {
-            if (!chownErOk(er)) throw er;
+            if (!chownErOk(er))
+              throw er;
           }
         };
       }
       function chownFix(orig) {
-        if (!orig) return orig;
+        if (!orig)
+          return orig;
         return function(target, uid, gid, cb) {
           return orig.call(fs5, target, uid, gid, function(er) {
-            if (chownErOk(er)) er = null;
-            if (cb) cb.apply(this, arguments);
+            if (chownErOk(er))
+              er = null;
+            if (cb)
+              cb.apply(this, arguments);
           });
         };
       }
       function chownFixSync(orig) {
-        if (!orig) return orig;
+        if (!orig)
+          return orig;
         return function(target, uid, gid) {
           try {
             return orig.call(fs5, target, uid, gid);
           } catch (er) {
-            if (!chownErOk(er)) throw er;
+            if (!chownErOk(er))
+              throw er;
           }
         };
       }
       function statFix(orig) {
-        if (!orig) return orig;
+        if (!orig)
+          return orig;
         return function(target, options2, cb) {
           if (typeof options2 === "function") {
             cb = options2;
@@ -72208,21 +73743,27 @@ var require_polyfills = __commonJS({
           }
           function callback(er, stats) {
             if (stats) {
-              if (stats.uid < 0) stats.uid += 4294967296;
-              if (stats.gid < 0) stats.gid += 4294967296;
+              if (stats.uid < 0)
+                stats.uid += 4294967296;
+              if (stats.gid < 0)
+                stats.gid += 4294967296;
             }
-            if (cb) cb.apply(this, arguments);
+            if (cb)
+              cb.apply(this, arguments);
           }
           return options2 ? orig.call(fs5, target, options2, callback) : orig.call(fs5, target, callback);
         };
       }
       function statFixSync(orig) {
-        if (!orig) return orig;
+        if (!orig)
+          return orig;
         return function(target, options2) {
           var stats = options2 ? orig.call(fs5, target, options2) : orig.call(fs5, target);
           if (stats) {
-            if (stats.uid < 0) stats.uid += 4294967296;
-            if (stats.gid < 0) stats.gid += 4294967296;
+            if (stats.uid < 0)
+              stats.uid += 4294967296;
+            if (stats.gid < 0)
+              stats.gid += 4294967296;
           }
           return stats;
         };
@@ -72254,7 +73795,8 @@ var require_legacy_streams = __commonJS({
         WriteStream
       };
       function ReadStream(path5, options2) {
-        if (!(this instanceof ReadStream)) return new ReadStream(path5, options2);
+        if (!(this instanceof ReadStream))
+          return new ReadStream(path5, options2);
         Stream.call(this);
         var self2 = this;
         this.path = path5;
@@ -72270,7 +73812,8 @@ var require_legacy_streams = __commonJS({
           var key = keys[index];
           this[key] = options2[key];
         }
-        if (this.encoding) this.setEncoding(this.encoding);
+        if (this.encoding)
+          this.setEncoding(this.encoding);
         if (this.start !== void 0) {
           if ("number" !== typeof this.start) {
             throw TypeError("start must be a Number");
@@ -72303,7 +73846,8 @@ var require_legacy_streams = __commonJS({
         });
       }
       function WriteStream(path5, options2) {
-        if (!(this instanceof WriteStream)) return new WriteStream(path5, options2);
+        if (!(this instanceof WriteStream))
+          return new WriteStream(path5, options2);
         Stream.call(this);
         this.path = path5;
         this.fd = null;
@@ -72373,8 +73917,8 @@ var require_graceful_fs = __commonJS({
     var gracefulQueue;
     var previousSymbol;
     if (typeof Symbol === "function" && typeof Symbol.for === "function") {
-      gracefulQueue = /* @__PURE__ */ Symbol.for("graceful-fs.queue");
-      previousSymbol = /* @__PURE__ */ Symbol.for("graceful-fs.previous");
+      gracefulQueue = Symbol.for("graceful-fs.queue");
+      previousSymbol = Symbol.for("graceful-fs.previous");
     } else {
       gracefulQueue = "___graceful-fs.queue";
       previousSymbol = "___graceful-fs.previous";
@@ -72400,7 +73944,7 @@ var require_graceful_fs = __commonJS({
     if (!fs5[gracefulQueue]) {
       queue = global[gracefulQueue] || [];
       publishQueue(fs5, queue);
-      fs5.close = (function(fs$close) {
+      fs5.close = function(fs$close) {
         function close(fd, cb) {
           return fs$close.call(fs5, fd, function(err) {
             if (!err) {
@@ -72414,8 +73958,8 @@ var require_graceful_fs = __commonJS({
           value: fs$close
         });
         return close;
-      })(fs5.close);
-      fs5.closeSync = (function(fs$closeSync) {
+      }(fs5.close);
+      fs5.closeSync = function(fs$closeSync) {
         function closeSync(fd) {
           fs$closeSync.apply(fs5, arguments);
           resetQueue();
@@ -72424,7 +73968,7 @@ var require_graceful_fs = __commonJS({
           value: fs$closeSync
         });
         return closeSync;
-      })(fs5.closeSync);
+      }(fs5.closeSync);
       if (/\bgfs4\b/i.test(process.env.NODE_DEBUG || "")) {
         process.on("exit", function() {
           debug(fs5[gracefulQueue]);
@@ -72797,7 +74341,8 @@ var require_fs = __commonJS({
       }
       return new Promise((resolve, reject) => {
         fs5.read(fd, buffer, offset, length, position, (err, bytesRead, buffer2) => {
-          if (err) return reject(err);
+          if (err)
+            return reject(err);
           resolve({ bytesRead, buffer: buffer2 });
         });
       });
@@ -72808,7 +74353,8 @@ var require_fs = __commonJS({
       }
       return new Promise((resolve, reject) => {
         fs5.write(fd, buffer, ...args, (err, bytesWritten, buffer2) => {
-          if (err) return reject(err);
+          if (err)
+            return reject(err);
           resolve({ bytesWritten, buffer: buffer2 });
         });
       });
@@ -72826,7 +74372,8 @@ var require_win32 = __commonJS({
     var path5 = require("path");
     function getRootPath(p) {
       p = path5.normalize(path5.resolve(p)).split(path5.sep);
-      if (p.length > 0) return p[0];
+      if (p.length > 0)
+        return p[0];
       return null;
     }
     var INVALID_PATH_CHARS = /[<>:"|?*]/;
@@ -72867,7 +74414,8 @@ var require_mkdirs = __commonJS({
       if (mode === void 0) {
         mode = o777 & ~process.umask();
       }
-      if (!made) made = null;
+      if (!made)
+        made = null;
       callback = callback || function() {
       };
       p = path5.resolve(p);
@@ -72878,19 +74426,21 @@ var require_mkdirs = __commonJS({
         }
         switch (er.code) {
           case "ENOENT":
-            if (path5.dirname(p) === p) return callback(er);
+            if (path5.dirname(p) === p)
+              return callback(er);
             mkdirs(path5.dirname(p), opts, (er2, made2) => {
-              if (er2) callback(er2, made2);
-              else mkdirs(p, opts, callback, made2);
+              if (er2)
+                callback(er2, made2);
+              else
+                mkdirs(p, opts, callback, made2);
             });
             break;
-          // In the case of any other error, just see if there's a dir
-          // there already.  If so, then hooray!  If not, then something
-          // is borked.
           default:
             xfs.stat(p, (er2, stat) => {
-              if (er2 || !stat.isDirectory()) callback(er, made);
-              else callback(null, made);
+              if (er2 || !stat.isDirectory())
+                callback(er, made);
+              else
+                callback(null, made);
             });
             break;
         }
@@ -72922,14 +74472,16 @@ var require_mkdirs_sync = __commonJS({
       if (mode === void 0) {
         mode = o777 & ~process.umask();
       }
-      if (!made) made = null;
+      if (!made)
+        made = null;
       p = path5.resolve(p);
       try {
         xfs.mkdirSync(p, mode);
         made = made || p;
       } catch (err0) {
         if (err0.code === "ENOENT") {
-          if (path5.dirname(p) === p) throw err0;
+          if (path5.dirname(p) === p)
+            throw err0;
           made = mkdirsSync(path5.dirname(p), opts, made);
           mkdirsSync(p, opts, made);
         } else {
@@ -72939,7 +74491,8 @@ var require_mkdirs_sync = __commonJS({
           } catch (err1) {
             throw err0;
           }
-          if (!stat.isDirectory()) throw err0;
+          if (!stat.isDirectory())
+            throw err0;
         }
       }
       return made;
@@ -72989,15 +74542,20 @@ var require_utimes = __commonJS({
       tmpfile = path5.join(os.tmpdir(), tmpfile);
       const d = /* @__PURE__ */ new Date(1435410243862);
       fs5.writeFile(tmpfile, "https://github.com/jprichardson/node-fs-extra/pull/141", (err) => {
-        if (err) return callback(err);
+        if (err)
+          return callback(err);
         fs5.open(tmpfile, "r+", (err2, fd) => {
-          if (err2) return callback(err2);
+          if (err2)
+            return callback(err2);
           fs5.futimes(fd, d, d, (err3) => {
-            if (err3) return callback(err3);
+            if (err3)
+              return callback(err3);
             fs5.close(fd, (err4) => {
-              if (err4) return callback(err4);
+              if (err4)
+                return callback(err4);
               fs5.stat(tmpfile, (err5, stats) => {
-                if (err5) return callback(err5);
+                if (err5)
+                  return callback(err5);
                 callback(null, stats.mtime > 1435410243e3);
               });
             });
@@ -73016,10 +74574,12 @@ var require_utimes = __commonJS({
     }
     function utimesMillis(path6, atime, mtime, callback) {
       fs5.open(path6, "r+", (err, fd) => {
-        if (err) return callback(err);
+        if (err)
+          return callback(err);
         fs5.futimes(fd, atime, mtime, (futimesErr) => {
           fs5.close(fd, (closeErr) => {
-            if (callback) callback(futimesErr || closeErr);
+            if (callback)
+              callback(futimesErr || closeErr);
           });
         });
       });
@@ -73069,10 +74629,12 @@ var require_stat = __commonJS({
     function getStats(src, dest, cb) {
       if (nodeSupportsBigInt()) {
         fs5.stat(src, { bigint: true }, (err, srcStat) => {
-          if (err) return cb(err);
+          if (err)
+            return cb(err);
           fs5.stat(dest, { bigint: true }, (err2, destStat) => {
             if (err2) {
-              if (err2.code === "ENOENT") return cb(null, { srcStat, destStat: null });
+              if (err2.code === "ENOENT")
+                return cb(null, { srcStat, destStat: null });
               return cb(err2);
             }
             return cb(null, { srcStat, destStat });
@@ -73080,10 +74642,12 @@ var require_stat = __commonJS({
         });
       } else {
         fs5.stat(src, (err, srcStat) => {
-          if (err) return cb(err);
+          if (err)
+            return cb(err);
           fs5.stat(dest, (err2, destStat) => {
             if (err2) {
-              if (err2.code === "ENOENT") return cb(null, { srcStat, destStat: null });
+              if (err2.code === "ENOENT")
+                return cb(null, { srcStat, destStat: null });
               return cb(err2);
             }
             return cb(null, { srcStat, destStat });
@@ -73105,14 +74669,16 @@ var require_stat = __commonJS({
           destStat = fs5.statSync(dest);
         }
       } catch (err) {
-        if (err.code === "ENOENT") return { srcStat, destStat: null };
+        if (err.code === "ENOENT")
+          return { srcStat, destStat: null };
         throw err;
       }
       return { srcStat, destStat };
     }
     function checkPaths(src, dest, funcName, cb) {
       getStats(src, dest, (err, stats) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         const { srcStat, destStat } = stats;
         if (destStat && destStat.ino && destStat.dev && destStat.ino === srcStat.ino && destStat.dev === srcStat.dev) {
           return cb(new Error("Source and destination must not be the same."));
@@ -73136,11 +74702,13 @@ var require_stat = __commonJS({
     function checkParentPaths(src, srcStat, dest, funcName, cb) {
       const srcParent = path5.resolve(path5.dirname(src));
       const destParent = path5.resolve(path5.dirname(dest));
-      if (destParent === srcParent || destParent === path5.parse(destParent).root) return cb();
+      if (destParent === srcParent || destParent === path5.parse(destParent).root)
+        return cb();
       if (nodeSupportsBigInt()) {
         fs5.stat(destParent, { bigint: true }, (err, destStat) => {
           if (err) {
-            if (err.code === "ENOENT") return cb();
+            if (err.code === "ENOENT")
+              return cb();
             return cb(err);
           }
           if (destStat.ino && destStat.dev && destStat.ino === srcStat.ino && destStat.dev === srcStat.dev) {
@@ -73151,7 +74719,8 @@ var require_stat = __commonJS({
       } else {
         fs5.stat(destParent, (err, destStat) => {
           if (err) {
-            if (err.code === "ENOENT") return cb();
+            if (err.code === "ENOENT")
+              return cb();
             return cb(err);
           }
           if (destStat.ino && destStat.dev && destStat.ino === srcStat.ino && destStat.dev === srcStat.dev) {
@@ -73164,7 +74733,8 @@ var require_stat = __commonJS({
     function checkParentPathsSync(src, srcStat, dest, funcName) {
       const srcParent = path5.resolve(path5.dirname(src));
       const destParent = path5.resolve(path5.dirname(dest));
-      if (destParent === srcParent || destParent === path5.parse(destParent).root) return;
+      if (destParent === srcParent || destParent === path5.parse(destParent).root)
+        return;
       let destStat;
       try {
         if (nodeSupportsBigInt()) {
@@ -73173,7 +74743,8 @@ var require_stat = __commonJS({
           destStat = fs5.statSync(destParent);
         }
       } catch (err) {
-        if (err.code === "ENOENT") return;
+        if (err.code === "ENOENT")
+          return;
         throw err;
       }
       if (destStat.ino && destStat.dev && destStat.ino === srcStat.ino && destStat.dev === srcStat.dev) {
@@ -73242,24 +74813,31 @@ var require_copy_sync = __commonJS({
       return handleFilterAndCopy(destStat, src, dest, opts);
     }
     function handleFilterAndCopy(destStat, src, dest, opts) {
-      if (opts.filter && !opts.filter(src, dest)) return;
+      if (opts.filter && !opts.filter(src, dest))
+        return;
       const destParent = path5.dirname(dest);
-      if (!fs5.existsSync(destParent)) mkdirpSync(destParent);
+      if (!fs5.existsSync(destParent))
+        mkdirpSync(destParent);
       return startCopy(destStat, src, dest, opts);
     }
     function startCopy(destStat, src, dest, opts) {
-      if (opts.filter && !opts.filter(src, dest)) return;
+      if (opts.filter && !opts.filter(src, dest))
+        return;
       return getStats(destStat, src, dest, opts);
     }
     function getStats(destStat, src, dest, opts) {
       const statSync = opts.dereference ? fs5.statSync : fs5.lstatSync;
       const srcStat = statSync(src);
-      if (srcStat.isDirectory()) return onDir(srcStat, destStat, src, dest, opts);
-      else if (srcStat.isFile() || srcStat.isCharacterDevice() || srcStat.isBlockDevice()) return onFile(srcStat, destStat, src, dest, opts);
-      else if (srcStat.isSymbolicLink()) return onLink(destStat, src, dest, opts);
+      if (srcStat.isDirectory())
+        return onDir(srcStat, destStat, src, dest, opts);
+      else if (srcStat.isFile() || srcStat.isCharacterDevice() || srcStat.isBlockDevice())
+        return onFile(srcStat, destStat, src, dest, opts);
+      else if (srcStat.isSymbolicLink())
+        return onLink(destStat, src, dest, opts);
     }
     function onFile(srcStat, destStat, src, dest, opts) {
-      if (!destStat) return copyFile(srcStat, src, dest, opts);
+      if (!destStat)
+        return copyFile(srcStat, src, dest, opts);
       return mayCopyFile(srcStat, src, dest, opts);
     }
     function mayCopyFile(srcStat, src, dest, opts) {
@@ -73292,12 +74870,14 @@ var require_copy_sync = __commonJS({
         fs5.writeSync(fdw, _buff, 0, bytesRead);
         pos += bytesRead;
       }
-      if (opts.preserveTimestamps) fs5.futimesSync(fdw, srcStat.atime, srcStat.mtime);
+      if (opts.preserveTimestamps)
+        fs5.futimesSync(fdw, srcStat.atime, srcStat.mtime);
       fs5.closeSync(fdr);
       fs5.closeSync(fdw);
     }
     function onDir(srcStat, destStat, src, dest, opts) {
-      if (!destStat) return mkDirAndCopy(srcStat, src, dest, opts);
+      if (!destStat)
+        return mkDirAndCopy(srcStat, src, dest, opts);
       if (destStat && !destStat.isDirectory()) {
         throw new Error(`Cannot overwrite non-directory '${dest}' with directory '${src}'.`);
       }
@@ -73329,7 +74909,8 @@ var require_copy_sync = __commonJS({
         try {
           resolvedDest = fs5.readlinkSync(dest);
         } catch (err) {
-          if (err.code === "EINVAL" || err.code === "UNKNOWN") return fs5.symlinkSync(resolvedSrc, dest);
+          if (err.code === "EINVAL" || err.code === "UNKNOWN")
+            return fs5.symlinkSync(resolvedSrc, dest);
           throw err;
         }
         if (opts.dereference) {
@@ -73406,11 +74987,14 @@ var require_copy = __commonJS({
     see https://github.com/jprichardson/node-fs-extra/issues/269`);
       }
       stat.checkPaths(src, dest, "copy", (err, stats) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         const { srcStat, destStat } = stats;
         stat.checkParentPaths(src, srcStat, dest, "copy", (err2) => {
-          if (err2) return cb(err2);
-          if (opts.filter) return handleFilter(checkParentDir, destStat, src, dest, opts, cb);
+          if (err2)
+            return cb(err2);
+          if (opts.filter)
+            return handleFilter(checkParentDir, destStat, src, dest, opts, cb);
           return checkParentDir(destStat, src, dest, opts, cb);
         });
       });
@@ -73418,51 +75002,64 @@ var require_copy = __commonJS({
     function checkParentDir(destStat, src, dest, opts, cb) {
       const destParent = path5.dirname(dest);
       pathExists(destParent, (err, dirExists) => {
-        if (err) return cb(err);
-        if (dirExists) return startCopy(destStat, src, dest, opts, cb);
+        if (err)
+          return cb(err);
+        if (dirExists)
+          return startCopy(destStat, src, dest, opts, cb);
         mkdirp(destParent, (err2) => {
-          if (err2) return cb(err2);
+          if (err2)
+            return cb(err2);
           return startCopy(destStat, src, dest, opts, cb);
         });
       });
     }
     function handleFilter(onInclude, destStat, src, dest, opts, cb) {
       Promise.resolve(opts.filter(src, dest)).then((include) => {
-        if (include) return onInclude(destStat, src, dest, opts, cb);
+        if (include)
+          return onInclude(destStat, src, dest, opts, cb);
         return cb();
       }, (error) => cb(error));
     }
     function startCopy(destStat, src, dest, opts, cb) {
-      if (opts.filter) return handleFilter(getStats, destStat, src, dest, opts, cb);
+      if (opts.filter)
+        return handleFilter(getStats, destStat, src, dest, opts, cb);
       return getStats(destStat, src, dest, opts, cb);
     }
     function getStats(destStat, src, dest, opts, cb) {
       const stat2 = opts.dereference ? fs5.stat : fs5.lstat;
       stat2(src, (err, srcStat) => {
-        if (err) return cb(err);
-        if (srcStat.isDirectory()) return onDir(srcStat, destStat, src, dest, opts, cb);
-        else if (srcStat.isFile() || srcStat.isCharacterDevice() || srcStat.isBlockDevice()) return onFile(srcStat, destStat, src, dest, opts, cb);
-        else if (srcStat.isSymbolicLink()) return onLink(destStat, src, dest, opts, cb);
+        if (err)
+          return cb(err);
+        if (srcStat.isDirectory())
+          return onDir(srcStat, destStat, src, dest, opts, cb);
+        else if (srcStat.isFile() || srcStat.isCharacterDevice() || srcStat.isBlockDevice())
+          return onFile(srcStat, destStat, src, dest, opts, cb);
+        else if (srcStat.isSymbolicLink())
+          return onLink(destStat, src, dest, opts, cb);
       });
     }
     function onFile(srcStat, destStat, src, dest, opts, cb) {
-      if (!destStat) return copyFile(srcStat, src, dest, opts, cb);
+      if (!destStat)
+        return copyFile(srcStat, src, dest, opts, cb);
       return mayCopyFile(srcStat, src, dest, opts, cb);
     }
     function mayCopyFile(srcStat, src, dest, opts, cb) {
       if (opts.overwrite) {
         fs5.unlink(dest, (err) => {
-          if (err) return cb(err);
+          if (err)
+            return cb(err);
           return copyFile(srcStat, src, dest, opts, cb);
         });
       } else if (opts.errorOnExist) {
         return cb(new Error(`'${dest}' already exists`));
-      } else return cb();
+      } else
+        return cb();
     }
     function copyFile(srcStat, src, dest, opts, cb) {
       if (typeof fs5.copyFile === "function") {
         return fs5.copyFile(src, dest, (err) => {
-          if (err) return cb(err);
+          if (err)
+            return cb(err);
           return setDestModeAndTimestamps(srcStat, dest, opts, cb);
         });
       }
@@ -73477,7 +75074,8 @@ var require_copy = __commonJS({
     }
     function setDestModeAndTimestamps(srcStat, dest, opts, cb) {
       fs5.chmod(dest, srcStat.mode, (err) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         if (opts.preserveTimestamps) {
           return utimes(dest, srcStat.atime, srcStat.mtime, cb);
         }
@@ -73485,7 +75083,8 @@ var require_copy = __commonJS({
       });
     }
     function onDir(srcStat, destStat, src, dest, opts, cb) {
-      if (!destStat) return mkDirAndCopy(srcStat, src, dest, opts, cb);
+      if (!destStat)
+        return mkDirAndCopy(srcStat, src, dest, opts, cb);
       if (destStat && !destStat.isDirectory()) {
         return cb(new Error(`Cannot overwrite non-directory '${dest}' with directory '${src}'.`));
       }
@@ -73493,39 +75092,46 @@ var require_copy = __commonJS({
     }
     function mkDirAndCopy(srcStat, src, dest, opts, cb) {
       fs5.mkdir(dest, (err) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         copyDir(src, dest, opts, (err2) => {
-          if (err2) return cb(err2);
+          if (err2)
+            return cb(err2);
           return fs5.chmod(dest, srcStat.mode, cb);
         });
       });
     }
     function copyDir(src, dest, opts, cb) {
       fs5.readdir(src, (err, items) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         return copyDirItems(items, src, dest, opts, cb);
       });
     }
     function copyDirItems(items, src, dest, opts, cb) {
       const item = items.pop();
-      if (!item) return cb();
+      if (!item)
+        return cb();
       return copyDirItem(items, item, src, dest, opts, cb);
     }
     function copyDirItem(items, item, src, dest, opts, cb) {
       const srcItem = path5.join(src, item);
       const destItem = path5.join(dest, item);
       stat.checkPaths(srcItem, destItem, "copy", (err, stats) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         const { destStat } = stats;
         startCopy(destStat, srcItem, destItem, opts, (err2) => {
-          if (err2) return cb(err2);
+          if (err2)
+            return cb(err2);
           return copyDirItems(items, src, dest, opts, cb);
         });
       });
     }
     function onLink(destStat, src, dest, opts, cb) {
       fs5.readlink(src, (err, resolvedSrc) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         if (opts.dereference) {
           resolvedSrc = path5.resolve(process.cwd(), resolvedSrc);
         }
@@ -73534,7 +75140,8 @@ var require_copy = __commonJS({
         } else {
           fs5.readlink(dest, (err2, resolvedDest) => {
             if (err2) {
-              if (err2.code === "EINVAL" || err2.code === "UNKNOWN") return fs5.symlink(resolvedSrc, dest, cb);
+              if (err2.code === "EINVAL" || err2.code === "UNKNOWN")
+                return fs5.symlink(resolvedSrc, dest, cb);
               return cb(err2);
             }
             if (opts.dereference) {
@@ -73553,7 +75160,8 @@ var require_copy = __commonJS({
     }
     function copyLink(resolvedSrc, dest, cb) {
       fs5.unlink(dest, (err) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         return fs5.symlink(resolvedSrc, dest, cb);
       });
     }
@@ -73615,7 +75223,8 @@ var require_rimraf = __commonJS({
             const time = busyTries * 100;
             return setTimeout(() => rimraf_(p, options2, CB), time);
           }
-          if (er.code === "ENOENT") er = null;
+          if (er.code === "ENOENT")
+            er = null;
         }
         cb(er);
       });
@@ -73726,16 +75335,19 @@ var require_rimraf = __commonJS({
       assert(options2);
       assert(typeof cb === "function");
       options2.readdir(p, (er, files) => {
-        if (er) return cb(er);
+        if (er)
+          return cb(er);
         let n = files.length;
         let errState;
-        if (n === 0) return options2.rmdir(p, cb);
+        if (n === 0)
+          return options2.rmdir(p, cb);
         files.forEach((f) => {
           rimraf(path5.join(p, f), options2, (er2) => {
             if (errState) {
               return;
             }
-            if (er2) return cb(errState = er2);
+            if (er2)
+              return cb(errState = er2);
             if (--n === 0) {
               options2.rmdir(p, cb);
             }
@@ -73845,14 +75457,17 @@ var require_empty = __commonJS({
       callback = callback || function() {
       };
       fs5.readdir(dir, (err, items) => {
-        if (err) return mkdir.mkdirs(dir, callback);
+        if (err)
+          return mkdir.mkdirs(dir, callback);
         items = items.map((item) => path5.join(dir, item));
         deleteItem();
         function deleteItem() {
           const item = items.pop();
-          if (!item) return callback();
+          if (!item)
+            return callback();
           remove.remove(item, (err2) => {
-            if (err2) return callback(err2);
+            if (err2)
+              return callback(err2);
             deleteItem();
           });
         }
@@ -73891,18 +75506,23 @@ var require_file = __commonJS({
     function createFile(file, callback) {
       function makeFile() {
         fs5.writeFile(file, "", (err) => {
-          if (err) return callback(err);
+          if (err)
+            return callback(err);
           callback();
         });
       }
       fs5.stat(file, (err, stats) => {
-        if (!err && stats.isFile()) return callback();
+        if (!err && stats.isFile())
+          return callback();
         const dir = path5.dirname(file);
         pathExists(dir, (err2, dirExists) => {
-          if (err2) return callback(err2);
-          if (dirExists) return makeFile();
+          if (err2)
+            return callback(err2);
+          if (dirExists)
+            return makeFile();
           mkdir.mkdirs(dir, (err3) => {
-            if (err3) return callback(err3);
+            if (err3)
+              return callback(err3);
             makeFile();
           });
         });
@@ -73914,7 +75534,8 @@ var require_file = __commonJS({
         stats = fs5.statSync(file);
       } catch (e) {
       }
-      if (stats && stats.isFile()) return;
+      if (stats && stats.isFile())
+        return;
       const dir = path5.dirname(file);
       if (!fs5.existsSync(dir)) {
         mkdir.mkdirsSync(dir);
@@ -73940,13 +75561,16 @@ var require_link = __commonJS({
     function createLink(srcpath, dstpath, callback) {
       function makeLink(srcpath2, dstpath2) {
         fs5.link(srcpath2, dstpath2, (err) => {
-          if (err) return callback(err);
+          if (err)
+            return callback(err);
           callback(null);
         });
       }
       pathExists(dstpath, (err, destinationExists) => {
-        if (err) return callback(err);
-        if (destinationExists) return callback(null);
+        if (err)
+          return callback(err);
+        if (destinationExists)
+          return callback(null);
         fs5.lstat(srcpath, (err2) => {
           if (err2) {
             err2.message = err2.message.replace("lstat", "ensureLink");
@@ -73954,10 +75578,13 @@ var require_link = __commonJS({
           }
           const dir = path5.dirname(dstpath);
           pathExists(dir, (err3, dirExists) => {
-            if (err3) return callback(err3);
-            if (dirExists) return makeLink(srcpath, dstpath);
+            if (err3)
+              return callback(err3);
+            if (dirExists)
+              return makeLink(srcpath, dstpath);
             mkdir.mkdirs(dir, (err4) => {
-              if (err4) return callback(err4);
+              if (err4)
+                return callback(err4);
               makeLink(srcpath, dstpath);
             });
           });
@@ -73966,7 +75593,8 @@ var require_link = __commonJS({
     }
     function createLinkSync(srcpath, dstpath) {
       const destinationExists = fs5.existsSync(dstpath);
-      if (destinationExists) return void 0;
+      if (destinationExists)
+        return void 0;
       try {
         fs5.lstatSync(srcpath);
       } catch (err) {
@@ -73975,7 +75603,8 @@ var require_link = __commonJS({
       }
       const dir = path5.dirname(dstpath);
       const dirExists = fs5.existsSync(dir);
-      if (dirExists) return fs5.linkSync(srcpath, dstpath);
+      if (dirExists)
+        return fs5.linkSync(srcpath, dstpath);
       mkdir.mkdirsSync(dir);
       return fs5.linkSync(srcpath, dstpath);
     }
@@ -74009,7 +75638,8 @@ var require_symlink_paths = __commonJS({
         const dstdir = path5.dirname(dstpath);
         const relativeToDst = path5.join(dstdir, srcpath);
         return pathExists(relativeToDst, (err, exists) => {
-          if (err) return callback(err);
+          if (err)
+            return callback(err);
           if (exists) {
             return callback(null, {
               "toCwd": relativeToDst,
@@ -74034,7 +75664,8 @@ var require_symlink_paths = __commonJS({
       let exists;
       if (path5.isAbsolute(srcpath)) {
         exists = fs5.existsSync(srcpath);
-        if (!exists) throw new Error("absolute srcpath does not exist");
+        if (!exists)
+          throw new Error("absolute srcpath does not exist");
         return {
           "toCwd": srcpath,
           "toDst": srcpath
@@ -74050,7 +75681,8 @@ var require_symlink_paths = __commonJS({
           };
         } else {
           exists = fs5.existsSync(srcpath);
-          if (!exists) throw new Error("relative srcpath does not exist");
+          if (!exists)
+            throw new Error("relative srcpath does not exist");
           return {
             "toCwd": srcpath,
             "toDst": path5.relative(dstdir, srcpath)
@@ -74073,16 +75705,19 @@ var require_symlink_type = __commonJS({
     function symlinkType(srcpath, type, callback) {
       callback = typeof type === "function" ? type : callback;
       type = typeof type === "function" ? false : type;
-      if (type) return callback(null, type);
+      if (type)
+        return callback(null, type);
       fs5.lstat(srcpath, (err, stats) => {
-        if (err) return callback(null, "file");
+        if (err)
+          return callback(null, "file");
         type = stats && stats.isDirectory() ? "dir" : "file";
         callback(null, type);
       });
     }
     function symlinkTypeSync(srcpath, type) {
       let stats;
-      if (type) return type;
+      if (type)
+        return type;
       try {
         stats = fs5.lstatSync(srcpath);
       } catch (e) {
@@ -74118,19 +75753,26 @@ var require_symlink = __commonJS({
       callback = typeof type === "function" ? type : callback;
       type = typeof type === "function" ? false : type;
       pathExists(dstpath, (err, destinationExists) => {
-        if (err) return callback(err);
-        if (destinationExists) return callback(null);
+        if (err)
+          return callback(err);
+        if (destinationExists)
+          return callback(null);
         symlinkPaths(srcpath, dstpath, (err2, relative) => {
-          if (err2) return callback(err2);
+          if (err2)
+            return callback(err2);
           srcpath = relative.toDst;
           symlinkType(relative.toCwd, type, (err3, type2) => {
-            if (err3) return callback(err3);
+            if (err3)
+              return callback(err3);
             const dir = path5.dirname(dstpath);
             pathExists(dir, (err4, dirExists) => {
-              if (err4) return callback(err4);
-              if (dirExists) return fs5.symlink(srcpath, dstpath, type2, callback);
+              if (err4)
+                return callback(err4);
+              if (dirExists)
+                return fs5.symlink(srcpath, dstpath, type2, callback);
               mkdirs(dir, (err5) => {
-                if (err5) return callback(err5);
+                if (err5)
+                  return callback(err5);
                 fs5.symlink(srcpath, dstpath, type2, callback);
               });
             });
@@ -74140,13 +75782,15 @@ var require_symlink = __commonJS({
     }
     function createSymlinkSync(srcpath, dstpath, type) {
       const destinationExists = fs5.existsSync(dstpath);
-      if (destinationExists) return void 0;
+      if (destinationExists)
+        return void 0;
       const relative = symlinkPathsSync(srcpath, dstpath);
       srcpath = relative.toDst;
       type = symlinkTypeSync(relative.toCwd, type);
       const dir = path5.dirname(dstpath);
       const exists = fs5.existsSync(dir);
-      if (exists) return fs5.symlinkSync(srcpath, dstpath, type);
+      if (exists)
+        return fs5.symlinkSync(srcpath, dstpath, type);
       mkdirsSync(dir);
       return fs5.symlinkSync(srcpath, dstpath, type);
     }
@@ -74208,7 +75852,8 @@ var require_jsonfile = __commonJS({
         shouldThrow = options2.throws;
       }
       fs5.readFile(file, options2, function(err, data) {
-        if (err) return callback(err);
+        if (err)
+          return callback(err);
         data = stripBom(data);
         var obj;
         try {
@@ -74272,7 +75917,8 @@ var require_jsonfile = __commonJS({
       try {
         str = stringify(obj, options2);
       } catch (err) {
-        if (callback) callback(err, null);
+        if (callback)
+          callback(err, null);
         return;
       }
       fs5.writeFile(file, str, options2, callback);
@@ -74284,7 +75930,8 @@ var require_jsonfile = __commonJS({
       return fs5.writeFileSync(file, str, options2);
     }
     function stripBom(content) {
-      if (Buffer.isBuffer(content)) content = content.toString("utf8");
+      if (Buffer.isBuffer(content))
+        content = content.toString("utf8");
       content = content.replace(/^\uFEFF/, "");
       return content;
     }
@@ -74329,10 +75976,13 @@ var require_output_json = __commonJS({
       }
       const dir = path5.dirname(file);
       pathExists(dir, (err, itDoes) => {
-        if (err) return callback(err);
-        if (itDoes) return jsonFile.writeJson(file, data, options2, callback);
+        if (err)
+          return callback(err);
+        if (itDoes)
+          return jsonFile.writeJson(file, data, options2, callback);
         mkdir.mkdirs(dir, (err2) => {
-          if (err2) return callback(err2);
+          if (err2)
+            return callback(err2);
           jsonFile.writeJson(file, data, options2, callback);
         });
       });
@@ -74401,14 +76051,16 @@ var require_move_sync = __commonJS({
         removeSync(dest);
         return rename(src, dest, overwrite);
       }
-      if (fs5.existsSync(dest)) throw new Error("dest already exists.");
+      if (fs5.existsSync(dest))
+        throw new Error("dest already exists.");
       return rename(src, dest, overwrite);
     }
     function rename(src, dest, overwrite) {
       try {
         fs5.renameSync(src, dest);
       } catch (err) {
-        if (err.code !== "EXDEV") throw err;
+        if (err.code !== "EXDEV")
+          throw err;
         return moveAcrossDevice(src, dest, overwrite);
       }
     }
@@ -74452,12 +76104,15 @@ var require_move = __commonJS({
       }
       const overwrite = opts.overwrite || opts.clobber || false;
       stat.checkPaths(src, dest, "move", (err, stats) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         const { srcStat } = stats;
         stat.checkParentPaths(src, srcStat, dest, "move", (err2) => {
-          if (err2) return cb(err2);
+          if (err2)
+            return cb(err2);
           mkdirp(path5.dirname(dest), (err3) => {
-            if (err3) return cb(err3);
+            if (err3)
+              return cb(err3);
             return doRename(src, dest, overwrite, cb);
           });
         });
@@ -74466,20 +76121,25 @@ var require_move = __commonJS({
     function doRename(src, dest, overwrite, cb) {
       if (overwrite) {
         return remove(dest, (err) => {
-          if (err) return cb(err);
+          if (err)
+            return cb(err);
           return rename(src, dest, overwrite, cb);
         });
       }
       pathExists(dest, (err, destExists) => {
-        if (err) return cb(err);
-        if (destExists) return cb(new Error("dest already exists."));
+        if (err)
+          return cb(err);
+        if (destExists)
+          return cb(new Error("dest already exists."));
         return rename(src, dest, overwrite, cb);
       });
     }
     function rename(src, dest, overwrite, cb) {
       fs5.rename(src, dest, (err) => {
-        if (!err) return cb();
-        if (err.code !== "EXDEV") return cb(err);
+        if (!err)
+          return cb();
+        if (err.code !== "EXDEV")
+          return cb(err);
         return moveAcrossDevice(src, dest, overwrite, cb);
       });
     }
@@ -74489,7 +76149,8 @@ var require_move = __commonJS({
         errorOnExist: true
       };
       copy(src, dest, opts, (err) => {
-        if (err) return cb(err);
+        if (err)
+          return cb(err);
         return remove(src, cb);
       });
     }
@@ -74524,10 +76185,13 @@ var require_output = __commonJS({
       }
       const dir = path5.dirname(file);
       pathExists(dir, (err, itDoes) => {
-        if (err) return callback(err);
-        if (itDoes) return fs5.writeFile(file, data, encoding, callback);
+        if (err)
+          return callback(err);
+        if (itDoes)
+          return fs5.writeFile(file, data, encoding, callback);
         mkdir.mkdirs(dir, (err2) => {
-          if (err2) return callback(err2);
+          if (err2)
+            return callback(err2);
           fs5.writeFile(file, data, encoding, callback);
         });
       });
@@ -74670,7 +76334,8 @@ var require_fileNameParser = __commonJS({
         }
         try {
           const date = format.parse(pattern3, dateStr, new Date(0, 0));
-          if (format.asString(pattern3, date) !== dateStr) return f;
+          if (format.asString(pattern3, date) !== dateStr)
+            return f;
           p.index = parseInt(indexStr, 10);
           p.date = dateStr;
           p.timestamp = date.getTime();
@@ -75214,7 +76879,8 @@ var require_file2 = __commonJS({
         if (options2.removeColor === true) {
           const regex = /\x1b[[0-9;]*m/g;
           loggingEvent.data = loggingEvent.data.map((d) => {
-            if (typeof d === "string") return d.replace(regex, "");
+            if (typeof d === "string")
+              return d.replace(regex, "");
             return d;
           });
         }
@@ -75639,8 +77305,10 @@ var require_appenders = __commonJS({
     var loadAppenderModule = (type, config) => coreAppenders.get(type) || tryLoading(`./${type}`, config) || tryLoading(type, config) || require.main && require.main.filename && tryLoading(path5.join(path5.dirname(require.main.filename), type), config) || tryLoading(path5.join(process.cwd(), type), config);
     var appendersLoading = /* @__PURE__ */ new Set();
     var getAppender = (name, config) => {
-      if (appenders.has(name)) return appenders.get(name);
-      if (!config.appenders[name]) return false;
+      if (appenders.has(name))
+        return appenders.get(name);
+      if (!config.appenders[name])
+        return false;
       if (appendersLoading.has(name))
         throw new Error(`Dependency loop detected for appender ${name}.`);
       appendersLoading.add(name);
@@ -75757,9 +77425,11 @@ var require_categories = __commonJS({
     var appenders = require_appenders();
     var categories = /* @__PURE__ */ new Map();
     function inheritFromParent(config, category, categoryName) {
-      if (category.inherit === false) return;
+      if (category.inherit === false)
+        return;
       const lastDotIndex = categoryName.lastIndexOf(".");
-      if (lastDotIndex < 0) return;
+      if (lastDotIndex < 0)
+        return;
       const parentCategoryName = categoryName.slice(0, lastDotIndex);
       let parentCategory = config.categories[parentCategoryName];
       if (!parentCategory) {
@@ -75779,7 +77449,8 @@ var require_categories = __commonJS({
       category.parent = parentCategory;
     }
     function addCategoryInheritance(config) {
-      if (!config.categories) return;
+      if (!config.categories)
+        return;
       const categoryNames = Object.keys(config.categories);
       categoryNames.forEach((name) => {
         const category = config.categories[name];
@@ -76212,10 +77883,12 @@ var require_connect_logger = __commonJS({
       let level = levels.getLevel(options2.level, levels.INFO);
       const fmt = options2.format || DEFAULT_FORMAT;
       return (req, res, next) => {
-        if (typeof req._logging !== "undefined") return next();
+        if (typeof req._logging !== "undefined")
+          return next();
         if (typeof options2.nolog !== "function") {
           const nolog = createNoLogCondition(options2.nolog);
-          if (nolog && nolog.test(req.originalUrl)) return next();
+          if (nolog && nolog.test(req.originalUrl))
+            return next();
         }
         if (thisLogger.isLevelEnabled(level) || options2.level === "auto") {
           const start = /* @__PURE__ */ new Date();
@@ -76242,19 +77915,24 @@ var require_connect_logger = __commonJS({
             res.responseTime = /* @__PURE__ */ new Date() - start;
             if (res.statusCode && options2.level === "auto") {
               level = levels.INFO;
-              if (res.statusCode >= 300) level = levels.WARN;
-              if (res.statusCode >= 400) level = levels.ERROR;
+              if (res.statusCode >= 300)
+                level = levels.WARN;
+              if (res.statusCode >= 400)
+                level = levels.ERROR;
             }
             level = matchRules(res.statusCode, level, options2.statusRules);
             const combinedTokens = assembleTokens(req, res, options2.tokens || []);
-            if (options2.context) thisLogger.addContext("res", res);
+            if (options2.context)
+              thisLogger.addContext("res", res);
             if (typeof fmt === "function") {
               const line = fmt(req, res, (str) => format(str, combinedTokens));
-              if (line) thisLogger.log(level, line);
+              if (line)
+                thisLogger.log(level, line);
             } else {
               thisLogger.log(level, format(fmt, combinedTokens));
             }
-            if (options2.context) thisLogger.removeContext("res");
+            if (options2.context)
+              thisLogger.removeContext("res");
           };
           res.on("end", handler);
           res.on("finish", handler);
@@ -76314,7 +77992,8 @@ var require_log4js = __commonJS({
     var recordingModule = require_recording();
     var enabled = false;
     function sendLogEventToAppender(logEvent) {
-      if (!enabled) return;
+      if (!enabled)
+        return;
       debug("Received log event ", logEvent);
       const categoryAppenders = categories.appendersForCategory(
         logEvent.categoryName
@@ -76447,7 +78126,8 @@ var SimpleSimHash = class {
     }
     let fingerprint = 0;
     for (let i = 0; i < 32; i++) {
-      if (v[i] > 0) fingerprint |= 1 << i;
+      if (v[i] > 0)
+        fingerprint |= 1 << i;
     }
     return fingerprint;
   }
@@ -76468,7 +78148,8 @@ var SimpleSimHash = class {
    */
   static _stringHash(str) {
     let hash = 0;
-    if (str.length === 0) return hash;
+    if (str.length === 0)
+      return hash;
     for (let i = 0; i < str.length; i++) {
       const char = str.charCodeAt(i);
       hash = (hash << 5) - hash + char;
@@ -76623,8 +78304,10 @@ var Downloader = class {
    */
   shouldSaveAsJs(contentType, body) {
     const ctype = String(contentType || "").toLowerCase();
-    if (/javascript|ecmascript/.test(ctype)) return true;
-    if (/text\/html/.test(ctype)) return false;
+    if (/javascript|ecmascript/.test(ctype))
+      return true;
+    if (/text\/html/.test(ctype))
+      return false;
     const distance = SimpleSimHash.getDistance(this.contentHash, SimpleSimHash.compute(body));
     return distance > 3;
   }
@@ -76651,7 +78334,8 @@ var Downloader = class {
       if (response.statusCode === 200) {
         if (this.shouldSaveAsJs(response.headers?.["content-type"] || "", response.body)) {
           await import_fs3.default.writeFile(filePath, response.body, "utf-8", (err) => {
-            if (err) logger.error("[-] \u6587\u4EF6\u5199\u5165\u5931\u8D25 " + filePath + "\uFF0C\u9519\u8BEF\u8BE6\u60C5: " + (err?.message || err));
+            if (err)
+              logger.error("[-] \u6587\u4EF6\u5199\u5165\u5931\u8D25 " + filePath + "\uFF0C\u9519\u8BEF\u8BE6\u60C5: " + (err?.message || err));
           });
           return { body: response.body, filePath: fileName };
         } else {
@@ -76719,7 +78403,8 @@ var Downloader = class {
           const mapDir = import_path2.default.join(dirName, "src");
           if (!import_fs3.default.existsSync(mapDir)) {
             import_fs3.default.mkdir(mapDir, (err) => {
-              if (err) logger.error(`\u521B\u5EFA\u76EE\u5F55\u5931\u8D25\uFF0C\u9519\u8BEF\u539F\u56E0\uFF1A${err}`);
+              if (err)
+                logger.error(`\u521B\u5EFA\u76EE\u5F55\u5931\u8D25\uFF0C\u9519\u8BEF\u539F\u56E0\uFF1A${err}`);
             });
           }
           this.aliveScripts.push(fileName);
@@ -76955,10 +78640,12 @@ var { blockedNameTokens, blockedPaths } = (() => {
   const tokens = /* @__PURE__ */ new Set();
   for (const raw of content.fileNames) {
     const entry = String(raw).toLowerCase().replace(/\.js$/, "").replace(/^[-_]+/, "");
-    if (!entry) continue;
+    if (!entry)
+      continue;
     tokens.add(entry);
     entry.split(/[-_]/).forEach((sub) => {
-      if (sub.length >= 3) tokens.add(sub);
+      if (sub.length >= 3)
+        tokens.add(sub);
     });
   }
   return {
@@ -76971,8 +78658,10 @@ function isBlockedLibrary(link) {
     const pathPart = link.startsWith("http") ? new import_url2.URL(link).pathname : link.split("?")[0];
     const base = pathPart.split("/").pop() || "";
     const name = base.replace(/\.(js|mjs|cjs)(\?.*)?$/i, "").toLowerCase();
-    if (!name) return false;
-    if (blockedNameTokens.has(name)) return true;
+    if (!name)
+      return false;
+    if (blockedNameTokens.has(name))
+      return true;
     return name.split(/[._-]+/).some((t) => blockedNameTokens.has(t));
   } catch {
     return false;
@@ -77185,7 +78874,8 @@ var Site = class {
       const newLinks = /* @__PURE__ */ new Set();
       for (const item of this.need2ScanFiles) {
         const fileUrl = this.fileUrlMap.get(item);
-        if (!fileUrl) continue;
+        if (!fileUrl)
+          continue;
         let content;
         try {
           content = import_fs5.default.readFileSync(import_path4.default.join(this.dirPath, item), { encoding: "utf-8" });
@@ -77194,13 +78884,15 @@ var Site = class {
         }
         if (this.packType === 1) {
           const links = this.getChunkLinks(content);
-          if (links.length === 0) continue;
+          if (links.length === 0)
+            continue;
           this.hasLoadedChunk = true;
           const baseDir = fileUrl.slice(0, fileUrl.lastIndexOf("/") + 1);
           links.forEach((l) => newLinks.add(baseDir + l));
         } else if (this.packType === 2) {
           this.scanPath(content).forEach((api) => {
-            if (!api.path.toLowerCase().endsWith(".js")) return;
+            if (!api.path.toLowerCase().endsWith(".js"))
+              return;
             let origin = "";
             try {
               origin = new import_url2.URL(fileUrl).origin;
@@ -77218,12 +78910,14 @@ var Site = class {
         }
       }
       const toDownload = [...newLinks].filter((l) => !this.isAlreadyDownloaded(l));
-      if (toDownload.length === 0) break;
+      if (toDownload.length === 0)
+        break;
       logger3.info(`[+] \u7B2C ${round + 1} \u8F6E\u53D1\u73B0 ${toDownload.length} \u4E2A\u65B0\u7684js\u4F9D\u8D56\u6587\u4EF6...`);
       toDownload.forEach((l) => this.jsLinks.add(l));
       const before = this.need2ScanFiles.size;
       await this.downloadJSFiles();
-      if (this.need2ScanFiles.size === before) break;
+      if (this.need2ScanFiles.size === before)
+        break;
     }
     logger3.info("[+] JS\u4F9D\u8D56\u6587\u4EF6\u8FED\u4EE3\u4E0B\u8F7D\u5B8C\u6210\uFF01");
   }
@@ -77290,7 +78984,8 @@ var Site = class {
       const text = $(elem).first().html()?.replace(/"/g, '"') || "";
       if (this.packType === 1) {
         const links = this.getChunkLinks(text);
-        if (links.length === 0) return;
+        if (links.length === 0)
+          return;
         _link = _link.slice(0, _link.lastIndexOf("/") + 1);
         links.forEach((item) => {
           if (_link) {
@@ -77427,9 +79122,11 @@ var Site = class {
     const BASE_KEY = /^(base[_]?url|api[_]?url|api[_]?base[_]?url)$/i;
     const baseStack = [];
     const joinAndFilter = (literals) => {
-      if (literals.length === 0) return null;
+      if (literals.length === 0)
+        return null;
       let joined = literals.join("");
-      if (!/^[a-zA-Z0-9\-_./?=&%#:]+$/.test(joined) || !/[a-zA-Z]/.test(joined)) return null;
+      if (!/^[a-zA-Z0-9\-_./?=&%#:]+$/.test(joined) || !/[a-zA-Z]/.test(joined))
+        return null;
       const base = baseStack[baseStack.length - 1];
       if (base) {
         const full = base + joined;
@@ -77456,7 +79153,8 @@ var Site = class {
       BinaryExpression: {
         enter(p) {
           const { node } = p;
-          if (node.operator !== "+") return;
+          if (node.operator !== "+")
+            return;
           let hasBaseMember = false;
           const literals = [];
           const walk = (n) => {
@@ -77473,7 +79171,8 @@ var Site = class {
             }
           };
           walk(node);
-          if (!hasBaseMember) return;
+          if (!hasBaseMember)
+            return;
           const joined = joinAndFilter(literals);
           if (joined !== null) {
             results.push(joined);
@@ -77680,7 +79379,8 @@ var Site = class {
     return rules.some((rule) => rule.test(content));
   }
   hasIllegalPaths(path5) {
-    if (path5 === null) return true;
+    if (path5 === null)
+      return true;
     return blockedPaths.test(path5.toLowerCase()) || path5.startsWith("/@") || path5.startsWith("/modules/") || path5.startsWith("/node_modules/") || path5.startsWith("/views") || path5.endsWith(".");
   }
   hasStaticExt(apiPath) {
