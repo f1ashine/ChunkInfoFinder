@@ -17,7 +17,10 @@
         "vue",
         "xlsx",
         "-sdk",
-        "element-ui"
+        "element-ui",
+        "elementui",
+        "chunk-libs",
+        "libs"
     ],
     "paths": [
         "/?",

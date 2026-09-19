@@ -124,6 +124,19 @@ export class Downloader {
     }
 
     /**
+     * 判断响应内容是否应该保存为 JS 文件：
+     * Content-Type 为 JS 时直接保存；HTML 视为 SPA fallback 页面丢弃；
+     * 其他情况回退到 SimHash 相似度判断
+     */
+    private shouldSaveAsJs(contentType: string, body: string): boolean {
+        const ctype = String(contentType || '').toLowerCase();
+        if (/javascript|ecmascript/.test(ctype)) return true;
+        if (/text\/html/.test(ctype)) return false;
+        const distance = SimpleSimHash.getDistance(this.contentHash, SimpleSimHash.compute(body));
+        return distance > 3;
+    }
+
+    /**
      * 下载单个文件
      * @param urlString 文件URL
      * @param defineHeader 自定义请求头
@@ -147,9 +160,7 @@ export class Downloader {
             const response = await got(requestOptions as any);
             await sleep(Math.floor(Math.random() * 1500)); 
             if(response.statusCode === 200){
-                const contentHash = SimpleSimHash.compute(response.body);
-                const distance = SimpleSimHash.getDistance(this.contentHash, contentHash);
-                if(distance > 3){
+                if(this.shouldSaveAsJs(response.headers?.['content-type'] || '', response.body)){
                     await fs.writeFile(filePath, response.body, 'utf-8', (err) => {
                         if(err) logger.error("[-] 文件写入失败 " + filePath + "，错误详情: " + (err?.message || err));
                     });
@@ -174,9 +185,9 @@ export class Downloader {
      * @param urlString 文件URL
      * @param defineHeader 自定义请求头
      * @param dirName 保存目录
-     * @returns Promise<void>
+     * @returns Promise<boolean> 是否下载成功
      */
-    private async downloadJSFile(urlString: string, defineHeader: Record<string, string>, dirName: string): Promise<void> {
+    private async downloadJSFile(urlString: string, defineHeader: Record<string, string>, dirName: string): Promise<boolean> {
         // 解析URL以生成唯一的文件名，避免不同目录下同名文件被覆盖
         const urlObj = new URL(urlString);
         // 将路径中的"/"替换为下划线，生成唯一文件名
@@ -233,9 +244,8 @@ export class Downloader {
                     let res = await getContent(mapUrl, defineHeader);
                     this.progressBar.stop();
                     if(res && res.status === 200){
-                        const contentHash = SimpleSimHash.compute(res.data);
-                        const distance = SimpleSimHash.getDistance(this.contentHash, contentHash);
-                        if(distance > 3){
+                        const mapContentType = (res as any).headers?.['content-type'] || '';
+                        if(this.shouldSaveAsJs(mapContentType, res.data)){
                             extractScources(res.data, mapDir);
                             logger.info(`[+] source map文件 ${mapUrl} 提取完成。`);
                         }else{
@@ -249,19 +259,19 @@ export class Downloader {
                 }
                 await ps.rename(tempFilePath, filePath);
                 this.aliveScripts.push(fileName);
+                return true;
             } else{
                 stream.resume();
+                return false;
             }
             
-            this.updateBar();
         } catch(err: any){
-            this.updateBar();
             if(err?.response?.statusCode === 404){
                 logger.warn("[-] 文件未找到: " + urlString);
             }else{
                 logger.error("[-] 文件下载失败 " + urlString + "，错误详情: " + (err?.message || err));
             }
-            throw err;
+            return false;
         }
     }
 
@@ -277,9 +287,31 @@ export class Downloader {
         const limit = pLimit(threadCount);
         this.total = urls.length;
         this.progressBar.start(urls.length, 0);
-        const promises = urls.map(url => limit(() => this.downloadJSFile(url, defineHeader, dirName)));
-        await Promise.allSettled(promises);
+        const failed: string[] = [];
+        const runPass = (list: string[]) => Promise.allSettled(list.map(url => limit(async () => {
+            const ok = await this.downloadJSFile(url, defineHeader, dirName);
+            if(!ok){
+                failed.push(url);
+            }
+            this.updateBar();
+        })));
+        await runPass(urls);
+        // 对失败文件重试一次
+        let retryList = [...new Set(failed)];
+        if(retryList.length > 0){
+            failed.length = 0;
+            logger.info(`[+] ${retryList.length} 个文件下载失败，正在进行重试...`);
+            this.progressBar.stop();
+            this.total = retryList.length;
+            this.completeCount = 0;
+            this.progressBar.start(retryList.length, 0);
+            await runPass(retryList);
+        }
         this.progressBar.stop();
-        return this.aliveScripts;
+        retryList = [...new Set(failed)];
+        if(retryList.length > 0){
+            logger.warn(`[-] 以下 ${retryList.length} 个文件重试后仍下载失败，可能缺失：\n  ` + retryList.join('\n  '));
+        }
+        return [...new Set(this.aliveScripts)];
     }
 }
