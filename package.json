@@ -4,7 +4,7 @@
   "main": "dist/index.js",
   "bin": "dist/index.js",
   "scripts": {
-    "test": "",
+    "test": "node -r ts-node/register --test test/*.test.ts",
     "type-check": "tsc --noEmit",
     "build": "npm run clean && npm run compile",
     "prebuild": "npm run clean",

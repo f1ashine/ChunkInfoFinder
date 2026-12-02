@@ -35,39 +35,81 @@ interface PositionObject {
 const logger = log4js.getLogger();
 const pattern = /(?<!path:\s?)("|')(?!\?)(?:\/?[-@\d\w.]+\/){1,10}[-\w.?=]+\/?\1/g; // 提取出所有路径
 const pattern2 = /(?<!path:\s?)('|")(?:\/[-@\d\w.?=]+)\/?\1/g;  // 提取出 只有一个 / 的路径
-let { blockedNameTokens, blockedPaths } = (()=>{
-    let content = JSON.parse(fs.readFileSync(path.join(getRealPath(), "blacklist.json"), { encoding: "utf-8" }));
-    // 将 fileNames 黑名单拆成 token 集合：去掉 .js 后缀和开头连字符，转小写；
-    // 复合条目（如 element-ui）额外拆分子 token（仅保留长度>=3，避免 ui 这类过短 token 误杀）
-    const tokens = new Set<string>();
+let { blockedNameEntries, blockedPaths } = (()=>{
+    const blacklistPath = [
+        path.join(getRealPath(), "blacklist.json"),
+        path.join(process.cwd(), "blacklist.json"),
+        path.join(process.cwd(), "dist", "blacklist.json")
+    ].find(item => fs.existsSync(item));
+    if (!blacklistPath) throw new Error("blacklist.json不存在");
+    let content = JSON.parse(fs.readFileSync(blacklistPath, { encoding: "utf-8" }));
+    // 黑名单保持完整条目的 token 序列，不再把 chunk-libs 拆成独立的 chunk。
+    // 否则所有 chunk-*.js / chunk.app.*.js 业务包都会被跳过，导致 API 提取为 0。
+    const entries: string[][] = [];
     for (const raw of content.fileNames) {
-        const entry = String(raw).toLowerCase().replace(/\.js$/, '').replace(/^[-_]+/, '');
-        if (!entry) continue;
-        tokens.add(entry);
-        entry.split(/[-_]/).forEach(sub => { if (sub.length >= 3) tokens.add(sub); });
+        const entry = String(raw).toLowerCase().replace(/\.js$/, '').replace(/^[-_.]+/, '');
+        const parts = entry.split(/[-_.]+/).filter(Boolean);
+        if (parts.length > 0) entries.push(parts);
     }
     return {
-        blockedNameTokens: tokens,
+        blockedNameEntries: entries,
         blockedPaths: content.paths.map(escapeRegExp).join('|')
     }
 })();
 
 /**
- * 判断 js 链接的文件名是否命中黑名单（分段匹配）：
- * 取 URL 的 basename，去掉扩展名后按 . _ - 切成 token，
- * 任一 token 与黑名单 token 全等即命中（不再用子串包含，避免误杀如 preview-config.js）
+ * 判断 js 链接是否命中库文件黑名单。
+ * 文件名按 . _ - 切段后，黑名单条目必须作为连续 token 序列命中。
+ * 例如 chunk-libs 命中 chunk-libs.hash.js，但不会命中 chunk-093492de.js / chunk.app.js。
+ * vendor 额外兼容 vendors。
  */
 function isBlockedLibrary(link: string): boolean {
     try {
-        const pathPart = link.startsWith('http') ? new URL(link).pathname : link.split('?')[0];
+        const pathPart = link.startsWith('//') || link.startsWith('http') ? new URL(link.startsWith('//') ? 'http:' + link : link).pathname : link.split('?')[0];
         const base = pathPart.split('/').pop() || '';
         const name = base.replace(/\.(js|mjs|cjs)(\?.*)?$/i, '').toLowerCase();
         if (!name) return false;
-        if (blockedNameTokens.has(name)) return true;
-        return name.split(/[._-]+/).some(t => blockedNameTokens.has(t));
+        const tokens = name.split(/[._-]+/).filter(Boolean);
+        return blockedNameEntries.some(entry => containsTokenSequence(tokens, entry));
     } catch {
         return false;
     }
+}
+
+function normalizeApiCandidate(raw: string): string | null {
+    let value = raw.trim();
+    if (!value) return null;
+    if (/^https?:\/\//i.test(value)) {
+        try {
+            value = new URL(value).pathname;
+        } catch {
+            return null;
+        }
+    }
+    value = value.replace(/[?#].*$/, '').trim();
+    if (!value.includes('/') || value.length < 2 || value.length > 180 || /\s/.test(value)) return null;
+    if (!/^[A-Za-z0-9_./%=&+-]+$/.test(value)) return null;
+    const parts = value.replace(/^\/+/, '').split('/').filter(Boolean);
+    if (parts.length === 0 || !/[A-Za-z]/.test(value)) return null;
+    if (parts.length <= 2 && /^(text|image|video|audio|application|multipart|font)$/i.test(parts[0])) return null;
+    if (/\.(png|jpe?g|gif|svg|css|less|scss|woff2?|ttf|mp[34]|ico|map)$/i.test(value)) return null;
+    return value.startsWith('/') ? value : '/' + value;
+}
+
+function containsTokenSequence(tokens: string[], entry: string[]): boolean {
+    if (entry.length === 0 || entry.length > tokens.length) return false;
+    for (let i = 0; i <= tokens.length - entry.length; i++) {
+        let matched = true;
+        for (let j = 0; j < entry.length; j++) {
+            const token = tokens[i + j];
+            const want = entry[j];
+            if (token === want || token === want + 's') continue;
+            matched = false;
+            break;
+        }
+        if (matched) return true;
+    }
+    return false;
 }
 const datePattern = /\/(\d{4}\/\d{1,2}\/\d{1,2}|\d{1,2}\/\d{1,2}\/\d{4})/g;
 blockedPaths = new RegExp(`${datePattern.source}|${blockedPaths}`, 'i');
@@ -87,16 +129,37 @@ const STATIC_EXTENSIONS = new Set([
     '.mp4', '.mp3', 
     '.tsx', '.scss', '.ts', '.vue', '.ejs', '.css', '.less'
 ]);
+const JS_EXTENSIONS = new Set(['.js', '.mjs', '.cjs']);
+
+function resolveUrl(reference: string, baseUrl: string): string | null {
+    try {
+        const url = new URL(reference, baseUrl);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+        url.hash = '';
+        return url.href;
+    } catch {
+        return null;
+    }
+}
+
+function isJavaScriptReference(reference: string): boolean {
+    if (/^(?:data|blob|javascript):/i.test(reference)) return false;
+    try {
+        return JS_EXTENSIONS.has(path.extname(new URL(reference, 'http://localhost').pathname).toLowerCase());
+    } catch {
+        return false;
+    }
+}
 const chunkPatterns: ChunkPatterns = {
     fileType: {
-        js: /\}\[\w\]\+"\.js"/,
-        chunkJs: /\}\[\w\]\+"\.chunk\.js"/,
-        css: /\}\[\w\]\+"\.css"/,
-        chunkCss: /\}\[\w\]\+"\.chunk\.css"/
+        js: /\}\s*\[\s*[A-Za-z_$][\w$]*\s*\]\s*\+\s*["']\.js["']/,
+        chunkJs: /\}\s*\[\s*[A-Za-z_$][\w$]*\s*\]\s*\+\s*["']\.chunk\.js["']/,
+        css: /\}\s*\[\s*[A-Za-z_$][\w$]*\s*\]\s*\+\s*["']\.css["']/,
+        chunkCss: /\}\s*\[\s*[A-Za-z_$][\w$]*\s*\]\s*\+\s*["']\.chunk\.css["']/
     },
     chunks: {
-        numeric: /\d{1,3}:"[0-9a-z]{8,20}"/g,
-        named: /("chunk-[\d\w]{8}"|\w+):"[\d\w]{8}"/g
+        numeric: /\d{1,10}\s*:\s*"[0-9a-z]{8,20}"/g,
+        named: /(?:"chunk-[\d\w]{8}"|\w+)\s*:\s*"[\d\w]{8}"/g
     }
 };
 
@@ -107,18 +170,19 @@ class Site {
     private paths: Api[];
     private need2ScanFiles: Set<string>;
     private packType: number;
-    private hasLoadedChunk: boolean;
     private headers: Record<string, string>;
     private limitCount: number;
     private dirPath: string;
+    private pageBaseUrl: string;
     private fileUrlMap: Map<string, string> = new Map(); // 已下载文件名 -> 原始 URL，用于按各自目录解析 chunk 相对路径
     private progressBar: SingleBar;
     private completeCount: number;
     private needVerifyApi: boolean = true;
+    private outputHtml: boolean;
     private sensitiveInfo: SensitiveInfo[];
     private mainPageSimHash: number = 0;
 
-    constructor(url: string, basheURL: string = '', headers: Record<string, string> = {}, limitCount: number = 5, needVerifyApi: boolean = true) {
+    constructor(url: string, basheURL: string = '', headers: Record<string, string> = {}, limitCount: number = 5, needVerifyApi: boolean = true, outputHtml: boolean = true) {
         this.url = url.length > 0 ? (url.endsWith('/') ? url.slice(0, -1) : url) : url;
         this.basheURL = basheURL.startsWith('/') ? basheURL.slice(1) : basheURL;
         this.jsLinks = new Set();
@@ -126,10 +190,11 @@ class Site {
         this.sensitiveInfo = [];
         this.need2ScanFiles = new Set();
         this.packType = 0; // 0: 未使用打包，1: webpack/rollup 2: vite
-        this.hasLoadedChunk = false; // 是否已经加载过分包文件
         this.headers = headers;
         this.limitCount = limitCount;
         this.needVerifyApi = needVerifyApi;
+        this.outputHtml = outputHtml;
+        this.pageBaseUrl = this.url;
         
         const dirPath = this.url ? createDirectory(this.url) : '';
         if (dirPath) {
@@ -162,13 +227,14 @@ class Site {
             return;
         } 
         
-        if(this.hasPackedMark(content.data)){
-            this.packType = 1;
-            logger.info("[+] 通过特征判断确认前端使用了chunk分包");
-        }
-        else if(content.data.includes('<script type="module"')){
+        if(/<script\b[^>]*\btype\s*=\s*["']module["'][^>]*>/i.test(content.data) ||
+            /<link\b[^>]*\brel\s*=\s*["'][^"']*modulepreload[^"']*["'][^>]*>/i.test(content.data)) {
             this.packType = 2;
             logger.info("[+] 通过特征判断确认前端使用了vite打包");
+        }
+        else if(this.hasPackedMark(content.data)){
+            this.packType = 1;
+            logger.info("[+] 通过特征判断确认前端使用了chunk分包");
         }
         
         this.mainPageSimHash = SimpleSimHash.compute(content.data);
@@ -198,6 +264,10 @@ class Site {
     }
 
     private output2Html(): void {
+        if (!this.outputHtml) {
+            logger.info('[+] 已跳过HTML报告输出，文本和JSON结果已保留。');
+            return;
+        }
          try {
             const templatePath = path.join(process.cwd(), "show.html");
             let htmlContent = fs.readFileSync(templatePath, { encoding: "utf-8" });
@@ -263,10 +333,10 @@ class Site {
     }
 
     private async downloadJSFiles(): Promise<void> {
-        // 绝对 URL（含跨域 CDN）直接使用，其余相对站点根拼接
         const links = Array.from(this.jsLinks)
             .filter(item => !isBlockedLibrary(item))
-            .map(item => item.startsWith('http') ? item : this.url + formatPath(item));
+            .map(item => this.resolveLink(item))
+            .filter((item): item is string => item !== null);
         this.jsLinks.clear();
         // 记录文件名与 URL 的映射，供 chunk 相对路径解析使用
         links.forEach(link => {
@@ -279,6 +349,14 @@ class Site {
         const result = await downloader.downloadAll(links, this.headers, this.dirPath, this.limitCount);
         
         result.forEach(file => this.need2ScanFiles.add(file));
+    }
+
+    /**
+     * 把 script src 解析成可请求的绝对 URL。
+     * //cdn.example/a.js 是协议相对地址，不能拼到站点路径后面。
+     */
+    private resolveLink(item: string): string | null {
+        return resolveUrl(item, this.pageBaseUrl);
     }
 
     /**
@@ -310,27 +388,15 @@ class Site {
                 } catch {
                     continue;
                 }
-                if (this.packType === 1) {
-                    const links = this.getChunkLinks(content);
-                    if (links.length === 0) continue; // 没获取到说明 chunk 文件分包在其他js文件中
-                    this.hasLoadedChunk = true;
-                    const baseDir = fileUrl.slice(0, fileUrl.lastIndexOf('/') + 1);
-                    links.forEach(l => newLinks.add(baseDir + l));
-                } else if (this.packType === 2) {
-                    this.scanPath(content).forEach(api => {
-                        if (!api.path.toLowerCase().endsWith('.js')) return;
-                        let origin = '';
-                        try { origin = new URL(fileUrl).origin; } catch { /* ignore */ }
-                        if (api.path.startsWith('/')) {
-                            newLinks.add(origin + api.path);
-                        } else {
-                            const baseDir = fileUrl.slice(0, fileUrl.lastIndexOf('/') + 1);
-                            newLinks.add(baseDir + api.path.replace(/^\.\//, ''));
-                        }
-                    });
-                } else {
-                    return; // 未识别的打包方式，仅下载首页 script 引用的 js
-                }
+                const chunkLinks = this.getChunkLinks(content);
+                chunkLinks.forEach(link => {
+                    const resolved = resolveUrl(link, fileUrl);
+                    if (resolved) newLinks.add(resolved);
+                });
+                this.getViteLinks(content).forEach(link => {
+                    const resolved = resolveUrl(link, fileUrl);
+                    if (resolved) newLinks.add(resolved);
+                });
             }
             const toDownload = [...newLinks].filter(l => !this.isAlreadyDownloaded(l));
             if (toDownload.length === 0) break;
@@ -348,6 +414,15 @@ class Site {
      */
     private getChunkLinks(content: string): string[] {
         try {
+            if (!/(?:webpackJsonp|webpackChunk|__webpack_require__|\.u\s*=)/.test(content)) return [];
+
+            const publicPathMatch = /(?:\.p\s*=|\[["']p["']\]\s*=)\s*(["'])(.*?)\1/.exec(content);
+            const detectedPublicPath = publicPathMatch?.[2] || '';
+            const publicPath = detectedPublicPath === 'auto' ? '' : detectedPublicPath;
+            const prefixMatch = /\.p\s*\+\s*(["'])(.*?)\1/.exec(content);
+            const runtimePrefixMatch = /(?:\.u|\[["']u["']\])\s*=\s*(?:function\s*\([^)]*\)\s*\{|(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>)\s*(?:return\s*)?(["'])(.*?)\1\s*\+/.exec(content);
+            const filePrefix = prefixMatch?.[2] || runtimePrefixMatch?.[2] || '';
+
             // 获取各类型文件的位置
             const positions: PositionObject = {
                 js: chunkPatterns.fileType.js.exec(content)?.index,
@@ -359,7 +434,7 @@ class Site {
             // 找到最早的JS文件定义位置
             const jsPositions = [positions.js, positions.chunkJs].filter(pos => pos !== undefined);
             if(jsPositions.length === 0) {
-                return [];  // 如果没有找到任何JS文件位置，直接返回空数组
+                return this.extractConcatChunks(content).map(file => publicPath + file);
             }
             const jsPosition = Math.min(...jsPositions as number[]);
 
@@ -367,35 +442,58 @@ class Site {
             const cssPositions = [positions.css, positions.chunkCss].filter(pos => pos !== undefined);
             const cssPosition = cssPositions.length > 0 ? Math.min(...cssPositions as number[]) : undefined;
 
-            // 如果找到了有效的JS位置
             if (cssPosition !== undefined) {
-                // 如果CSS在JS之前或没有CSS，使用全部内容
-                // 否则只使用到CSS位置的内容
-                if(cssPosition < jsPosition){
-                    content = content.slice(cssPosition, jsPosition);
-                }else{
-                    content = content.slice(0, jsPosition);
-                }
+                content = cssPosition < jsPosition
+                    ? content.slice(cssPosition, jsPosition)
+                    : content.slice(0, jsPosition);
             }
-            
-            // 确定文件类型后缀
+
             const suffix = positions.chunkJs !== undefined ? "chunk.js" : "js";
-            // 尝试匹配第一种模式: 0.c6856fab.chunk.js
             let chunkFiles = this.extractNumericChunks(content, chunkPatterns.chunks.numeric, suffix);
-            // 如果第一种模式没有匹配到，尝试第二种模式。 例如 chunk-020425a5.229a5b89.js
             if (chunkFiles.length === 0) {
                 chunkFiles = this.extractNamedChunks(content, chunkPatterns.chunks.named, suffix);
-                if (chunkFiles.length > 0) {
-                    this.hasLoadedChunk = true;
-                }
-            } else {
-                this.hasLoadedChunk = true;
             }
-            return chunkFiles;
+            if (chunkFiles.length === 0) {
+                const concatFiles = this.extractConcatChunks(content);
+                if (concatFiles.length > 0) return concatFiles.map(file => publicPath + file);
+            }
+            return chunkFiles.map(file => publicPath + filePrefix + file);
         } catch (error: any) {
             logger.error(`[-] 解析webpack chunks失败: ${error.message}`);
             return [];
         }
+    }
+
+    private getViteLinks(content: string): string[] {
+        const ast = this.parseToAst(content);
+        if (!ast) return [];
+        const links = new Set<string>();
+        const addSource = (source: any) => {
+            if (types.isStringLiteral(source) && isJavaScriptReference(source.value)) links.add(source.value);
+        };
+        traverse(ast, {
+            ImportDeclaration(p: any) {
+                addSource(p.node.source);
+            },
+            ExportNamedDeclaration(p: any) {
+                if (p.node.source) addSource(p.node.source);
+            },
+            ExportAllDeclaration(p: any) {
+                addSource(p.node.source);
+            },
+            CallExpression(p: any) {
+                const callee = p.node.callee;
+                if ((types.isImport(callee) || types.isIdentifier(callee, { name: 'import' })) && p.node.arguments.length > 0) {
+                    addSource(p.node.arguments[0]);
+                }
+            },
+            NewExpression(p: any) {
+                if (types.isIdentifier(p.node.callee, { name: 'URL' }) && p.node.arguments.length > 0) {
+                    addSource(p.node.arguments[0]);
+                }
+            }
+        });
+        return [...links];
     }
 
     /**
@@ -403,37 +501,35 @@ class Site {
      * @param content 
      */
     private getJSLinks(content: string): void {
-        const $ = cheerio.load(content, { xmlMode: true } as any);
-        // 筛选出带有src的script标签
-        const linksTag = $('script[src]'); 
-        let _link = '';
-        linksTag.each((i: number, elem: any) => {
-            const link = elem.attribs.src; 
-            if(link !== undefined && !isBlockedLibrary(link)){ // 只针对src 中的链接筛除黑名单中的库文件
-                this.jsLinks.add(link);
-            }
-            if(link && !link.startsWith('http')){ // 非跨域加载
-                _link = link;
-            }
+        // 不用 xmlMode：它会改写内联 script 里的引号，导致 webpack chunk 模板和 API 字符串解析失败
+        const $ = cheerio.load(content);
+        const baseHref = $('base[href]').first().attr('href');
+        if (baseHref) this.pageBaseUrl = resolveUrl(baseHref, this.url) || this.pageBaseUrl;
+
+        let runtimeLink = '';
+        $('script[src]').each((i: number, elem: any) => {
+            const link = elem.attribs.src;
+            if (link !== undefined && !isBlockedLibrary(link)) this.jsLinks.add(link);
+            if (link && !/^(?:https?:)?\/\//i.test(link)) runtimeLink = link;
         });
-        
-        // 筛选出不带有src的script标签
-        const inlineScriptTags = $('script:not([src])'); 
-        inlineScriptTags.each((i: number, elem: any) => {
-            const text = $(elem).first().html()?.replace(/"/g,'"') || '';
-            if(this.packType === 1){ // 获取webpack 的文件名
-                const links = this.getChunkLinks(text);
-                if(links.length === 0) return; // 没获取到说明 chunks 文件分组在 其他js文件中
-                _link = _link.slice(0, _link.lastIndexOf('/') + 1);
-                links.forEach(item => {
-                    if (_link) {
-                        this.jsLinks.add(_link + item);
-                    }
-                });
-            }else{
-                this.scanPath(text).forEach(api => this.paths.push(api));
-                this.scanSensitiveInfo(text, "DefaultPage").forEach(info => this.sensitiveInfo.push(info));
-            }
+        $('link[rel~="modulepreload"][href], link[rel~="preload"][as="script"][href]').each((i: number, elem: any) => {
+            const link = elem.attribs.href;
+            if (link && !isBlockedLibrary(link)) this.jsLinks.add(link);
+        });
+
+        $('script:not([src])').each((i: number, elem: any) => {
+            const text = $(elem).first().html() || '';
+            const baseUrl = runtimeLink ? this.resolveLink(runtimeLink) || this.pageBaseUrl : this.pageBaseUrl;
+            this.getChunkLinks(text).forEach(link => {
+                const resolved = resolveUrl(link, baseUrl);
+                if (resolved) this.jsLinks.add(resolved);
+            });
+            this.getViteLinks(text).forEach(link => {
+                const resolved = resolveUrl(link, this.pageBaseUrl);
+                if (resolved) this.jsLinks.add(resolved);
+            });
+            this.scanPath(text).forEach(api => this.paths.push(api));
+            this.scanSensitiveInfo(text, "DefaultPage").forEach(info => this.sensitiveInfo.push(info));
         });
     }
 
@@ -489,6 +585,8 @@ class Site {
         if(ast){
             // 从 AST 中提取 baseUrl 类成员属性与字符串拼接形式的 API，例如 get getOrderUrl(){return this.baseUrl+"test-gift?id="}
             paths = paths.concat(this.extractAstConcatPaths(ast));
+            // axios/http.get("/api/xx") 以及模板字符串中的静态路径
+            paths = paths.concat(this.extractRequestCallPaths(ast));
         }
         paths = [...new Set(paths)];
         // 去掉静态资源文件、黑名单中的文件名和 webpack 模块 ID
@@ -848,13 +946,45 @@ class Site {
     //***********工具函数***********
 
     /**
+     * 从 http.get/post("/path")、模板字符串 `/path/${id}` 中提取 API path
+     */
+    private extractRequestCallPaths(ast: any): string[] {
+        const results: string[] = [];
+        const methods = new Set(['get', 'post', 'put', 'delete', 'patch', 'request', 'del', 'head', 'fetch']);
+        const pushCandidate = (raw: string) => {
+            const normalized = normalizeApiCandidate(raw);
+            if (normalized) results.push(normalized);
+        };
+        traverse(ast, {
+            CallExpression(p: any) {
+                const { node } = p;
+                const callee = node.callee;
+                let name = '';
+                if (types.isMemberExpression(callee) && !callee.computed && types.isIdentifier(callee.property)) {
+                    name = callee.property.name.toLowerCase();
+                } else if (types.isIdentifier(callee)) {
+                    name = callee.name.toLowerCase();
+                }
+                if (!methods.has(name) || node.arguments.length === 0) return;
+                const arg = node.arguments[0];
+                if (types.isStringLiteral(arg)) {
+                    pushCandidate(arg.value);
+                } else if (types.isTemplateLiteral(arg)) {
+                    arg.quasis.forEach((quasi: any) => pushCandidate(quasi.value.cooked || ''));
+                }
+            }
+        });
+        return results;
+    }
+
+    /**
      * 提取数字类型的js文件名
      */
     private extractNumericChunks(content: string, pattern: RegExp, suffix: string): string[] {
         return [...content.matchAll(pattern)].map(item => {
-            const [id, hash] = item[0].split(':');
-            return [id, hash.slice(1, -1), suffix].join('.');
-        });
+            const match = /^(\d+)\s*:\s*"([0-9a-z]+)"$/.exec(item[0]);
+            return match ? [match[1], match[2], suffix].join('.') : '';
+        }).filter(Boolean);
     }
 
     /**
@@ -862,10 +992,31 @@ class Site {
      */
     private extractNamedChunks(content: string, pattern: RegExp, suffix: string): string[] {
         return [...content.matchAll(pattern)].map(item => {
-            const [chunkName, hash] = item[0].split(':')
-                .map(part => part.replace(/"/g, ''));
-            return [chunkName, hash, suffix].join('.');
-        });
+            const match = /^("?[\w-]+"?)\s*:\s*"([\w]+)"$/.exec(item[0]);
+            return match ? [match[1].replace(/"/g, ''), match[2], suffix].join('.') : '';
+        }).filter(Boolean);
+    }
+
+    /**
+     * webpack 运行时把 chunk 文件名拼出来，而不是 name.hash.js：
+     * a.p+"js/chunk."+id+".1701937333187.js"
+     * 返回相对 script 目录的文件名，由调用方再拼目录。
+     */
+    private extractConcatChunks(content: string): string[] {
+        const tmpl = /\.p\s*\+\s*["']([^"']*)["']\s*\+\s*[A-Za-z_$][\w$]*\s*\+\s*["']([^"']*\.js)["']/;
+        const match = tmpl.exec(content);
+        if (!match) return [];
+        const filePrefix = match[1];
+        const suffix = match[2];
+        const ids = new Set<string>();
+        // 只取值为 1 的预加载表，避免把 css hash 表里的 chunk 名也当成 js 去下载
+        const idRe = /"(chunk-[\w-]+)"\s*:\s*1\b/g;
+        let item: RegExpExecArray | null;
+        while ((item = idRe.exec(content)) !== null) {
+            ids.add(item[1]);
+        }
+        if (ids.size === 0) return [];
+        return [...ids].map(id => filePrefix + id + suffix);
     }
 
     /**
@@ -898,12 +1049,12 @@ class Site {
         const hasStaticExt = STATIC_EXTENSIONS.has(ext);
         
         switch (this.packType) {
-            case 1: // webpack 打包
-                return hasStaticExt;
+            case 1: // webpack 打包，chunk 已由运行时单独解析
+                return hasStaticExt || JS_EXTENSIONS.has(ext);
             case 2: // vite 打包
-                return this.hasLoadedChunk ? (hasStaticExt || ext === '.js') : ext !== '.js';
+                return hasStaticExt || JS_EXTENSIONS.has(ext);
             default:
-                return hasStaticExt || ext === '.js';
+                return hasStaticExt || JS_EXTENSIONS.has(ext);
         }
     }
 

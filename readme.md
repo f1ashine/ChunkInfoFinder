@@ -16,12 +16,14 @@ Options:
   -H, --header <values...>       配置Header
   -d, --dir <dirPath>            用于传入需要扫描的js文件夹路径
   -D, --do-not-verify            标记不验证API
+  --no-html                      不生成HTML报告，仅保留文本和JSON结果
   -h, --help                     display help for command
 ```
 
 ## 扫描结果
 报告使用HTML生成：  
 扫描后会自动根据域名创建工作目录和相关文件，打开**showResult.html**可以直接查看扫描报告。  
+使用 `--no-html` 可跳过 HTML 报告生成，即使当前目录缺少 `show.html`，也会继续保留 `paths.txt`、`sensitive_info.json` 和启用接口验证时的 `result.json`。
 ![](images/result.png)
 ![](images/report1.png)
 ![](images/report2.png)
